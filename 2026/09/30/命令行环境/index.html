@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+  <head prefix="og: https://ogp.me/ns#">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  
+  <title>命令行环境 - GuQing&#39;s Blog</title>
+  
+    <link rel="shortcut icon" href="/favicon.png">
+  
+  
+
+  <meta name="description" content="命令行界面 在大多数编程语言中，写个函数大概长这样  12def add(x: int, y: int) -&gt; int:    return x + y  而shell脚本第一眼看上去可能完全是另一回事  12345678910111213#!&#x2F;usr&#x2F;bin&#x2F;env bashif [[ -f $1 ]]; then    echo &quot;Target file already exi">
+<meta property="og:type" content="article">
+<meta property="og:title" content="命令行环境">
+<meta property="og:url" content="https://baiguqing.github.io/2026/09/30/%E5%91%BD%E4%BB%A4%E8%A1%8C%E7%8E%AF%E5%A2%83/index.html">
+<meta property="og:site_name" content="GuQing&#39;s Blog">
+<meta property="og:description" content="命令行界面 在大多数编程语言中，写个函数大概长这样  12def add(x: int, y: int) -&gt; int:    return x + y  而shell脚本第一眼看上去可能完全是另一回事  12345678910111213#!&#x2F;usr&#x2F;bin&#x2F;env bashif [[ -f $1 ]]; then    echo &quot;Target file already exi">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-09-29T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-09-30T13:44:20.513Z">
+<meta property="article:author" content="GuQing">
+<meta property="article:tag" content="MIT-Missing-Semester2026">
+<meta name="twitter:card" content="summary">
+
+  <link rel="preconnect" href="https://rsms.me/">
+  <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+  
+  
+<link rel="stylesheet" href="https://unpkg.com/simple-icons-font@15/font/simple-icons.min.css">
+
+  
+  
+  
+<link rel="stylesheet" href="https://unpkg.com/bootstrap-icons@1/font/bootstrap-icons.min.css">
+
+  
+
+  
+<link rel="stylesheet" href="/css/var.css">
+
+  
+<link rel="stylesheet" href="/css/main.css">
+
+  
+<link rel="stylesheet" href="/css/typography.css">
+
+  
+<link rel="stylesheet" href="/css/code-highlighting.css">
+
+  
+  
+  
+<link rel="stylesheet" href="/css/components/card.css">
+
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/components/button.css">
+
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/components/badge.css">
+
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/components/utilities.css">
+
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/components/carousel.css">
+
+  
+  
+  
+<link rel="stylesheet" href="/css/nav.css">
+
+  
+<link rel="stylesheet" href="/css/paginator.css">
+
+  
+<link rel="stylesheet" href="/css/footer.css">
+
+  
+<link rel="stylesheet" href="/css/post-list.css">
+
+  
+  
+  
+<link rel="stylesheet" href="/css/toc.css">
+
+  
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/post.css">
+
+  
+  
+  
+<link rel="stylesheet" href="/css/lightbox.css">
+
+  
+<link rel="stylesheet" href="/css/content-fold.css">
+
+  
+  
+  
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/scroll-reveal.css">
+
+  
+  
+  
+<link rel="stylesheet" href="/css/view-transition.css">
+
+  
+  
+  
+  <script src="https://unpkg.com/lenis@1.3.26/dist/lenis.min.js"></script>
+  
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.26/dist/lenis.css">
+
+  
+<script src="/js/smooth-scroll.js"></script>
+
+  
+
+  
+
+  
+<link rel="stylesheet" href="/css/custom-enhancements.css">
+
+  
+<script src="/js/head.js"></script>
+
+
+  
+
+  
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+  <body
+    data-color-scheme="auto"
+    data-uppercase-categories="true"
+    
+    data-config-root="/"
+    
+    data-toc="true"
+    data-toc-max-depth="6"
+    
+    
+    
+    data-scroll-reveal-disappear="true"
+    data-scroll-reveal-query=".scroll-reveal, .post-list-item, .card, .friend-grid-item, .friend-apply, .content p img, .content li img, .content figure img, .content .block-large img"
+    
+    data-particle-frame-rate="unlimited"
+    data-nav-blur-gradient="false"
+    data-corner-squircle="true"
+  >
+    
+<script src="/js/body-top.js"></script>
+
+    <canvas id="site-particles" class="site-particles" aria-hidden="true"></canvas>
+    <a href="#main-content" id="skip-to-content">跳至主要内容</a>
+    
+
+<nav id="theme-nav">
+  <div class="inner">
+    <a class="title" href="/">GuQing&#39;s Blog</a>
+    <button type="button" class="nav-arrow" id="theme-nav-toggle" aria-label="切换导航菜单" aria-expanded="false" aria-controls="theme-nav-items"></button>
+    <div class="nav-items" id="theme-nav-items">
+      <a class="nav-item nav-item-home" href="/" style="--index: 0">主页</a>
+
+      
+      
+      <a class="nav-item" href="/About-Me" style="--index: 1">关于我</a>
+      
+      
+      <a class="nav-item" href="/friends" style="--index: 2">友链</a>
+      
+      
+      <a class="nav-item" href="/archives" style="--index: 3">归档</a>
+      
+      
+      <a class="nav-item" href="/tags" style="--index: 4">标签</a>
+      
+      
+      <a class="nav-item" href="/categories" style="--index: 5">分类</a>
+      
+      
+      <a class="nav-item is-icon" href="/search" style="--index: 6" aria-label="搜索" title="搜索"><i class="bi bi-search"></i></a>
+      
+      
+
+      
+      <div class="nav-item color-scheme-toggle" role="radiogroup" aria-label="颜色模式" style="--index: 7; margin-left: auto;">
+        <label>
+          <input type="radio" value="light" aria-label="浅色模式">
+          <span><i class="bi bi-sun" aria-hidden="true"></i></span>
+        </label>
+        <label>
+          <input type="radio" value="dark" aria-label="深色模式">
+          <span><i class="bi bi-moon-stars" aria-hidden="true"></i></span>
+        </label>
+        <label>
+          <input type="radio" value="auto" aria-label="跟随系统">
+          <span><i class="bi bi-circle-half" aria-hidden="true"></i></span>
+        </label>
+      </div>
+      
+      <button type="button" class="nav-item" id="theme-particle-toggle" style="--index: 8; margin-left: 10px;" aria-label="切换首页粒子效果" aria-pressed="true" title="切换首页粒子效果">
+        <i class="bi bi-stars" aria-hidden="true"></i>
+      </button>
+      
+    </div>
+  </div>
+</nav>
+
+    <main id="main-content" tabindex="-1" data-pagefind-body>
+      
+
+<article class="post">
+  
+  <div class="meta-card">
+    <h1 class="title" data-pagefind-meta="title">命令行环境</h1>
+    
+    <div class="meta-info">
+      
+      <span class="meta-item date">
+        <i class="bi bi-calendar3"></i>
+        <time datetime="2026-09-30T00:00:00+08:00">2026-9-30</time>
+      </span>
+      
+
+      
+      <span class="meta-item categories text-uppercase">
+        <i class="bi bi-folder2-open"></i>
+        
+          <a href="/categories/Notes/">Notes</a>
+        
+      </span>
+      
+
+      
+      <span class="meta-item tags">
+        <i class="bi bi-tags"></i>
+        
+          <a href="/tags/MIT-Missing-Semester2026/" class="tag">#MIT-Missing-Semester2026</a>
+        
+      </span>
+      
+    </div>
+  </div>
+
+  <div class="content">
+    <h1 id="命令行界面"><a href="#命令行界面" class="headerlink" title="命令行界面"></a>命令行界面</h1><ul>
+<li>在大多数编程语言中，写个函数大概长这样</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">def add(x: int, y: int) -&gt; int:</span><br><span class="line">    return x + y</span><br></pre></td></tr></table></figure>
+<ul>
+<li>而shell脚本第一眼看上去可能完全是另一回事</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">#!/usr/bin/env bash</span><br><span class="line"></span><br><span class="line">if [[ -f $1 ]]; then</span><br><span class="line">    echo &quot;Target file already exists&quot;</span><br><span class="line">    exit 1</span><br><span class="line">else</span><br><span class="line">    if $DEBUG; then</span><br><span class="line">        grep &#x27;error&#x27; - | tee $1</span><br><span class="line">    else</span><br><span class="line">        grep &#x27;error&#x27; - &gt; $1</span><br><span class="line">    fi</span><br><span class="line">    exit 0</span><br><span class="line">fi</span><br></pre></td></tr></table></figure>
+<ul>
+<li>要准确理解这类脚本中发生了什么，首先需要引入几个在程序间通信或与 Shell 环境交互时高频出现的概念：<ul>
+<li>参数（Arguments）</li>
+<li>流（Streams）</li>
+<li>环境变量（Environment variables）</li>
+<li>返回码（Return codes）</li>
+<li>信号（Signals）</li>
+</ul>
+</li>
+</ul>
+<h1 id="参数"><a href="#参数" class="headerlink" title="参数"></a>参数</h1><ul>
+<li>shell程序中，参数本质上就是纯字符串，由程序决定怎么解析这些字符串</li>
+<li>比如执行了ls -l folder&#x2F;时，实际上是在运行&#x2F;bin&#x2F;ls这个程序 并给它传了一组参数’-l’ ‘folder&#x2F;‘</li>
+<li>在shell脚本内部，可以通过特殊语法访问这些参数。$1访问第一个参数</li>
+<li>$2到$9依次类推，$@以列表形式访问所有参数，$#获取参数格式，$获取参数个数，$0则是程序本身的名称</li>
+<li>对于带哦书程序，参数通常由选项和普通字符串组成</li>
+<li>选项特征是带-或者–。它们通常是可选的，用来修改程序的行为</li>
+<li>比如ls -l，改变了ls的输出格式</li>
+<li>很多时候–all和-a是等价的</li>
+<li>ls -l -a和ls -la</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">touch folder/&#123;a,b,c&#125;.py</span><br><span class="line"># 会被扩展为</span><br><span class="line">touch folder/a.py folder/b.py folder/c.py</span><br><span class="line"></span><br><span class="line">convert image.&#123;png,jpg&#125;</span><br><span class="line"># 会被扩展为</span><br><span class="line">convert image.png image.jpg</span><br><span class="line"></span><br><span class="line">cp /path/to/project/&#123;setup,build,deploy&#125;.sh /newpath</span><br><span class="line"># 会被扩展为</span><br><span class="line">cp /path/to/project/setup.sh /path/to/project/build.sh /path/to/project/deploy.sh /newpath</span><br><span class="line"></span><br><span class="line"># 通配符技巧也可以被结合</span><br><span class="line">mv *&#123;.py,.sh&#125; folder</span><br><span class="line"># 会移动所有 *.py 和 *.sh 文件</span><br></pre></td></tr></table></figure>
+<h1 id="流"><a href="#流" class="headerlink" title="流"></a>流</h1><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">cat myfile | grep -P &#x27;\d+&#x27; | uniq -c</span><br></pre></td></tr></table></figure>
+<ul>
+<li>grep同时在和cat、uniq两个程序通信</li>
+<li>这三个程序其实是同时运行的。也就是说，Shell并不是先执行cat，再执行grep，最后执行uniq。相反，三个程序会一起被启动</li>
+<li>Shell把cat的输出接到grep的输入，再把grep的输出接到uniq的输入。使用管道运算符|时，shell操作的就是从前一个程序流向后一个程序的数据流</li>
+<li>展示并发性</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">$ (sleep 15 &amp;&amp; cat numbers.txt) | grep -P &#x27;^\d$&#x27; | sort | uniq  &amp;</span><br><span class="line">[1] 12345</span><br><span class="line">$ ps | grep -P &#x27;(sleep|cat|grep|sort|uniq)&#x27;</span><br><span class="line">  32930 pts/1    00:00:00 sleep</span><br><span class="line">  32931 pts/1    00:00:00 grep</span><br><span class="line">  32932 pts/1    00:00:00 sort</span><br><span class="line">  32933 pts/1    00:00:00 uniq</span><br><span class="line">  32948 pts/1    00:00:00 grep</span><br></pre></td></tr></table></figure>
+<ul>
+<li>可以看到，除 <code>cat</code> 以外，其他进程都会马上开始运行。Shell 会先创建所有进程并连接好它们的流，而不是等一个结束再启动下一个。<code>cat</code> 只有在 <code>sleep</code> 结束后才会真正执行，然后输出流向 <code>grep</code>，后面同理。</li>
+<li>每一个程序都有一个输入流，叫stdin（standard input，标准输入）。使用管道时，stdin会自动连接。在脚本中，很多程序还接受-作为文件名，表示stdin读取</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"># 当数据从管道传输时，以下是等价的</span><br><span class="line">echo &quot;hello&quot; | grep &quot;hello&quot;</span><br><span class="line">echo &quot;hello&quot; | grep &quot;hello&quot; -</span><br></pre></td></tr></table></figure>
+<ul>
+<li>类似的，每个程序还有两个输出流：stdout和stderr。stdout时最常见的输出也是默认会通过管道传给下一个命令的。stderr是另一条流，程序用它输出警告和其他问题信息，这样这些内容就不会被管道中的下一个命令当成正常数据处理</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">$ ls /nonexistent</span><br><span class="line">ls: cannot access &#x27;/nonexistent&#x27;: No such file or directory</span><br><span class="line">$ ls /nonexistent | grep &quot;pattern&quot;</span><br><span class="line">ls: cannot access &#x27;/nonexistent&#x27;: No such file or directory</span><br><span class="line"># The error message still appears because stderr is not piped</span><br><span class="line">$ ls /nonexistent 2&gt;/dev/null</span><br><span class="line"># No output - stderr was redirected to /dev/null</span><br></pre></td></tr></table></figure>
+<ul>
+<li>Shell提供了专门的语法来重定向这些流</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"># 将标准输出（stdout）重定向到文件（覆盖）</span><br><span class="line">echo &quot;hello&quot; &gt; output.txt</span><br><span class="line"></span><br><span class="line"># 将标准输出（stdout）重定向到文件（追加）</span><br><span class="line">echo &quot;world&quot; &gt;&gt; output.txt</span><br><span class="line"></span><br><span class="line"># 将标准错误（stderr）重定向到文件</span><br><span class="line">ls foobar 2&gt; errors.txt</span><br><span class="line"></span><br><span class="line"># 将标准输出和标准错误同时重定向到同一个文件</span><br><span class="line">ls foobar &amp;&gt; all_output.txt</span><br><span class="line"></span><br><span class="line"># 从文件中重定向标准输入（stdin）</span><br><span class="line">grep &quot;pattern&quot; &lt; input.txt</span><br><span class="line"></span><br><span class="line"># 通过重定向到 /dev/null 来丢弃输出</span><br><span class="line">cmd &gt; /dev/null 2&gt;&amp;1</span><br></pre></td></tr></table></figure>
+<h1 id="环境变量"><a href="#环境变量" class="headerlink" title="环境变量"></a>环境变量</h1><ul>
+<li>在bash里，给变量赋值写成foo&#x3D;bar，读取变量值用%foo。注意foo &#x3D; bar是非法语法，因为shell会把它解析成调用程序foo，并传入参数<code>[&#39;=&#39;, &#39;bar&#39;]</code>。在shell中，空格的作用就是分隔参数。这个行为一开始不符合直觉，要特别记住</li>
+<li>shell变量没有类型，本质上都是字符串，还要注意，单引号和双引号在shell中并不能呼唤。’包起来的是字面量字符串，不展开变量、不做命令替换、也不处理转义序列；”包起来的则会</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">foo=bar</span><br><span class="line">echo &quot;$foo&quot;</span><br><span class="line"># 打印 bar</span><br><span class="line">echo &#x27;$foo&#x27;</span><br><span class="line"># 打印 $foo</span><br></pre></td></tr></table></figure>
+<ul>
+<li>要把一个命令的输出保存到变量里，我们会用命令替换</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">files=$(ls)</span><br><span class="line">echo &quot;$files&quot; | grep README</span><br><span class="line">echo &quot;$files&quot; | grep &quot;.py&quot;</span><br></pre></td></tr></table></figure>
+<ul>
+<li>ls的输出（stdout）会被存进变量$files，后面可以继续使用</li>
+<li>$files中保留了ls输出的换行符，所以grep等程序能把每一项当作独立的一行来处理</li>
+<li>另一个类似但没那么出名的特性就是进程替换</li>
+<li>&lt;(CMD),会执行CMD，把输出存入临时文件，再用临时文件替换掉&lt;()</li>
+<li>当某个命令要求通过文件而不是stdin传值时，这就很有用了</li>
+<li>比如，diff &lt;(ls src) &lt;(ls docs)会展示src和docs两个目录中文件列表的差异</li>
+<li>每当shell程序调用另一个程序时，它会顺带传过去一组变量，这就是环境变量。在shell里可以通过printenv查看当前环境变量，想显示给某个命令传环境变量，可以在命令前面直接加赋值</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">TZ=Asia/Tokyo date  # 打印东京的当前时间</span><br><span class="line">echo $TZ  # 这将为空，因为 TZ 仅为子命令设置</span><br></pre></td></tr></table></figure>
+<ul>
+<li>另一种方式是用内建命令export，它会修改当前shell的环境，之后启动的所有子进程都会继承这个变量</li>
+<li></li>
+</ul>
+
+  </div>
+
+  
+  <div class="about" data-pagefind-ignore>
+    <h2>关于本文</h2>
+    <div class="details">
+      <p>由 GuQing 撰写，采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 许可协议。</p>
+    </div>
+
+    
+  </div>
+  
+
+  
+    
+    <section class="container post-reading-route" data-post-navigation-controls hidden data-pagefind-ignore>
+      <fieldset class="post-reading-route-fieldset">
+        <legend class="post-reading-route-title">
+          <i class="bi bi-signpost-split" aria-hidden="true"></i>
+          <span>阅读线路</span>
+        </legend>
+
+        <div class="post-reading-route-layout">
+          <div class="post-reading-route-copy">
+            <p class="post-reading-route-summary" data-reading-route-summary>沿“MIT-Missing-Semester2026”连续阅读</p>
+            <p class="post-reading-route-hint">选择当前文章所属的标签或分类，并决定上下篇的排列顺序。</p>
+          </div>
+
+          <div class="post-reading-route-controls">
+            <label class="post-reading-route-field" data-reading-route-line-field>
+              <span>线路</span>
+              <select data-reading-route-line aria-describedby="reading-route-status">
+                
+                <optgroup label="按标签">
+                  
+                  <option value="t:MIT-Missing-Semester2026" selected>MIT-Missing-Semester2026</option>
+                  
+                </optgroup>
+                
+                
+                <optgroup label="按分类">
+                  
+                  <option value="c:Notes">Notes</option>
+                  
+                </optgroup>
+                
+                
+              </select>
+            </label>
+
+            <label class="post-reading-route-field">
+              <span>顺序</span>
+              <select data-reading-route-sort aria-describedby="reading-route-status">
+                
+                <option value="date-desc" selected>最新优先</option>
+                
+                <option value="date-asc">最早优先</option>
+                
+                <option value="title-asc">标题 A→Z</option>
+                
+                <option value="title-desc">标题 Z→A</option>
+                
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <p class="post-reading-route-status" id="reading-route-status" data-reading-route-status aria-live="polite">MIT-Missing-Semester2026 · 第 1 / 2 篇 · 已到本线路起点</p>
+      </fieldset>
+    </section>
+    
+
+    <div class="container post-navigation-shell" id="post-navigation" data-pagefind-ignore>
+      <div class="post-prev-next" data-post-navigation>
+        <div class="post-navigation-target previous is-boundary" data-nav-target="previous" aria-disabled="true">
+          <a
+            class="post-navigation-link"
+            data-nav-link
+            hidden
+          >
+            <span class="post-navigation-label"><i class="bi bi-arrow-left" aria-hidden="true"></i>上一篇</span>
+            <span class="post-navigation-title" data-nav-title></span>
+          </a>
+          <div class="post-navigation-boundary" data-nav-boundary>
+            <span class="post-navigation-label"><i class="bi bi-dash-lg" aria-hidden="true"></i>上一篇</span>
+            <span data-nav-boundary-text>本线路已到起点</span>
+          </div>
+        </div>
+
+        <div class="post-navigation-target next" data-nav-target="next" aria-disabled="false">
+          <a
+            class="post-navigation-link"
+            data-nav-link
+            href="/2026/09/30/Shell%E5%85%A5%E9%97%A8/?line=t%3AMIT-Missing-Semester2026&amp;sort=date-desc"
+          >
+            <span class="post-navigation-label">下一篇<i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            <span class="post-navigation-title" data-nav-title>Shell入门</span>
+          </a>
+          <div class="post-navigation-boundary" data-nav-boundary hidden>
+            <span class="post-navigation-label">下一篇<i class="bi bi-dash-lg" aria-hidden="true"></i></span>
+            <span data-nav-boundary-text>本线路已到终点</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+    <script type="application/json" id="post-navigation-data">{"version":1,"defaultLine":"t:MIT-Missing-Semester2026","defaultSort":"date-desc","contexts":[{"key":"t:MIT-Missing-Semester2026","type":"tag","name":"MIT-Missing-Semester2026","path":"tags/MIT-Missing-Semester2026/","modes":{"date-desc":{"previous":null,"next":{"title":"Shell入门","path":"2026/09/30/Shell入门/","date":"2026-09-29T16:00:00.000Z"},"position":1,"total":2},"date-asc":{"previous":null,"next":{"title":"Shell入门","path":"2026/09/30/Shell入门/","date":"2026-09-29T16:00:00.000Z"},"position":1,"total":2},"title-asc":{"previous":null,"next":{"title":"Shell入门","path":"2026/09/30/Shell入门/","date":"2026-09-29T16:00:00.000Z"},"position":1,"total":2},"title-desc":{"previous":{"title":"Shell入门","path":"2026/09/30/Shell入门/","date":"2026-09-29T16:00:00.000Z"},"next":null,"position":2,"total":2}}},{"key":"c:Notes","type":"category","name":"Notes","path":"categories/Notes/","modes":{"date-desc":{"previous":{"title":"预备知识","path":"2026/10/19/预备知识/","date":"2026-10-18T16:00:00.000Z"},"next":{"title":"Shell入门","path":"2026/09/30/Shell入门/","date":"2026-09-29T16:00:00.000Z"},"position":7,"total":63},"date-asc":{"previous":{"title":"脱壳","path":"2026/09/15/脱壳/","date":"2026-09-14T16:00:00.000Z"},"next":{"title":"Shell入门","path":"2026/09/30/Shell入门/","date":"2026-09-29T16:00:00.000Z"},"position":56,"total":63},"title-asc":{"previous":{"title":"结构体和类","path":"2026/10/30/结构体和类/","date":"2026-10-29T16:00:00.000Z"},"next":{"title":"数组和指针的寻址","path":"2026/10/28/数组和指针的寻址/","date":"2026-10-27T16:00:00.000Z"},"position":59,"total":63},"title-desc":{"previous":{"title":"数组和指针的寻址","path":"2026/10/28/数组和指针的寻址/","date":"2026-10-27T16:00:00.000Z"},"next":{"title":"结构体和类","path":"2026/10/30/结构体和类/","date":"2026-10-29T16:00:00.000Z"},"position":5,"total":63}}}],"labels":{"allPosts":"全部文章","summary":"沿“{name}”连续阅读","position":"{name} · 第 {current} / {total} 篇","atStart":"已到本线路起点","atEnd":"已到本线路终点","onlyOne":"本线路只有这一篇","previousBoundary":"本线路已到起点","nextBoundary":"本线路已到终点","unavailable":"当前阅读线路不可用"}}</script>
+    
+  
+
+  
+    
+    
+  
+</article>
+
+
+    </main>
+    <!-- Footer removed by user request -->
+
+
+    
+<script src="/js/main.js"></script>
+
+
+    
+
+    
+
+    
+    
+<script src="/js/scroll-reveal.js"></script>
+
+    
+
+    
+
+    
+
+    
+
+    
+<script src="/js/custom-effects.js"></script>
+
+
+    
+    
+<script src="/js/lightbox.js"></script>
+
+    
+<script src="/js/content-fold.js"></script>
+
+    
+<script src="/js/post-navigation.js"></script>
+
+    
+
+    
+<script src="/js/hero-stats.js"></script>
+
+
+    
+  </body>
+</html>

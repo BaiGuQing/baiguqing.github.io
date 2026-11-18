@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+  <head prefix="og: https://ogp.me/ns#">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  
+  <title>预备知识 - GuQing&#39;s Blog</title>
+  
+    <link rel="shortcut icon" href="/favicon.png">
+  
+  
+
+  <meta name="description" content="虚拟壳相关的基本知识 VMP保护后的程序信息PE 标志寄存器 汇编指令 标志位相关指令 虚拟函数的理解 虚拟机的理解 虚拟栈和虚拟寄存器">
+<meta property="og:type" content="article">
+<meta property="og:title" content="预备知识">
+<meta property="og:url" content="https://baiguqing.github.io/2026/10/19/%E9%A2%84%E5%A4%87%E7%9F%A5%E8%AF%86/index.html">
+<meta property="og:site_name" content="GuQing&#39;s Blog">
+<meta property="og:description" content="虚拟壳相关的基本知识 VMP保护后的程序信息PE 标志寄存器 汇编指令 标志位相关指令 虚拟函数的理解 虚拟机的理解 虚拟栈和虚拟寄存器">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610191933-1.png">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610191934.png">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610191934-1.png">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610191935.png">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610191936.png">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610191937.png">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610191937-2.png">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610191938.png">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610191939.png">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610191940.png">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610191940-1.png">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610191942.png">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610191943.png">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610191943-1.png">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610191944.png">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610191945.png">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610191946.png">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610191949.png">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610211622.png">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610211624.png">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610211625.png">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610211626.png">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610211628.png">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610241436.png">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610241437.png">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610241439.png">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610241439-1.png">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610241443.png">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610241445.png">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610241457.png">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610241501.png">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610241502.png">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610241504.png">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610241510.png">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610241513.png">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610241557.png">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610241613.png">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610241638.png">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610241640.png">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610241641.png">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610241643.png">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610241646.png">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610241647.png">
+<meta property="article:published_time" content="2026-10-18T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-10-24T08:48:12.521Z">
+<meta property="article:author" content="GuQing">
+<meta property="article:tag" content="VMP分析与还原">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://baiguqing.github.io/Images/202610191933-1.png">
+
+  <link rel="preconnect" href="https://rsms.me/">
+  <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+  
+  
+<link rel="stylesheet" href="https://unpkg.com/simple-icons-font@15/font/simple-icons.min.css">
+
+  
+  
+  
+<link rel="stylesheet" href="https://unpkg.com/bootstrap-icons@1/font/bootstrap-icons.min.css">
+
+  
+
+  
+<link rel="stylesheet" href="/css/var.css">
+
+  
+<link rel="stylesheet" href="/css/main.css">
+
+  
+<link rel="stylesheet" href="/css/typography.css">
+
+  
+<link rel="stylesheet" href="/css/code-highlighting.css">
+
+  
+  
+  
+<link rel="stylesheet" href="/css/components/card.css">
+
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/components/button.css">
+
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/components/badge.css">
+
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/components/utilities.css">
+
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/components/carousel.css">
+
+  
+  
+  
+<link rel="stylesheet" href="/css/nav.css">
+
+  
+<link rel="stylesheet" href="/css/paginator.css">
+
+  
+<link rel="stylesheet" href="/css/footer.css">
+
+  
+<link rel="stylesheet" href="/css/post-list.css">
+
+  
+  
+  
+<link rel="stylesheet" href="/css/toc.css">
+
+  
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/post.css">
+
+  
+  
+  
+<link rel="stylesheet" href="/css/lightbox.css">
+
+  
+<link rel="stylesheet" href="/css/content-fold.css">
+
+  
+  
+  
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/scroll-reveal.css">
+
+  
+  
+  
+<link rel="stylesheet" href="/css/view-transition.css">
+
+  
+  
+  
+  <script src="https://unpkg.com/lenis@1.3.26/dist/lenis.min.js"></script>
+  
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.26/dist/lenis.css">
+
+  
+<script src="/js/smooth-scroll.js"></script>
+
+  
+
+  
+
+  
+<link rel="stylesheet" href="/css/custom-enhancements.css">
+
+  
+<script src="/js/head.js"></script>
+
+
+  
+
+  
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+  <body data-color-scheme="auto" data-uppercase-categories="true" data-config-root="/" data-toc="true" data-toc-max-depth="6" data-scroll-reveal-disappear="true" data-scroll-reveal-query=".scroll-reveal, .post-list-item, .card, .friend-grid-item, .friend-apply, .content p img, .content li img, .content figure img, .content .block-large img" data-particle-frame-rate="unlimited" data-nav-blur-gradient="false" data-corner-squircle="true">
+    
+<script src="/js/body-top.js"></script>
+
+    <canvas id="site-particles" class="site-particles" aria-hidden="true"></canvas>
+    <a href="#main-content" id="skip-to-content">跳至主要内容</a>
+    
+
+<nav id="theme-nav">
+  <div class="inner">
+    <a class="title" href="/">GuQing&#39;s Blog</a>
+    <button type="button" class="nav-arrow" id="theme-nav-toggle" aria-label="切换导航菜单" aria-expanded="false" aria-controls="theme-nav-items"></button>
+    <div class="nav-items" id="theme-nav-items">
+      <a class="nav-item nav-item-home" href="/" style="--index: 0">主页</a>
+
+      
+      
+      <a class="nav-item" href="/About-Me" style="--index: 1">关于我</a>
+      
+      
+      <a class="nav-item" href="/friends" style="--index: 2">友链</a>
+      
+      
+      <a class="nav-item" href="/archives" style="--index: 3">归档</a>
+      
+      
+      <a class="nav-item" href="/tags" style="--index: 4">标签</a>
+      
+      
+      <a class="nav-item" href="/categories" style="--index: 5">分类</a>
+      
+      
+      <a class="nav-item is-icon" href="/search" style="--index: 6" aria-label="搜索" title="搜索"><i class="bi bi-search"></i></a>
+      
+      
+
+      
+      <div class="nav-item color-scheme-toggle" role="radiogroup" aria-label="颜色模式" style="--index: 7; margin-left: auto;">
+        <label>
+          <input type="radio" value="light" aria-label="浅色模式">
+          <span><i class="bi bi-sun" aria-hidden="true"></i></span>
+        </label>
+        <label>
+          <input type="radio" value="dark" aria-label="深色模式">
+          <span><i class="bi bi-moon-stars" aria-hidden="true"></i></span>
+        </label>
+        <label>
+          <input type="radio" value="auto" aria-label="跟随系统">
+          <span><i class="bi bi-circle-half" aria-hidden="true"></i></span>
+        </label>
+      </div>
+      
+      <button type="button" class="nav-item" id="theme-particle-toggle" style="--index: 8; margin-left: 10px;" aria-label="切换首页粒子效果" aria-pressed="true" title="切换首页粒子效果">
+        <i class="bi bi-stars" aria-hidden="true"></i>
+      </button>
+      
+    </div>
+  </div>
+</nav>
+
+    <main id="main-content" tabindex="-1" data-pagefind-body>
+      
+
+<article class="post">
+  
+  <div class="meta-card">
+    <h1 class="title" data-pagefind-meta="title">预备知识</h1>
+    
+    <div class="meta-info">
+      
+      <span class="meta-item date">
+        <i class="bi bi-calendar3"></i>
+        <time datetime="2026-10-19T00:00:00+08:00">2026-10-19</time>
+      </span>
+      
+
+      
+      <span class="meta-item categories text-uppercase">
+        <i class="bi bi-folder2-open"></i>
+        
+          <a href="/categories/Notes/">Notes</a>
+        
+      </span>
+      
+
+      
+      <span class="meta-item tags">
+        <i class="bi bi-tags"></i>
+        
+          <a href="/tags/VMP%E5%88%86%E6%9E%90%E4%B8%8E%E8%BF%98%E5%8E%9F/" class="tag">#VMP分析与还原</a>
+        
+      </span>
+      
+    </div>
+  </div>
+
+  <div class="content">
+    <h1 id="虚拟壳相关的基本知识"><a href="#虚拟壳相关的基本知识" class="headerlink" title="虚拟壳相关的基本知识"></a>虚拟壳相关的基本知识</h1><p><img src="/Images/202610191933-1.png" alt="202610191933 1" loading="lazy" decoding="async" width="852" height="423"><br><img src="/Images/202610191934.png" alt="截图 202610191934" loading="lazy" decoding="async" width="886" height="337"><br><img src="/Images/202610191934-1.png" alt="202610191934 1" loading="lazy" decoding="async" width="940" height="345"><br><img src="/Images/202610191935.png" alt="截图 202610191935" loading="lazy" decoding="async" width="1068" height="341"><br><img src="/Images/202610191936.png" alt="截图 202610191936" loading="lazy" decoding="async" width="1111" height="168"><br><img src="/Images/202610191937.png" alt="截图 202610191937" loading="lazy" decoding="async" width="1066" height="158"><br><img src="/Images/202610191937-2.png" alt="202610191937 2" loading="lazy" decoding="async" width="961" height="129"><br><img src="/Images/202610191938.png" alt="截图 202610191938" loading="lazy" decoding="async" width="1085" height="478"><br><img src="/Images/202610191939.png" alt="截图 202610191939" loading="lazy" decoding="async" width="1059" height="202"><br><img src="/Images/202610191940.png" alt="截图 202610191940" loading="lazy" decoding="async" width="1071" height="202"><br><img src="/Images/202610191940-1.png" alt="202610191940 1" loading="lazy" decoding="async" width="1079" height="152"></p>
+<h1 id="VMP保护后的程序信息"><a href="#VMP保护后的程序信息" class="headerlink" title="VMP保护后的程序信息"></a>VMP保护后的程序信息</h1><h2 id="PE"><a href="#PE" class="headerlink" title="PE"></a>PE</h2><p><img src="/Images/202610191942.png" alt="截图 202610191942" loading="lazy" decoding="async" width="1022" height="651"><br><img src="/Images/202610191943.png" alt="截图 202610191943" loading="lazy" decoding="async" width="1029" height="644"><br><img src="/Images/202610191943-1.png" alt="202610191943 1" loading="lazy" decoding="async" width="1186" height="672"><br><img src="/Images/202610191944.png" alt="截图 202610191944" loading="lazy" decoding="async" width="1041" height="651"><br><img src="/Images/202610191945.png" alt="截图 202610191945" loading="lazy" decoding="async" width="1006" height="645"><br><img src="/Images/202610191946.png" alt="截图 202610191946" loading="lazy" decoding="async" width="1179" height="626"><br><img src="/Images/202610191949.png" alt="截图 202610191949" loading="lazy" decoding="async" width="910" height="527"></p>
+<h1 id="标志寄存器"><a href="#标志寄存器" class="headerlink" title="标志寄存器"></a>标志寄存器</h1><p><img src="/Images/202610211622.png" alt="截图 202610211622" loading="lazy" decoding="async" width="816" height="644"><br><img src="/Images/202610211624.png" alt="截图 202610211624" loading="lazy" decoding="async" width="1130" height="575"><br><img src="/Images/202610211625.png" alt="截图 202610211625" loading="lazy" decoding="async" width="1177" height="652"><br><img src="/Images/202610211626.png" alt="截图 202610211626" loading="lazy" decoding="async" width="1238" height="482"><br><img src="/Images/202610211628.png" alt="截图 202610211628" loading="lazy" decoding="async" width="1239" height="635"></p>
+<h1 id="汇编指令"><a href="#汇编指令" class="headerlink" title="汇编指令"></a>汇编指令</h1><p><img src="/Images/202610241436.png" alt="截图 202610241436" loading="lazy" decoding="async" width="1190" height="582"><br><img src="/Images/202610241437.png" alt="截图 202610241437" loading="lazy" decoding="async" width="1206" height="564"><br><img src="/Images/202610241439.png" alt="截图 202610241439" loading="lazy" decoding="async" width="1028" height="604"><br><img src="/Images/202610241439-1.png" alt="202610241439 1" loading="lazy" decoding="async" width="1097" height="541"><br><img src="/Images/202610241443.png" alt="截图 202610241443" loading="lazy" decoding="async" width="1124" height="531"><br><img src="/Images/202610241445.png" alt="截图 202610241445" loading="lazy" decoding="async" width="1078" height="495"><br><img src="/Images/202610241457.png" alt="截图 202610241457" loading="lazy" decoding="async" width="974" height="533"></p>
+<h1 id="标志位相关指令"><a href="#标志位相关指令" class="headerlink" title="标志位相关指令"></a>标志位相关指令</h1><p><img src="/Images/202610241501.png" alt="截图 202610241501" loading="lazy" decoding="async" width="1204" height="530"><br><img src="/Images/202610241502.png" alt="截图 202610241502" loading="lazy" decoding="async" width="1150" height="363"><br><img src="/Images/202610241504.png" alt="截图 202610241504" loading="lazy" decoding="async" width="1227" height="564"></p>
+<h1 id="虚拟函数的理解"><a href="#虚拟函数的理解" class="headerlink" title="虚拟函数的理解"></a>虚拟函数的理解</h1><p><img src="/Images/202610241510.png" alt="截图 202610241510" loading="lazy" decoding="async" width="953" height="388"><br><img src="/Images/202610241513.png" alt="截图 202610241513" loading="lazy" decoding="async" width="1116" height="478"></p>
+<h1 id="虚拟机的理解"><a href="#虚拟机的理解" class="headerlink" title="虚拟机的理解"></a>虚拟机的理解</h1><p><img src="/Images/202610241557.png" alt="截图 202610241557" loading="lazy" decoding="async" width="1036" height="359"><br><img src="/Images/202610241613.png" alt="截图 202610241613" loading="lazy" decoding="async" width="839" height="580"></p>
+<h1 id="虚拟栈和虚拟寄存器"><a href="#虚拟栈和虚拟寄存器" class="headerlink" title="虚拟栈和虚拟寄存器"></a>虚拟栈和虚拟寄存器</h1><p><img src="/Images/202610241638.png" alt="截图 202610241638" loading="lazy" decoding="async" width="1115" height="612"><br><img src="/Images/202610241640.png" alt="截图 202610241640" loading="lazy" decoding="async" width="1103" height="613"><br><img src="/Images/202610241641.png" alt="截图 202610241641" loading="lazy" decoding="async" width="955" height="551"><br><img src="/Images/202610241643.png" alt="截图 202610241643" loading="lazy" decoding="async" width="1243" height="603"><br><img src="/Images/202610241646.png" alt="截图 202610241646" loading="lazy" decoding="async" width="1096" height="525"><br><img src="/Images/202610241647.png" alt="截图 202610241647" loading="lazy" decoding="async" width="1050" height="518"></p>
+
+  </div>
+
+  
+  <div class="about" data-pagefind-ignore>
+    <h2>关于本文</h2>
+    <div class="details">
+      <p>由 GuQing 撰写，采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 许可协议。</p>
+    </div>
+
+    
+  </div>
+  
+
+  
+    
+    <section class="container post-reading-route" data-post-navigation-controls hidden data-pagefind-ignore>
+      <fieldset class="post-reading-route-fieldset">
+        <legend class="post-reading-route-title">
+          <i class="bi bi-signpost-split" aria-hidden="true"></i>
+          <span>阅读线路</span>
+        </legend>
+
+        <div class="post-reading-route-layout">
+          <div class="post-reading-route-copy">
+            <p class="post-reading-route-summary" data-reading-route-summary>沿“VMP分析与还原”连续阅读</p>
+            <p class="post-reading-route-hint">选择当前文章所属的标签或分类，并决定上下篇的排列顺序。</p>
+          </div>
+
+          <div class="post-reading-route-controls">
+            <label class="post-reading-route-field" data-reading-route-line-field>
+              <span>线路</span>
+              <select data-reading-route-line aria-describedby="reading-route-status">
+                
+                <optgroup label="按标签">
+                  
+                  <option value="t:VMP分析与还原" selected>VMP分析与还原</option>
+                  
+                </optgroup>
+                
+                
+                <optgroup label="按分类">
+                  
+                  <option value="c:Notes">Notes</option>
+                  
+                </optgroup>
+                
+                
+              </select>
+            </label>
+
+            <label class="post-reading-route-field">
+              <span>顺序</span>
+              <select data-reading-route-sort aria-describedby="reading-route-status">
+                
+                <option value="date-desc" selected>最新优先</option>
+                
+                <option value="date-asc">最早优先</option>
+                
+                <option value="title-asc">标题 A→Z</option>
+                
+                <option value="title-desc">标题 Z→A</option>
+                
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <p class="post-reading-route-status" id="reading-route-status" data-reading-route-status aria-live="polite">VMP分析与还原 · 第 1 / 2 篇 · 已到本线路起点</p>
+      </fieldset>
+    </section>
+    
+
+    <div class="container post-navigation-shell" id="post-navigation" data-pagefind-ignore>
+      <div class="post-prev-next" data-post-navigation>
+        <div class="post-navigation-target previous is-boundary" data-nav-target="previous" aria-disabled="true">
+          <a class="post-navigation-link" data-nav-link hidden>
+            <span class="post-navigation-label"><i class="bi bi-arrow-left" aria-hidden="true"></i>上一篇</span>
+            <span class="post-navigation-title" data-nav-title></span>
+          </a>
+          <div class="post-navigation-boundary" data-nav-boundary>
+            <span class="post-navigation-label"><i class="bi bi-dash-lg" aria-hidden="true"></i>上一篇</span>
+            <span data-nav-boundary-text>本线路已到起点</span>
+          </div>
+        </div>
+
+        <div class="post-navigation-target next" data-nav-target="next" aria-disabled="false">
+          <a class="post-navigation-link" data-nav-link href="/2026/09/15/%E8%84%B1%E5%A3%B3/?line=t%3AVMP%E5%88%86%E6%9E%90%E4%B8%8E%E8%BF%98%E5%8E%9F&amp;sort=date-desc">
+            <span class="post-navigation-label">下一篇<i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            <span class="post-navigation-title" data-nav-title>脱壳</span>
+          </a>
+          <div class="post-navigation-boundary" data-nav-boundary hidden>
+            <span class="post-navigation-label">下一篇<i class="bi bi-dash-lg" aria-hidden="true"></i></span>
+            <span data-nav-boundary-text>本线路已到终点</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+    <script type="application/json" id="post-navigation-data">{"version":1,"defaultLine":"t:VMP分析与还原","defaultSort":"date-desc","contexts":[{"key":"t:VMP分析与还原","type":"tag","name":"VMP分析与还原","path":"tags/VMP分析与还原/","modes":{"date-desc":{"previous":null,"next":{"title":"脱壳","path":"2026/09/15/脱壳/","date":"2026-09-14T16:00:00.000Z"},"position":1,"total":2},"date-asc":{"previous":{"title":"脱壳","path":"2026/09/15/脱壳/","date":"2026-09-14T16:00:00.000Z"},"next":null,"position":2,"total":2},"title-asc":{"previous":{"title":"脱壳","path":"2026/09/15/脱壳/","date":"2026-09-14T16:00:00.000Z"},"next":null,"position":2,"total":2},"title-desc":{"previous":null,"next":{"title":"脱壳","path":"2026/09/15/脱壳/","date":"2026-09-14T16:00:00.000Z"},"position":1,"total":2}}},{"key":"c:Notes","type":"category","name":"Notes","path":"categories/Notes/","modes":{"date-desc":{"previous":{"title":"函数的工作原理","path":"2026/10/25/函数的工作原理/","date":"2026-10-24T16:00:00.000Z"},"next":{"title":"命令行环境","path":"2026/09/30/命令行环境/","date":"2026-09-29T16:00:00.000Z"},"position":6,"total":63},"date-asc":{"previous":{"title":"Shell入门","path":"2026/09/30/Shell入门/","date":"2026-09-29T16:00:00.000Z"},"next":{"title":"编译优化","path":"2026/10/25/编译优化/","date":"2026-10-24T16:00:00.000Z"},"position":58,"total":63},"title-asc":{"previous":{"title":"脱壳","path":"2026/09/15/脱壳/","date":"2026-09-14T16:00:00.000Z"},"next":{"title":"Shell入门","path":"2026/09/30/Shell入门/","date":"2026-09-29T16:00:00.000Z"},"position":62,"total":63},"title-desc":{"previous":{"title":"Shell入门","path":"2026/09/30/Shell入门/","date":"2026-09-29T16:00:00.000Z"},"next":{"title":"脱壳","path":"2026/09/15/脱壳/","date":"2026-09-14T16:00:00.000Z"},"position":2,"total":63}}}],"labels":{"allPosts":"全部文章","summary":"沿“{name}”连续阅读","position":"{name} · 第 {current} / {total} 篇","atStart":"已到本线路起点","atEnd":"已到本线路终点","onlyOne":"本线路只有这一篇","previousBoundary":"本线路已到起点","nextBoundary":"本线路已到终点","unavailable":"当前阅读线路不可用"}}</script>
+    
+  
+
+  
+    
+    
+  
+</article>
+
+
+    </main>
+    <!-- Footer removed by user request -->
+
+
+    
+<script src="/js/main.js"></script>
+
+
+    
+
+    
+
+    
+    
+<script src="/js/scroll-reveal.js"></script>
+
+    
+
+    
+
+    
+
+    
+
+    
+<script src="/js/custom-effects.js"></script>
+
+
+    
+    
+<script src="/js/lightbox.js"></script>
+
+    
+<script src="/js/content-fold.js"></script>
+
+    
+<script src="/js/post-navigation.js"></script>
+
+    
+
+    
+<script src="/js/hero-stats.js"></script>
+
+
+    
+  </body>
+</html>

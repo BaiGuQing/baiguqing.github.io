@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+  <head prefix="og: https://ogp.me/ns#">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  
+  <title>Shell入门 - GuQing&#39;s Blog</title>
+  
+    <link rel="shortcut icon" href="/favicon.png">
+  
+  
+
+  <meta name="description" content="Shell是什么 几乎所有能接触到的平台都提供了某种形式的Shell，其中很多还提供了很多个可选的Shell。虽然每个Shell细节不同，但核心都大同小异：允许你运行程序、向程序传入输入，并以半结构化的方式查看输出 在Linux和macOS上，这通常会打开Bourne Again Shell，简称bash。它是最广泛使用的shell之一。  在Shell中导航 当打开终端时，会看到这样的提示符">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Shell入门">
+<meta property="og:url" content="https://baiguqing.github.io/2026/09/30/Shell%E5%85%A5%E9%97%A8/index.html">
+<meta property="og:site_name" content="GuQing&#39;s Blog">
+<meta property="og:description" content="Shell是什么 几乎所有能接触到的平台都提供了某种形式的Shell，其中很多还提供了很多个可选的Shell。虽然每个Shell细节不同，但核心都大同小异：允许你运行程序、向程序传入输入，并以半结构化的方式查看输出 在Linux和macOS上，这通常会打开Bourne Again Shell，简称bash。它是最广泛使用的shell之一。  在Shell中导航 当打开终端时，会看到这样的提示符">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-09-29T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-09-30T08:37:04.073Z">
+<meta property="article:author" content="GuQing">
+<meta property="article:tag" content="MIT-Missing-Semester2026">
+<meta name="twitter:card" content="summary">
+
+  <link rel="preconnect" href="https://rsms.me/">
+  <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+  
+  
+<link rel="stylesheet" href="https://unpkg.com/simple-icons-font@15/font/simple-icons.min.css">
+
+  
+  
+  
+<link rel="stylesheet" href="https://unpkg.com/bootstrap-icons@1/font/bootstrap-icons.min.css">
+
+  
+
+  
+<link rel="stylesheet" href="/css/var.css">
+
+  
+<link rel="stylesheet" href="/css/main.css">
+
+  
+<link rel="stylesheet" href="/css/typography.css">
+
+  
+<link rel="stylesheet" href="/css/code-highlighting.css">
+
+  
+  
+  
+<link rel="stylesheet" href="/css/components/card.css">
+
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/components/button.css">
+
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/components/badge.css">
+
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/components/utilities.css">
+
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/components/carousel.css">
+
+  
+  
+  
+<link rel="stylesheet" href="/css/nav.css">
+
+  
+<link rel="stylesheet" href="/css/paginator.css">
+
+  
+<link rel="stylesheet" href="/css/footer.css">
+
+  
+<link rel="stylesheet" href="/css/post-list.css">
+
+  
+  
+  
+<link rel="stylesheet" href="/css/toc.css">
+
+  
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/post.css">
+
+  
+  
+  
+<link rel="stylesheet" href="/css/lightbox.css">
+
+  
+<link rel="stylesheet" href="/css/content-fold.css">
+
+  
+  
+  
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/scroll-reveal.css">
+
+  
+  
+  
+<link rel="stylesheet" href="/css/view-transition.css">
+
+  
+  
+  
+  <script src="https://unpkg.com/lenis@1.3.26/dist/lenis.min.js"></script>
+  
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.26/dist/lenis.css">
+
+  
+<script src="/js/smooth-scroll.js"></script>
+
+  
+
+  
+
+  
+<link rel="stylesheet" href="/css/custom-enhancements.css">
+
+  
+<script src="/js/head.js"></script>
+
+
+  
+
+  
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+  <body
+    data-color-scheme="auto"
+    data-uppercase-categories="true"
+    
+    data-config-root="/"
+    
+    data-toc="true"
+    data-toc-max-depth="6"
+    
+    
+    
+    data-scroll-reveal-disappear="true"
+    data-scroll-reveal-query=".scroll-reveal, .post-list-item, .card, .friend-grid-item, .friend-apply, .content p img, .content li img, .content figure img, .content .block-large img"
+    
+    data-particle-frame-rate="unlimited"
+    data-nav-blur-gradient="false"
+    data-corner-squircle="true"
+  >
+    
+<script src="/js/body-top.js"></script>
+
+    <canvas id="site-particles" class="site-particles" aria-hidden="true"></canvas>
+    <a href="#main-content" id="skip-to-content">跳至主要内容</a>
+    
+
+<nav id="theme-nav">
+  <div class="inner">
+    <a class="title" href="/">GuQing&#39;s Blog</a>
+    <button type="button" class="nav-arrow" id="theme-nav-toggle" aria-label="切换导航菜单" aria-expanded="false" aria-controls="theme-nav-items"></button>
+    <div class="nav-items" id="theme-nav-items">
+      <a class="nav-item nav-item-home" href="/" style="--index: 0">主页</a>
+
+      
+      
+      <a class="nav-item" href="/About-Me" style="--index: 1">关于我</a>
+      
+      
+      <a class="nav-item" href="/friends" style="--index: 2">友链</a>
+      
+      
+      <a class="nav-item" href="/archives" style="--index: 3">归档</a>
+      
+      
+      <a class="nav-item" href="/tags" style="--index: 4">标签</a>
+      
+      
+      <a class="nav-item" href="/categories" style="--index: 5">分类</a>
+      
+      
+      <a class="nav-item is-icon" href="/search" style="--index: 6" aria-label="搜索" title="搜索"><i class="bi bi-search"></i></a>
+      
+      
+
+      
+      <div class="nav-item color-scheme-toggle" role="radiogroup" aria-label="颜色模式" style="--index: 7; margin-left: auto;">
+        <label>
+          <input type="radio" value="light" aria-label="浅色模式">
+          <span><i class="bi bi-sun" aria-hidden="true"></i></span>
+        </label>
+        <label>
+          <input type="radio" value="dark" aria-label="深色模式">
+          <span><i class="bi bi-moon-stars" aria-hidden="true"></i></span>
+        </label>
+        <label>
+          <input type="radio" value="auto" aria-label="跟随系统">
+          <span><i class="bi bi-circle-half" aria-hidden="true"></i></span>
+        </label>
+      </div>
+      
+      <button type="button" class="nav-item" id="theme-particle-toggle" style="--index: 8; margin-left: 10px;" aria-label="切换首页粒子效果" aria-pressed="true" title="切换首页粒子效果">
+        <i class="bi bi-stars" aria-hidden="true"></i>
+      </button>
+      
+    </div>
+  </div>
+</nav>
+
+    <main id="main-content" tabindex="-1" data-pagefind-body>
+      
+
+<article class="post">
+  
+  <div class="meta-card">
+    <h1 class="title" data-pagefind-meta="title">Shell入门</h1>
+    
+    <div class="meta-info">
+      
+      <span class="meta-item date">
+        <i class="bi bi-calendar3"></i>
+        <time datetime="2026-09-30T00:00:00+08:00">2026-9-30</time>
+      </span>
+      
+
+      
+      <span class="meta-item categories text-uppercase">
+        <i class="bi bi-folder2-open"></i>
+        
+          <a href="/categories/Notes/">Notes</a>
+        
+      </span>
+      
+
+      
+      <span class="meta-item tags">
+        <i class="bi bi-tags"></i>
+        
+          <a href="/tags/MIT-Missing-Semester2026/" class="tag">#MIT-Missing-Semester2026</a>
+        
+      </span>
+      
+    </div>
+  </div>
+
+  <div class="content">
+    <h1 id="Shell是什么"><a href="#Shell是什么" class="headerlink" title="Shell是什么"></a>Shell是什么</h1><ul>
+<li>几乎所有能接触到的平台都提供了某种形式的Shell，其中很多还提供了很多个可选的Shell。虽然每个Shell细节不同，但核心都大同小异：允许你运行程序、向程序传入输入，并以半结构化的方式查看输出</li>
+<li>在Linux和macOS上，这通常会打开Bourne Again Shell，简称bash。它是最广泛使用的shell之一。</li>
+</ul>
+<h1 id="在Shell中导航"><a href="#在Shell中导航" class="headerlink" title="在Shell中导航"></a>在Shell中导航</h1><ul>
+<li>当打开终端时，会看到这样的提示符</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">baiguqing@GuQing:~$</span><br></pre></td></tr></table></figure>
+<ul>
+<li>这是Shell的主要交互界面，当前在名为baiguqing的机器上，当前位置是<code>~</code>，<code>$</code>代表当前用户不是root用户，在提示符后面输入命令，Shell会解释并执行它</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">baiguqing@GuQing:~$ date</span><br><span class="line">Wed Sep 30 14:57:21 CST 2026</span><br><span class="line">baiguqing@GuQing:~$</span><br></pre></td></tr></table></figure>
+<ul>
+<li>这里执行了date程序，它会打印当前的日期和时间</li>
+<li>也可以带上参数执行命令</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">baiguqing@GuQing:~$ echo hello</span><br><span class="line">hello</span><br></pre></td></tr></table></figure>
+<ul>
+<li>在上面的例子中，让Shell运行echo程序，并传入了参数hello，echo的功能很简单：就是把收到的参数打印出来。Shell解析这条命令时，会先按空白字符（空格、tab等）把整行拆分成若干部分，第一个单词就是要执行的程序，后面的每个单词都会作为参数传给它</li>
+<li>如果参数本身含有空格或者特殊字符（例如名为“My Program”的目录），有两种处理方式：<ul>
+<li>用`或者”把整个参数括起来，例如”My Program”</li>
+<li>只对需要的字符进行转义，用反斜杠\,例如My\ Program</li>
+</ul>
+</li>
+<li>man指令，即为manual（手册）的缩写。man可以帮助查询系统中任意命令的详细说明</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">baiguqing@GuQing:~$ man date</span><br></pre></td></tr></table></figure>
+<ul>
+<li>对于大多数命令来说，加上–help也能查看简单的帮助信息</li>
+<li>cd（change directory，切换目录）。它实际上就是Shell的内建命令，而不是独立程序（所以which cd会显示no cd found）。给它传入一个路径，该路径就会成为当前工作目录，提示符也会随之变化</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">baiguqing@GuQing:/bin$ cd /</span><br><span class="line">baiguqing@GuQing:/$ cd bin</span><br><span class="line">baiguqing@GuQing:/bin$ cd ~</span><br><span class="line">baiguqing@GuQing:~$</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>许多命令在未指定路径时候，默认作用于当前工作目录。如果不确定自己在那个目录，可以运行pwd（print working directory，打印当前工作目录），或者查看$PWD环境变量</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">baiguqing@GuQing:~$ echo $PWD</span><br><span class="line">/home/baiguqing</span><br></pre></td></tr></table></figure>
+<ul>
+<li>当前工作目录的另一个重要作用是让我们能够使用相对路径。到目前为止我们看到的都是绝对路径：以&#x2F;开头，给出了从文件系统根目录到目标位置的完整路径。实际使用中，相对路径更常用。对于相对路径，Shell会先在当前工作目录中查找路径的第一部分，然后逐级向下查找</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">baiguqing@GuQing:~$ cd /</span><br><span class="line">baiguqing@GuQing:/$ cd bin</span><br><span class="line">baiguqing@GuQing:/bin$</span><br></pre></td></tr></table></figure>
+<ul>
+<li>每个目录还都有两个特殊路径：.和..，其中.代表当前目录，..代表父目录</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">baiguqing@GuQing:~$ cd /</span><br><span class="line">baiguqing@GuQing:/$ cd bin/../bin/../bin/././../bin/..</span><br><span class="line">baiguqing@GuQing:/$</span><br></pre></td></tr></table></figure>
+<h1 id="Shell中有哪些可用的程序"><a href="#Shell中有哪些可用的程序" class="headerlink" title="Shell中有哪些可用的程序"></a>Shell中有哪些可用的程序</h1><ul>
+<li>Shell是怎么找的date或者echo这样的程序呢？当Shell需要执行一些命令时候，它会查询$PATH环境变量</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">baiguqing@GuQing:/$ echo $PATH</span><br></pre></td></tr></table></figure>
+<ul>
+<li>运行echo时，Shell识别出需要执行名为echo的程序，然后在PATH中以冒号分隔的目录列表里逐个搜索同名文件。找到后就运行它。</li>
+<li>可以用which查看某个命令实际对应哪个文件，也可以完全绕开PATH直接给出执行文件的完整路径</li>
+<li>这也说明了一个办法：列出PATH中所有目录的内容，就能知道Shell中有哪些程序可用，我们可以把目录传给ls程序来实现（list）</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">baiguqing@GuQing:/$ ls /bin</span><br></pre></td></tr></table></figure>
+<ul>
+<li>cat hello.txt 打印hello.txt的全部内容</li>
+<li>sort hello.txt 将hello.txt的各行按字典序排序后输出</li>
+<li>uniq hello.txt 去除hello.txt中连续重复的行</li>
+<li>head hello.txt 和 tail hello.txt 分别打印hello.txt的前几行和后几行</li>
+<li>grep pattern hello.txt 它会在指定文本文件中查找所有匹配的pattern行</li>
+<li>pattern实际上是正则表达式，可以描述非常复杂的匹配模式</li>
+<li>除了指定单个文件，你也可以指定一个目录作为搜索范围，并加上-r参数让grep递归搜索目录里所有文本文件，输出匹配的行</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sed -i &#x27;s/pattern/replacement/g&#x27; hello.txt</span><br></pre></td></tr></table></figure>
+<ul>
+<li>这条命令会把hello.txt中所有pattern替换为replacement。具体来说<ul>
+<li>-i参数代表直接修改文件，而不是只在终端输出替换后的内容</li>
+<li>s&#x2F;是sed语法里的替换的意思</li>
+<li>两个&#x2F;用来分隔匹配模式和替换内容</li>
+<li>结尾的&#x2F;g表示每一行中替换所有匹配项</li>
+</ul>
+</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">find ~/Downloads -type f -name &quot;*.zip&quot; -mtime +30</span><br></pre></td></tr></table></figure>
+<ul>
+<li>这会在Downloads目录中查找所有超过30天的zip文件</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">find ~ -type f -size +100M -exec ls -lh &#123;&#125; \;</span><br></pre></td></tr></table></figure>
+<ul>
+<li>这会在home目录中查找所有大于100M的文件并列出它们。注意，-exec接受一条命令，命令以;结尾。find会把每个匹配文件的路径替换到{}的位置</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">find . -name &quot;*.py&quot; -exec grep -l &quot;TODO&quot; &#123;&#125; \;</span><br></pre></td></tr></table></figure>
+<ul>
+<li>这会在当前工作目录下查找所有包含TODO（这个大写单词）的.py文件</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">awk &#x27;&#123;print $2&#125;&#x27; hello.csv</span><br></pre></td></tr></table></figure>
+<ul>
+<li>这条命令会打印hello.csv中每一行的第二列。如果你的文件是以都好分隔的，可以加上-F</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">awk -F, &#x27;&#123;print $2&#125;&#x27; hello.csv</span><br></pre></td></tr></table></figure>
+<h1 id="Shell语言（bash）"><a href="#Shell语言（bash）" class="headerlink" title="Shell语言（bash）"></a>Shell语言（bash）</h1><ul>
+<li>|，它可以把一个程序的输出连接到另一个程序的输入。之所以可行，是因为多数命令行程序在未给出file参数时，会从标准输入读取数据。|会把前面程序的标准输出作为后面程序的标准输入。借助这种机制，我们就能把多个Shell程序组合起来，这也是Shell如此高效的重要原因之一。</li>
+<li>事实上，大多数的Shell（如bash）本身都实现了一套完整的编程语言，就像python或ruby一样。它有变量、条件判断、循环和函数。你在Shell中执行命令时，本质上就是在编写一小段由Shell解释执行的代码。</li>
+<li><blockquote>
+<p>file把程序的标准输出写入file而不是显示在终端，方便后续分析。&gt;&gt; file追加到file而不是覆盖。&lt; file让程序从file读取输入而不是从键盘</p>
+</blockquote>
+</li>
+<li>if command1;then command2; command3; fi会先执行command1，成功后执行command2和command3.也可以加else分支。最常作为command1的是test命令，通常写为[,可用于判断文件是否存在（test -f file&#x2F;[-f file]）或字符串是否相等([“$var” &#x3D; “string”])等条件。</li>
+<li>还有两种循环：while和for</li>
+<li>while command1;do command2;command3;done逻辑与前面的if类似，不同在于：只要command不报错，就不断重复执行循环体</li>
+<li>for varname in a b c d；do command；done会执行command四次，每次把$varname依次设为a b c d</li>
+</ul>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span> i <span class="keyword">in</span> $(<span class="built_in">seq</span> 1 10);<span class="keyword">do</span></span><br></pre></td></tr></table></figure>
+<ul>
+<li>这会执行seq 1 10（输出1到10所有整数），然后用该命令的输出替换整个$()，得到一个循环10次的for循环。在较早的代码中，你可能会看到用反引号（for i in `seq 1 10`;do）做同样的事；但现在应优先使用$()，因为它支持嵌套。</li>
+</ul>
+
+  </div>
+
+  
+  <div class="about" data-pagefind-ignore>
+    <h2>关于本文</h2>
+    <div class="details">
+      <p>由 GuQing 撰写，采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 许可协议。</p>
+    </div>
+
+    
+  </div>
+  
+
+  
+    
+    <section class="container post-reading-route" data-post-navigation-controls hidden data-pagefind-ignore>
+      <fieldset class="post-reading-route-fieldset">
+        <legend class="post-reading-route-title">
+          <i class="bi bi-signpost-split" aria-hidden="true"></i>
+          <span>阅读线路</span>
+        </legend>
+
+        <div class="post-reading-route-layout">
+          <div class="post-reading-route-copy">
+            <p class="post-reading-route-summary" data-reading-route-summary>沿“MIT-Missing-Semester2026”连续阅读</p>
+            <p class="post-reading-route-hint">选择当前文章所属的标签或分类，并决定上下篇的排列顺序。</p>
+          </div>
+
+          <div class="post-reading-route-controls">
+            <label class="post-reading-route-field" data-reading-route-line-field>
+              <span>线路</span>
+              <select data-reading-route-line aria-describedby="reading-route-status">
+                
+                <optgroup label="按标签">
+                  
+                  <option value="t:MIT-Missing-Semester2026" selected>MIT-Missing-Semester2026</option>
+                  
+                </optgroup>
+                
+                
+                <optgroup label="按分类">
+                  
+                  <option value="c:Notes">Notes</option>
+                  
+                </optgroup>
+                
+                
+              </select>
+            </label>
+
+            <label class="post-reading-route-field">
+              <span>顺序</span>
+              <select data-reading-route-sort aria-describedby="reading-route-status">
+                
+                <option value="date-desc" selected>最新优先</option>
+                
+                <option value="date-asc">最早优先</option>
+                
+                <option value="title-asc">标题 A→Z</option>
+                
+                <option value="title-desc">标题 Z→A</option>
+                
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <p class="post-reading-route-status" id="reading-route-status" data-reading-route-status aria-live="polite">MIT-Missing-Semester2026 · 第 2 / 2 篇 · 已到本线路终点</p>
+      </fieldset>
+    </section>
+    
+
+    <div class="container post-navigation-shell" id="post-navigation" data-pagefind-ignore>
+      <div class="post-prev-next" data-post-navigation>
+        <div class="post-navigation-target previous" data-nav-target="previous" aria-disabled="false">
+          <a
+            class="post-navigation-link"
+            data-nav-link
+            href="/2026/09/30/%E5%91%BD%E4%BB%A4%E8%A1%8C%E7%8E%AF%E5%A2%83/?line=t%3AMIT-Missing-Semester2026&amp;sort=date-desc"
+          >
+            <span class="post-navigation-label"><i class="bi bi-arrow-left" aria-hidden="true"></i>上一篇</span>
+            <span class="post-navigation-title" data-nav-title>命令行环境</span>
+          </a>
+          <div class="post-navigation-boundary" data-nav-boundary hidden>
+            <span class="post-navigation-label"><i class="bi bi-dash-lg" aria-hidden="true"></i>上一篇</span>
+            <span data-nav-boundary-text>本线路已到起点</span>
+          </div>
+        </div>
+
+        <div class="post-navigation-target next is-boundary" data-nav-target="next" aria-disabled="true">
+          <a
+            class="post-navigation-link"
+            data-nav-link
+            hidden
+          >
+            <span class="post-navigation-label">下一篇<i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            <span class="post-navigation-title" data-nav-title></span>
+          </a>
+          <div class="post-navigation-boundary" data-nav-boundary>
+            <span class="post-navigation-label">下一篇<i class="bi bi-dash-lg" aria-hidden="true"></i></span>
+            <span data-nav-boundary-text>本线路已到终点</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+    <script type="application/json" id="post-navigation-data">{"version":1,"defaultLine":"t:MIT-Missing-Semester2026","defaultSort":"date-desc","contexts":[{"key":"t:MIT-Missing-Semester2026","type":"tag","name":"MIT-Missing-Semester2026","path":"tags/MIT-Missing-Semester2026/","modes":{"date-desc":{"previous":{"title":"命令行环境","path":"2026/09/30/命令行环境/","date":"2026-09-29T16:00:00.000Z"},"next":null,"position":2,"total":2},"date-asc":{"previous":{"title":"命令行环境","path":"2026/09/30/命令行环境/","date":"2026-09-29T16:00:00.000Z"},"next":null,"position":2,"total":2},"title-asc":{"previous":{"title":"命令行环境","path":"2026/09/30/命令行环境/","date":"2026-09-29T16:00:00.000Z"},"next":null,"position":2,"total":2},"title-desc":{"previous":null,"next":{"title":"命令行环境","path":"2026/09/30/命令行环境/","date":"2026-09-29T16:00:00.000Z"},"position":1,"total":2}}},{"key":"c:Notes","type":"category","name":"Notes","path":"categories/Notes/","modes":{"date-desc":{"previous":{"title":"命令行环境","path":"2026/09/30/命令行环境/","date":"2026-09-29T16:00:00.000Z"},"next":{"title":"脱壳","path":"2026/09/15/脱壳/","date":"2026-09-14T16:00:00.000Z"},"position":8,"total":63},"date-asc":{"previous":{"title":"命令行环境","path":"2026/09/30/命令行环境/","date":"2026-09-29T16:00:00.000Z"},"next":{"title":"预备知识","path":"2026/10/19/预备知识/","date":"2026-10-18T16:00:00.000Z"},"position":57,"total":63},"title-asc":{"previous":{"title":"预备知识","path":"2026/10/19/预备知识/","date":"2026-10-18T16:00:00.000Z"},"next":null,"position":63,"total":63},"title-desc":{"previous":null,"next":{"title":"预备知识","path":"2026/10/19/预备知识/","date":"2026-10-18T16:00:00.000Z"},"position":1,"total":63}}}],"labels":{"allPosts":"全部文章","summary":"沿“{name}”连续阅读","position":"{name} · 第 {current} / {total} 篇","atStart":"已到本线路起点","atEnd":"已到本线路终点","onlyOne":"本线路只有这一篇","previousBoundary":"本线路已到起点","nextBoundary":"本线路已到终点","unavailable":"当前阅读线路不可用"}}</script>
+    
+  
+
+  
+    
+    
+  
+</article>
+
+
+    </main>
+    <!-- Footer removed by user request -->
+
+
+    
+<script src="/js/main.js"></script>
+
+
+    
+
+    
+
+    
+    
+<script src="/js/scroll-reveal.js"></script>
+
+    
+
+    
+
+    
+
+    
+
+    
+<script src="/js/custom-effects.js"></script>
+
+
+    
+    
+<script src="/js/lightbox.js"></script>
+
+    
+<script src="/js/content-fold.js"></script>
+
+    
+<script src="/js/post-navigation.js"></script>
+
+    
+
+    
+<script src="/js/hero-stats.js"></script>
+
+
+    
+  </body>
+</html>

@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+  <head prefix="og: https://ogp.me/ns#">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  
+  <title>变量在内存中的位置和访问方式 - GuQing&#39;s Blog</title>
+  
+    <link rel="shortcut icon" href="/favicon.png">
+  
+  
+
+  <meta name="description" content="全局变量和局部变量的区别 全局变量在文件中的地址定位和常量相同，也需要减去基地址，然后查阅节表得到文件地址。通常，在PE文件的只读数据节中，常量的节属性被修饰为不可写，而全局变量和静态变量则在属性为可读写的数据节中。 具有初始值的全局变量，其值在链接时被写入创建的PE文件中，当用户执行该文件时，操作系统先分析这个PE中的数据，将各节中的数据填入对应的虚拟内存地址中。这时全局变量就已经存在了，PE的">
+<meta property="og:type" content="article">
+<meta property="og:title" content="变量在内存中的位置和访问方式">
+<meta property="og:url" content="https://baiguqing.github.io/2026/10/26/%E5%8F%98%E9%87%8F%E5%9C%A8%E5%86%85%E5%AD%98%E4%B8%AD%E7%9A%84%E4%BD%8D%E7%BD%AE%E5%92%8C%E8%AE%BF%E9%97%AE%E6%96%B9%E5%BC%8F/index.html">
+<meta property="og:site_name" content="GuQing&#39;s Blog">
+<meta property="og:description" content="全局变量和局部变量的区别 全局变量在文件中的地址定位和常量相同，也需要减去基地址，然后查阅节表得到文件地址。通常，在PE文件的只读数据节中，常量的节属性被修饰为不可写，而全局变量和静态变量则在属性为可读写的数据节中。 具有初始值的全局变量，其值在链接时被写入创建的PE文件中，当用户执行该文件时，操作系统先分析这个PE中的数据，将各节中的数据填入对应的虚拟内存地址中。这时全局变量就已经存在了，PE的">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610271644.png">
+<meta property="article:published_time" content="2026-10-25T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-10-27T08:52:37.333Z">
+<meta property="article:author" content="GuQing">
+<meta property="article:tag" content="Cpp反编译与逆向分析技术解密">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://baiguqing.github.io/Images/202610271644.png">
+
+  <link rel="preconnect" href="https://rsms.me/">
+  <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+  
+  
+<link rel="stylesheet" href="https://unpkg.com/simple-icons-font@15/font/simple-icons.min.css">
+
+  
+  
+  
+<link rel="stylesheet" href="https://unpkg.com/bootstrap-icons@1/font/bootstrap-icons.min.css">
+
+  
+
+  
+<link rel="stylesheet" href="/css/var.css">
+
+  
+<link rel="stylesheet" href="/css/main.css">
+
+  
+<link rel="stylesheet" href="/css/typography.css">
+
+  
+<link rel="stylesheet" href="/css/code-highlighting.css">
+
+  
+  
+  
+<link rel="stylesheet" href="/css/components/card.css">
+
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/components/button.css">
+
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/components/badge.css">
+
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/components/utilities.css">
+
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/components/carousel.css">
+
+  
+  
+  
+<link rel="stylesheet" href="/css/nav.css">
+
+  
+<link rel="stylesheet" href="/css/paginator.css">
+
+  
+<link rel="stylesheet" href="/css/footer.css">
+
+  
+<link rel="stylesheet" href="/css/post-list.css">
+
+  
+  
+  
+<link rel="stylesheet" href="/css/toc.css">
+
+  
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/post.css">
+
+  
+  
+  
+<link rel="stylesheet" href="/css/lightbox.css">
+
+  
+<link rel="stylesheet" href="/css/content-fold.css">
+
+  
+  
+  
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/scroll-reveal.css">
+
+  
+  
+  
+<link rel="stylesheet" href="/css/view-transition.css">
+
+  
+  
+  
+  <script src="https://unpkg.com/lenis@1.3.26/dist/lenis.min.js"></script>
+  
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.26/dist/lenis.css">
+
+  
+<script src="/js/smooth-scroll.js"></script>
+
+  
+
+  
+
+  
+<link rel="stylesheet" href="/css/custom-enhancements.css">
+
+  
+<script src="/js/head.js"></script>
+
+
+  
+
+  
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+  <body data-color-scheme="auto" data-uppercase-categories="true" data-config-root="/" data-toc="true" data-toc-max-depth="6" data-scroll-reveal-disappear="true" data-scroll-reveal-query=".scroll-reveal, .post-list-item, .card, .friend-grid-item, .friend-apply, .content p img, .content li img, .content figure img, .content .block-large img" data-particle-frame-rate="unlimited" data-nav-blur-gradient="false" data-corner-squircle="true">
+    
+<script src="/js/body-top.js"></script>
+
+    <canvas id="site-particles" class="site-particles" aria-hidden="true"></canvas>
+    <a href="#main-content" id="skip-to-content">跳至主要内容</a>
+    
+
+<nav id="theme-nav">
+  <div class="inner">
+    <a class="title" href="/">GuQing&#39;s Blog</a>
+    <button type="button" class="nav-arrow" id="theme-nav-toggle" aria-label="切换导航菜单" aria-expanded="false" aria-controls="theme-nav-items"></button>
+    <div class="nav-items" id="theme-nav-items">
+      <a class="nav-item nav-item-home" href="/" style="--index: 0">主页</a>
+
+      
+      
+      <a class="nav-item" href="/About-Me" style="--index: 1">关于我</a>
+      
+      
+      <a class="nav-item" href="/friends" style="--index: 2">友链</a>
+      
+      
+      <a class="nav-item" href="/archives" style="--index: 3">归档</a>
+      
+      
+      <a class="nav-item" href="/tags" style="--index: 4">标签</a>
+      
+      
+      <a class="nav-item" href="/categories" style="--index: 5">分类</a>
+      
+      
+      <a class="nav-item is-icon" href="/search" style="--index: 6" aria-label="搜索" title="搜索"><i class="bi bi-search"></i></a>
+      
+      
+
+      
+      <div class="nav-item color-scheme-toggle" role="radiogroup" aria-label="颜色模式" style="--index: 7; margin-left: auto;">
+        <label>
+          <input type="radio" value="light" aria-label="浅色模式">
+          <span><i class="bi bi-sun" aria-hidden="true"></i></span>
+        </label>
+        <label>
+          <input type="radio" value="dark" aria-label="深色模式">
+          <span><i class="bi bi-moon-stars" aria-hidden="true"></i></span>
+        </label>
+        <label>
+          <input type="radio" value="auto" aria-label="跟随系统">
+          <span><i class="bi bi-circle-half" aria-hidden="true"></i></span>
+        </label>
+      </div>
+      
+      <button type="button" class="nav-item" id="theme-particle-toggle" style="--index: 8; margin-left: 10px;" aria-label="切换首页粒子效果" aria-pressed="true" title="切换首页粒子效果">
+        <i class="bi bi-stars" aria-hidden="true"></i>
+      </button>
+      
+    </div>
+  </div>
+</nav>
+
+    <main id="main-content" tabindex="-1" data-pagefind-body>
+      
+
+<article class="post">
+  
+  <div class="meta-card">
+    <h1 class="title" data-pagefind-meta="title">变量在内存中的位置和访问方式</h1>
+    
+    <div class="meta-info">
+      
+      <span class="meta-item date">
+        <i class="bi bi-calendar3"></i>
+        <time datetime="2026-10-26T00:00:00+08:00">2026-10-26</time>
+      </span>
+      
+
+      
+      <span class="meta-item categories text-uppercase">
+        <i class="bi bi-folder2-open"></i>
+        
+          <a href="/categories/Notes/">Notes</a>
+        
+      </span>
+      
+
+      
+      <span class="meta-item tags">
+        <i class="bi bi-tags"></i>
+        
+          <a href="/tags/Cpp%E5%8F%8D%E7%BC%96%E8%AF%91%E4%B8%8E%E9%80%86%E5%90%91%E5%88%86%E6%9E%90%E6%8A%80%E6%9C%AF%E8%A7%A3%E5%AF%86/" class="tag">#Cpp反编译与逆向分析技术解密</a>
+        
+      </span>
+      
+    </div>
+  </div>
+
+  <div class="content">
+    <h1 id="全局变量和局部变量的区别"><a href="#全局变量和局部变量的区别" class="headerlink" title="全局变量和局部变量的区别"></a>全局变量和局部变量的区别</h1><ul>
+<li>全局变量在文件中的地址定位和常量相同，也需要减去基地址，然后查阅节表得到文件地址。通常，在PE文件的只读数据节中，常量的节属性被修饰为不可写，而全局变量和静态变量则在属性为可读写的数据节中。</li>
+<li>具有初始值的全局变量，其值在链接时被写入创建的PE文件中，当用户执行该文件时，操作系统先分析这个PE中的数据，将各节中的数据填入对应的虚拟内存地址中。这时全局变量就已经存在了，PE的分析和加载工作完成后，才开始执行入口点的代码。因此全局变量不受作用域的影响，在程序中的任何位置都可以被访问 和使用。</li>
+<li>通过对全局变量的初步分析可知，它和常量类似，被写入文件，因此生命周期与所在模块相同。全局变量和局部变量的最大区别就是生命周期不同。全局变量生命周期起始于所在执行文件被操作系统加载后，执行第一条代码前，这个时候已经具有内存地址了。程序结束运行并退出后，全局变量将被销毁。因此，全局变量可以在程序中的任何位置使用。而局部变量的生命周期则局限于函数作用域内，若超出作用域，则由栈平衡操作来释放局部变量的空间。对于由“{ }”划分的块作用域，其内部的局部变量生命周期和函数作用域一致，但是编译器会在编译前检查语法，限制块外代码的访问。</li>
+<li>在访问方式上，局部变量是通过栈指针相对间接访问的，而全局变量的内存地址在全局数据区中，通过栈指针无法访问到。</li>
+<li>全局变量在内存中的地址顺序是先定义的变量在低地址，后定义的变量在高地址。有此特性即可根据反汇编代码中全局变量的所在地址，还原出高级代码中全局变量定义的先后顺序，更进一步接近源码。 下面对全局变量和局部变量的特征进行总结。</li>
+<li>全局变量的特征如下所示。<ul>
+<li>所在地址为数据区，生命周期与所在模块一致。</li>
+<li>使用立即数间接访问。</li>
+</ul>
+</li>
+<li>局部变量的特征如下所示。<ul>
+<li>所在地址为栈区，生命周期与所在的函数作用域一致。</li>
+<li>使用ebp或esp间接访问。</li>
+</ul>
+</li>
+</ul>
+<h1 id="局部静态变量的工作方式"><a href="#局部静态变量的工作方式" class="headerlink" title="局部静态变量的工作方式"></a>局部静态变量的工作方式</h1><ul>
+<li>静态变量分为全局静态变量和局部静态变量，全局静态变量和全局变量类似，只是全局静态变量只能在当前文件内使用。但这只是在编译之前的语法检查过程中，对访问外部的全局静态变量做出的限制。全局静态变量的生命周期和全局变量是一样的，而且在反汇编代码中它们也并无二致。也就是说，全局静态变量和全局变量在内存结构和访问原理上都是一样的，相当于全局静态变量等价于编译器限制外部源码文件访问的全局变量。</li>
+<li>局部静态变量比较特殊，它不会随作用域的结束而消失，并且在未进入作用域之前就已经存在了，其生命周期也和全局变量相同。那么编译器是如何做到使局部静态变量与全局变量的生命周期相同，但作用域不同的呢？实际上，局部静态变量和全局变量都保存在执行文件的数据区中，但由于局部静态变量被定义在某一作用域内，让我们产生了错觉，误认为此处为它的生命起始点。实则不然，局部静态变量会预先被作为全局变量处理，而它的初始化部分只是在做赋值操作而已。</li>
+<li>当局部静态变量被初始化为常量值时，这个局部静态变量在初始化过程中不会产生任何代码，如图7-4所示。</li>
+<li><img src="/Images/202610271644.png" alt="截图 202610271644" loading="lazy" decoding="async" width="737" height="298"></li>
+<li>因为初始化的数值为常量，所以多次初始化也不会产生变化。因此无须再做初始化标志，编译器直接以全局变量的方式进行处理，优化了代码，提升了效率。虽然转换为了全局变量，但仍然不可以超出作用域访问。那么编译器是如何让其他作用域对局部静态变量不可见的呢？答案是通过名称粉碎法，在编译期将静态变量重新命名。<ul>
+<li>静态变量值为初始值，其来源可能因程序不同而不同。测试标志位。</li>
+<li>跳转成功，表示已经被初始化。</li>
+<li>初始化静态变量。</li>
+<li>修改该静态变量初始化标志位。</li>
+</ul>
+</li>
+<li>在分析过程中，如果遇到以上代码块，表示符合局部静态变量的基本特征，可判定为局部静态变量的初始化过程。在分析的过程中应注意对测试标志位的操作</li>
+</ul>
+<h1 id="堆变量"><a href="#堆变量" class="headerlink" title="堆变量"></a>堆变量</h1><ul>
+<li>堆变量是所有变量表现形式中最容易识别的。在C\C++中，使用malloc与new申请堆空间，返回的数据便是申请的堆空间地址。使用free与delete释放堆空间，但需要在申请堆空间时得到的首地址，如果这个首地址丢失，将无法释放堆空间，最终导致内存泄漏。</li>
+<li>32位程序保存堆空间首地址变量大小为4字节的指针类型，64位程序为8个字节。其访问方式按作用域划分，和之前介绍过的全局、局部以及静态变量的表现形式相同，故不再讲解。</li>
+<li>C++中的new与delete属于运算符，在没有定义重载的情况下，它们的执行过程与malloc、free类似</li>
+<li>使用new申请堆空间最终也会用到malloc。当它们被执行后，会返回申请堆空间的首地址（calloc、realloc与malloc类似，本节只对malloc进行介绍）。</li>
+<li>堆空间的分配类似于商场中的商铺管理，malloc是从商场的空地中划分出一块作为商铺，而new则是直接租用划分好的商铺。由于malloc没有经过商场的营业规定，因此需要将申请好的堆进行强制转换以说明其类型，而new则无须这种操作，可以直接使用。</li>
+<li>当不再使用堆内存时，需要调用free与delete释放对应的堆。相当于退租时将商铺归还给商场，商场将商铺回收，用于下次出租。</li>
+<li>那么这个出租、回收、再出租的过程如何实现呢？物业部门利用表格记录每次租出的商铺，回收商铺后，再修改表格中对应的记录，将对应铺位的状态置为“空闲”。当再次租用时，便会检查空闲的商铺是否符合要求，然后再次分配出租。堆空间的管理也是如此，通过表格记录每次申请的堆空间的信息。</li>
+</ul>
+
+  </div>
+
+  
+  <div class="about" data-pagefind-ignore>
+    <h2>关于本文</h2>
+    <div class="details">
+      <p>由 GuQing 撰写，采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 许可协议。</p>
+    </div>
+
+    
+  </div>
+  
+
+  
+    
+    <section class="container post-reading-route" data-post-navigation-controls hidden data-pagefind-ignore>
+      <fieldset class="post-reading-route-fieldset">
+        <legend class="post-reading-route-title">
+          <i class="bi bi-signpost-split" aria-hidden="true"></i>
+          <span>阅读线路</span>
+        </legend>
+
+        <div class="post-reading-route-layout">
+          <div class="post-reading-route-copy">
+            <p class="post-reading-route-summary" data-reading-route-summary>沿“Cpp反编译与逆向分析技术解密”连续阅读</p>
+            <p class="post-reading-route-hint">选择当前文章所属的标签或分类，并决定上下篇的排列顺序。</p>
+          </div>
+
+          <div class="post-reading-route-controls">
+            <label class="post-reading-route-field" data-reading-route-line-field>
+              <span>线路</span>
+              <select data-reading-route-line aria-describedby="reading-route-status">
+                
+                <optgroup label="按标签">
+                  
+                  <option value="t:Cpp反编译与逆向分析技术解密" selected>Cpp反编译与逆向分析技术解密</option>
+                  
+                </optgroup>
+                
+                
+                <optgroup label="按分类">
+                  
+                  <option value="c:Notes">Notes</option>
+                  
+                </optgroup>
+                
+                
+              </select>
+            </label>
+
+            <label class="post-reading-route-field">
+              <span>顺序</span>
+              <select data-reading-route-sort aria-describedby="reading-route-status">
+                
+                <option value="date-desc" selected>最新优先</option>
+                
+                <option value="date-asc">最早优先</option>
+                
+                <option value="title-asc">标题 A→Z</option>
+                
+                <option value="title-desc">标题 Z→A</option>
+                
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <p class="post-reading-route-status" id="reading-route-status" data-reading-route-status aria-live="polite">Cpp反编译与逆向分析技术解密 · 第 3 / 5 篇</p>
+      </fieldset>
+    </section>
+    
+
+    <div class="container post-navigation-shell" id="post-navigation" data-pagefind-ignore>
+      <div class="post-prev-next" data-post-navigation>
+        <div class="post-navigation-target previous" data-nav-target="previous" aria-disabled="false">
+          <a class="post-navigation-link" data-nav-link href="/2026/10/28/%E6%95%B0%E7%BB%84%E5%92%8C%E6%8C%87%E9%92%88%E7%9A%84%E5%AF%BB%E5%9D%80/?line=t%3ACpp%E5%8F%8D%E7%BC%96%E8%AF%91%E4%B8%8E%E9%80%86%E5%90%91%E5%88%86%E6%9E%90%E6%8A%80%E6%9C%AF%E8%A7%A3%E5%AF%86&amp;sort=date-desc">
+            <span class="post-navigation-label"><i class="bi bi-arrow-left" aria-hidden="true"></i>上一篇</span>
+            <span class="post-navigation-title" data-nav-title>数组和指针的寻址</span>
+          </a>
+          <div class="post-navigation-boundary" data-nav-boundary hidden>
+            <span class="post-navigation-label"><i class="bi bi-dash-lg" aria-hidden="true"></i>上一篇</span>
+            <span data-nav-boundary-text>本线路已到起点</span>
+          </div>
+        </div>
+
+        <div class="post-navigation-target next" data-nav-target="next" aria-disabled="false">
+          <a class="post-navigation-link" data-nav-link href="/2026/10/25/%E7%BC%96%E8%AF%91%E4%BC%98%E5%8C%96/?line=t%3ACpp%E5%8F%8D%E7%BC%96%E8%AF%91%E4%B8%8E%E9%80%86%E5%90%91%E5%88%86%E6%9E%90%E6%8A%80%E6%9C%AF%E8%A7%A3%E5%AF%86&amp;sort=date-desc">
+            <span class="post-navigation-label">下一篇<i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            <span class="post-navigation-title" data-nav-title>编译优化</span>
+          </a>
+          <div class="post-navigation-boundary" data-nav-boundary hidden>
+            <span class="post-navigation-label">下一篇<i class="bi bi-dash-lg" aria-hidden="true"></i></span>
+            <span data-nav-boundary-text>本线路已到终点</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+    <script type="application/json" id="post-navigation-data">{"version":1,"defaultLine":"t:Cpp反编译与逆向分析技术解密","defaultSort":"date-desc","contexts":[{"key":"t:Cpp反编译与逆向分析技术解密","type":"tag","name":"Cpp反编译与逆向分析技术解密","path":"tags/Cpp反编译与逆向分析技术解密/","modes":{"date-desc":{"previous":{"title":"数组和指针的寻址","path":"2026/10/28/数组和指针的寻址/","date":"2026-10-27T16:00:00.000Z"},"next":{"title":"编译优化","path":"2026/10/25/编译优化/","date":"2026-10-24T16:00:00.000Z"},"position":3,"total":5},"date-asc":{"previous":{"title":"函数的工作原理","path":"2026/10/25/函数的工作原理/","date":"2026-10-24T16:00:00.000Z"},"next":{"title":"数组和指针的寻址","path":"2026/10/28/数组和指针的寻址/","date":"2026-10-27T16:00:00.000Z"},"position":3,"total":5},"title-asc":{"previous":{"title":"编译优化","path":"2026/10/25/编译优化/","date":"2026-10-24T16:00:00.000Z"},"next":{"title":"函数的工作原理","path":"2026/10/25/函数的工作原理/","date":"2026-10-24T16:00:00.000Z"},"position":2,"total":5},"title-desc":{"previous":{"title":"函数的工作原理","path":"2026/10/25/函数的工作原理/","date":"2026-10-24T16:00:00.000Z"},"next":{"title":"编译优化","path":"2026/10/25/编译优化/","date":"2026-10-24T16:00:00.000Z"},"position":4,"total":5}}},{"key":"c:Notes","type":"category","name":"Notes","path":"categories/Notes/","modes":{"date-desc":{"previous":{"title":"数组和指针的寻址","path":"2026/10/28/数组和指针的寻址/","date":"2026-10-27T16:00:00.000Z"},"next":{"title":"编译优化","path":"2026/10/25/编译优化/","date":"2026-10-24T16:00:00.000Z"},"position":3,"total":63},"date-asc":{"previous":{"title":"函数的工作原理","path":"2026/10/25/函数的工作原理/","date":"2026-10-24T16:00:00.000Z"},"next":{"title":"数组和指针的寻址","path":"2026/10/28/数组和指针的寻址/","date":"2026-10-27T16:00:00.000Z"},"position":61,"total":63},"title-asc":{"previous":{"title":"编译优化","path":"2026/10/25/编译优化/","date":"2026-10-24T16:00:00.000Z"},"next":{"title":"函数的工作原理","path":"2026/10/25/函数的工作原理/","date":"2026-10-24T16:00:00.000Z"},"position":56,"total":63},"title-desc":{"previous":{"title":"函数的工作原理","path":"2026/10/25/函数的工作原理/","date":"2026-10-24T16:00:00.000Z"},"next":{"title":"编译优化","path":"2026/10/25/编译优化/","date":"2026-10-24T16:00:00.000Z"},"position":8,"total":63}}}],"labels":{"allPosts":"全部文章","summary":"沿“{name}”连续阅读","position":"{name} · 第 {current} / {total} 篇","atStart":"已到本线路起点","atEnd":"已到本线路终点","onlyOne":"本线路只有这一篇","previousBoundary":"本线路已到起点","nextBoundary":"本线路已到终点","unavailable":"当前阅读线路不可用"}}</script>
+    
+  
+
+  
+    
+    
+  
+</article>
+
+
+    </main>
+    <!-- Footer removed by user request -->
+
+
+    
+<script src="/js/main.js"></script>
+
+
+    
+
+    
+
+    
+    
+<script src="/js/scroll-reveal.js"></script>
+
+    
+
+    
+
+    
+
+    
+
+    
+<script src="/js/custom-effects.js"></script>
+
+
+    
+    
+<script src="/js/lightbox.js"></script>
+
+    
+<script src="/js/content-fold.js"></script>
+
+    
+<script src="/js/post-navigation.js"></script>
+
+    
+
+    
+<script src="/js/hero-stats.js"></script>
+
+
+    
+  </body>
+</html>

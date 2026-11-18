@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+  <head prefix="og: https://ogp.me/ns#">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  
+  <title>函数的工作原理 - GuQing&#39;s Blog</title>
+  
+    <link rel="shortcut icon" href="/favicon.png">
+  
+  
+
+  <meta name="description" content="栈帧的形成和关闭 栈在内存中是一块特殊的存储空间，它的存储原则是“先进后出”，即最先被存储的数据最后被释放。汇编过程通常使用PUSH指令与POP指令对栈空间执行数据压入和数据弹出的操作。栈的结构示意图如图6-1所示。 图6-1 栈的结构示意图 图6-1为栈结构在内存中的表现形式。栈结构在内存中占用一段连续的存储空间，通过esp和ebp这两个栈指针寄存器保存当前栈的起始地址与结束地址（又称为栈顶与栈">
+<meta property="og:type" content="article">
+<meta property="og:title" content="函数的工作原理">
+<meta property="og:url" content="https://baiguqing.github.io/2026/10/25/%E5%87%BD%E6%95%B0%E7%9A%84%E5%B7%A5%E4%BD%9C%E5%8E%9F%E7%90%86/index.html">
+<meta property="og:site_name" content="GuQing&#39;s Blog">
+<meta property="og:description" content="栈帧的形成和关闭 栈在内存中是一块特殊的存储空间，它的存储原则是“先进后出”，即最先被存储的数据最后被释放。汇编过程通常使用PUSH指令与POP指令对栈空间执行数据压入和数据弹出的操作。栈的结构示意图如图6-1所示。 图6-1 栈的结构示意图 图6-1为栈结构在内存中的表现形式。栈结构在内存中占用一段连续的存储空间，通过esp和ebp这两个栈指针寄存器保存当前栈的起始地址与结束地址（又称为栈顶与栈">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610251539.png">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610251539-1.png">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610251547.png">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202610251601.png">
+<meta property="article:published_time" content="2026-10-24T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-10-25T08:11:33.154Z">
+<meta property="article:author" content="GuQing">
+<meta property="article:tag" content="Cpp反编译与逆向分析技术解密">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://baiguqing.github.io/Images/202610251539.png">
+
+  <link rel="preconnect" href="https://rsms.me/">
+  <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+  
+  
+<link rel="stylesheet" href="https://unpkg.com/simple-icons-font@15/font/simple-icons.min.css">
+
+  
+  
+  
+<link rel="stylesheet" href="https://unpkg.com/bootstrap-icons@1/font/bootstrap-icons.min.css">
+
+  
+
+  
+<link rel="stylesheet" href="/css/var.css">
+
+  
+<link rel="stylesheet" href="/css/main.css">
+
+  
+<link rel="stylesheet" href="/css/typography.css">
+
+  
+<link rel="stylesheet" href="/css/code-highlighting.css">
+
+  
+  
+  
+<link rel="stylesheet" href="/css/components/card.css">
+
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/components/button.css">
+
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/components/badge.css">
+
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/components/utilities.css">
+
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/components/carousel.css">
+
+  
+  
+  
+<link rel="stylesheet" href="/css/nav.css">
+
+  
+<link rel="stylesheet" href="/css/paginator.css">
+
+  
+<link rel="stylesheet" href="/css/footer.css">
+
+  
+<link rel="stylesheet" href="/css/post-list.css">
+
+  
+  
+  
+<link rel="stylesheet" href="/css/toc.css">
+
+  
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/post.css">
+
+  
+  
+  
+<link rel="stylesheet" href="/css/lightbox.css">
+
+  
+<link rel="stylesheet" href="/css/content-fold.css">
+
+  
+  
+  
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/scroll-reveal.css">
+
+  
+  
+  
+<link rel="stylesheet" href="/css/view-transition.css">
+
+  
+  
+  
+  <script src="https://unpkg.com/lenis@1.3.26/dist/lenis.min.js"></script>
+  
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.26/dist/lenis.css">
+
+  
+<script src="/js/smooth-scroll.js"></script>
+
+  
+
+  
+
+  
+<link rel="stylesheet" href="/css/custom-enhancements.css">
+
+  
+<script src="/js/head.js"></script>
+
+
+  
+
+  
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+  <body data-color-scheme="auto" data-uppercase-categories="true" data-config-root="/" data-toc="true" data-toc-max-depth="6" data-scroll-reveal-disappear="true" data-scroll-reveal-query=".scroll-reveal, .post-list-item, .card, .friend-grid-item, .friend-apply, .content p img, .content li img, .content figure img, .content .block-large img" data-particle-frame-rate="unlimited" data-nav-blur-gradient="false" data-corner-squircle="true">
+    
+<script src="/js/body-top.js"></script>
+
+    <canvas id="site-particles" class="site-particles" aria-hidden="true"></canvas>
+    <a href="#main-content" id="skip-to-content">跳至主要内容</a>
+    
+
+<nav id="theme-nav">
+  <div class="inner">
+    <a class="title" href="/">GuQing&#39;s Blog</a>
+    <button type="button" class="nav-arrow" id="theme-nav-toggle" aria-label="切换导航菜单" aria-expanded="false" aria-controls="theme-nav-items"></button>
+    <div class="nav-items" id="theme-nav-items">
+      <a class="nav-item nav-item-home" href="/" style="--index: 0">主页</a>
+
+      
+      
+      <a class="nav-item" href="/About-Me" style="--index: 1">关于我</a>
+      
+      
+      <a class="nav-item" href="/friends" style="--index: 2">友链</a>
+      
+      
+      <a class="nav-item" href="/archives" style="--index: 3">归档</a>
+      
+      
+      <a class="nav-item" href="/tags" style="--index: 4">标签</a>
+      
+      
+      <a class="nav-item" href="/categories" style="--index: 5">分类</a>
+      
+      
+      <a class="nav-item is-icon" href="/search" style="--index: 6" aria-label="搜索" title="搜索"><i class="bi bi-search"></i></a>
+      
+      
+
+      
+      <div class="nav-item color-scheme-toggle" role="radiogroup" aria-label="颜色模式" style="--index: 7; margin-left: auto;">
+        <label>
+          <input type="radio" value="light" aria-label="浅色模式">
+          <span><i class="bi bi-sun" aria-hidden="true"></i></span>
+        </label>
+        <label>
+          <input type="radio" value="dark" aria-label="深色模式">
+          <span><i class="bi bi-moon-stars" aria-hidden="true"></i></span>
+        </label>
+        <label>
+          <input type="radio" value="auto" aria-label="跟随系统">
+          <span><i class="bi bi-circle-half" aria-hidden="true"></i></span>
+        </label>
+      </div>
+      
+      <button type="button" class="nav-item" id="theme-particle-toggle" style="--index: 8; margin-left: 10px;" aria-label="切换首页粒子效果" aria-pressed="true" title="切换首页粒子效果">
+        <i class="bi bi-stars" aria-hidden="true"></i>
+      </button>
+      
+    </div>
+  </div>
+</nav>
+
+    <main id="main-content" tabindex="-1" data-pagefind-body>
+      
+
+<article class="post">
+  
+  <div class="meta-card">
+    <h1 class="title" data-pagefind-meta="title">函数的工作原理</h1>
+    
+    <div class="meta-info">
+      
+      <span class="meta-item date">
+        <i class="bi bi-calendar3"></i>
+        <time datetime="2026-10-25T00:00:00+08:00">2026-10-25</time>
+      </span>
+      
+
+      
+      <span class="meta-item categories text-uppercase">
+        <i class="bi bi-folder2-open"></i>
+        
+          <a href="/categories/Notes/">Notes</a>
+        
+      </span>
+      
+
+      
+      <span class="meta-item tags">
+        <i class="bi bi-tags"></i>
+        
+          <a href="/tags/Cpp%E5%8F%8D%E7%BC%96%E8%AF%91%E4%B8%8E%E9%80%86%E5%90%91%E5%88%86%E6%9E%90%E6%8A%80%E6%9C%AF%E8%A7%A3%E5%AF%86/" class="tag">#Cpp反编译与逆向分析技术解密</a>
+        
+      </span>
+      
+    </div>
+  </div>
+
+  <div class="content">
+    <h1 id="栈帧的形成和关闭"><a href="#栈帧的形成和关闭" class="headerlink" title="栈帧的形成和关闭"></a>栈帧的形成和关闭</h1><ul>
+<li>栈在内存中是一块特殊的存储空间，它的存储原则是“先进后出”，即最先被存储的数据最后被释放。汇编过程通常使用PUSH指令与POP指令对栈空间执行数据压入和数据弹出的操作。栈的结构示意图如图6-1所示。<br><img src="/Images/202610251539.png" alt="截图 202610251539" loading="lazy" decoding="async" width="609" height="324"></li>
+<li>图6-1 栈的结构示意图</li>
+<li>图6-1为栈结构在内存中的表现形式。栈结构在内存中占用一段连续的存储空间，通过esp和ebp这两个栈指针寄存器保存当前栈的起始地址与结束地址（又称为栈顶与栈底）。在32位程序的栈结构中，每4字节的栈空间保存一个数据；在64位程序的栈结构中，每8字节的栈空间保存一个数据。像这样的栈顶到栈底之间的存储空间被称为栈帧。</li>
+<li>栈帧是如何形成的呢？当栈顶指针esp小于栈底指针ebp时，就形成了栈帧。通常，在C++中，栈帧可以寻址局部变量、函数返回地址、函数参数等数据。</li>
+<li>不同的两次函数调用，形成的栈帧也不相同。当一个函数调用另一个函数时，就会针对调用的函数开辟所需的栈空间，形成此函数的栈帧。当这个函数结束调用时，需要清除它使用的栈空间，关闭栈帧，我们把这一过程称为栈平衡。 为什么要进行栈平衡呢？这就像借钱一样，“有借有还，再借不难”。如果某一函数开辟了新的栈空间后没有进行恢复，或者过度恢复，就会造成栈空间上溢或下溢，极有可能给程序带来致命错误，如图6-2所示。<br><img src="/Images/202610251539-1.png" alt="202610251539 1" loading="lazy" decoding="async" width="605" height="225"></li>
+<li>图6-2 栈平衡错误</li>
+<li>图6-2中的错误是由栈平衡引发的，只有在Debug版才会出现这个错误提示，方便开发人员找到错误并修正。</li>
+</ul>
+<h1 id="各种调用方式的考察"><a href="#各种调用方式的考察" class="headerlink" title="各种调用方式的考察"></a>各种调用方式的考察</h1><ul>
+<li>进入函数时会打开栈空间，退出函数时会还原栈空间。在C++中，通常使用栈传递函数参数，因此传递函数的栈也属于被调用函数栈空间的一部分。汇编过程中通常使用“ret xxxx”平衡参数使用的栈空间，当函数的参数为不定参数时，函数自身无法确定参数使用的栈空间的大小，因此无法由函数自身执行平衡操作，需要函数的调用者执行平衡操作。为了确定参数的平衡者以及参数的传递方式，我们定义了函数的调用约定。C++环境下的调用约定有3种：<ul>
+<li>_cdecl：C\C++默认的调用方式，调用方平衡栈，不定参数的函数可以使用这种方式。</li>
+<li>_stdcall：被调方平衡栈，不定参数的函数无法使用这种方式。</li>
+<li>_fastcall：寄存器方式传参，被调方平衡栈，不定参数的函数无法使用这种方式。</li>
+</ul>
+</li>
+<li>当 函 数 参 数 个 数 为 0 时 ， 无 须 区 分 调 用 方 式 ， 使 用 _cdecl 和_stdcall都一样。而大部分函数都是有参数的，通过查看平衡栈即可还原对应的调用方式。</li>
+</ul>
+<h1 id="使用ebp或esp寻址"><a href="#使用ebp或esp寻址" class="headerlink" title="使用ebp或esp寻址"></a>使用ebp或esp寻址</h1><p><img src="/Images/202610251547.png" alt="截图 202610251547" loading="lazy" decoding="async" width="754" height="180"></p>
+<ul>
+<li>由此可见，局部变量是通过栈空间保存的。上述两个变量采用了ebp寻址方式，这说明在内存中，局部变量是以连续排列的方式存储在栈内的。</li>
+<li>由于局部变量使用栈空间进行存储，因此进入函数后的第一件事就是开辟函数中局部变量所需的栈空间。这时函数中的局部变量就有了各自的内存空间，在函数结尾处执行释放栈空间的操作。因此局部变量是有生命周期的，它的生命周期在进入函数体的时候开始，在函数执行结束的时候终止。</li>
+<li>在大多数情况下，使用ebp寻址局部变量只能在非02选项中产生，这样做是为了方便调试和检测栈平衡，使目标代码可读性更高。从代码清单6-1可以看出，使用ebp保存函数作用域的栈地址，在函数退出前用于esp的还原以及栈平衡的检查。而在02编译选项中，为了提升程序的效率，省去了这些检测工作，在用户编写的代码中，只要栈顶是稳定的，就可以不再使用ebp，利用esp直接访问局部变量，因此节省一个寄存器资源。为了防止变量被编译器优化掉，需要对变量做一些输入输出操作</li>
+</ul>
+<h1 id="函数的参数"><a href="#函数的参数" class="headerlink" title="函数的参数"></a>函数的参数</h1><p><img src="/Images/202610251601.png" alt="截图 202610251601" loading="lazy" decoding="async" width="803" height="194"></p>
+<ul>
+<li>函数参数通过栈结构进行传递，在C++代码中，其传参顺序为从右向左依次入栈，最先定义的参数最后入栈。参数也是函数中的一个变量，采用正数标号法表示局部变量偏移标号时，函数的参数标号和局部变量的标号值都为正，无法区分，不利于分析。使用负数标号法表示就可以将两者区分了：正数表示参数，负数表示局部变量，0表示返回地址（对返回地址的讲解见6.5节）。这样，用户在对反汇编代码进行分析时就省去了计算偏移量的工作，只须查看标号名称就可得知在访问哪一个变量。根据寻址过程中的计算方式可知访问的变量是局部变量还是参数。</li>
+<li>Debug版下的分析相对简单，由于其注重调试功能，因此使用的是ebp寻址方式。在进入函数时，已将ebp调整至当前作用域的栈底，可直接使用。</li>
+<li>因为函数的传参是通过栈方式传递的，使用push指令将数据压入栈中，而push指令将操作数复制到栈顶，所以这时压入栈中的数据和原数据是独立存在的，在两个不同地址处。因此对函数参数的修改，实际上是对当前函数栈内的参数中保存的值进行修改，与原数据没有任何关系。正因如此，在C\C++中，形参是实参的副本，对形参的修改不影响实参</li>
+<li>C\C++中不定长参数函数的定义如下。<ul>
+<li>至少有一个参数。</li>
+<li>所有不定长的参数类型传入时都是dword类型。</li>
+<li>须在某一个参数中描述参数总个数或将最后一个参数赋值为结尾标记。</li>
+</ul>
+</li>
+<li>有了这3个特性，就可以实现不定参数的函数。根据参数的传递特性，只要确定第一个参数的地址，对其地址值做加法，就可以访问此参数下一个参数所在的地址。获取参数的类型是为了解释地址中的数据。上面提到的第三点是为了获取参数的个数，目的是正确访问到最后一个参数的地址，防止访问参数空间越界（使用栈传参方式的32位程序，某个参数的地址加4即可得到下一个参数所在的地址，double类型除外，详见2.2.1节的介绍）。printf函数就是利用第一个参数获取参数总个数的。只须检查printf函数中第一个参数指向的字符串中包 含几个“%”，就可以确定其后的参数个数（“%%”形成的转义字符除外）。</li>
+</ul>
+<h1 id="函数的返回值"><a href="#函数的返回值" class="headerlink" title="函数的返回值"></a>函数的返回值</h1><ul>
+<li>编译器中使用寄存器eax保存函数的返回值，因为32位的eax寄存器只能保存4字节数据，所以大于4字节的数据将使用其他方法保存。通常，eax作为返回值，只有基本数据类型与sizeof（type）小于或等于4的自定义类型（浮点类型除外，详见2.2.1节）。</li>
+</ul>
+<h1 id="x64调用约定"><a href="#x64调用约定" class="headerlink" title="x64调用约定"></a>x64调用约定</h1><ul>
+<li>x86应用程序的函数调用有__stdcall、__cdecl、__fastcall等方式，但x64应用程序只有1种寄存器快速调用约定。前4个参数使用寄存器传递，如果参数超过4个，多余的参数就放在栈里，参数传递顺序为从右到左，由函数调用方平衡栈空间。前4个参数存放的寄存器是固定的，分别是第1个参数RCX、第2个参数RDX、第3个参数R8、第4个参数R9，其他参数从右往左依次入栈。任何大于8字节或不是1字节、2字节、4字节、8字节的参数通过引用传递。所有浮点参数都是使 用 XMM 寄 存 器 完 成 传 递 的 ， 它 们 在 XMM0 、 XMM1 、 XMM2 和XMM3中传递</li>
+<li>注意，如果参数既有浮点类型又有整数类型，如void fun(float, int, float,int)，那么参数传递顺序为第1个参数（XMM0）、第2个参数（RDX）、第3个参数（XMM2）、第4个参数（R9）。</li>
+<li>还有一点需要注意，函数的前4个参数虽然使用寄存器传递，但是栈中仍然为这4个参数预留了空间（32字节），为方便描述，这里称之为栈预留空间。因为在x64环境里，前4个参数使用寄存器传递，那么在函数内部，这4个寄存器就不能使用了，所以相当于函数少了4个可用的通用寄存器。当函数功能复杂时，可能造成寄存器不够用的问题。为了避免这个问题，可以使用预留栈空间，方法是函数调用者多申请32字节的栈空间，当函数寄存器不够时，可以把寄存器的值保存到刚才申请的栈空间中。预留栈空间由函数调用者提前申请，也由函数调用者负责平衡栈空间</li>
+<li></li>
+</ul>
+
+  </div>
+
+  
+  <div class="about" data-pagefind-ignore>
+    <h2>关于本文</h2>
+    <div class="details">
+      <p>由 GuQing 撰写，采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 许可协议。</p>
+    </div>
+
+    
+  </div>
+  
+
+  
+    
+    <section class="container post-reading-route" data-post-navigation-controls hidden data-pagefind-ignore>
+      <fieldset class="post-reading-route-fieldset">
+        <legend class="post-reading-route-title">
+          <i class="bi bi-signpost-split" aria-hidden="true"></i>
+          <span>阅读线路</span>
+        </legend>
+
+        <div class="post-reading-route-layout">
+          <div class="post-reading-route-copy">
+            <p class="post-reading-route-summary" data-reading-route-summary>沿“Cpp反编译与逆向分析技术解密”连续阅读</p>
+            <p class="post-reading-route-hint">选择当前文章所属的标签或分类，并决定上下篇的排列顺序。</p>
+          </div>
+
+          <div class="post-reading-route-controls">
+            <label class="post-reading-route-field" data-reading-route-line-field>
+              <span>线路</span>
+              <select data-reading-route-line aria-describedby="reading-route-status">
+                
+                <optgroup label="按标签">
+                  
+                  <option value="t:Cpp反编译与逆向分析技术解密" selected>Cpp反编译与逆向分析技术解密</option>
+                  
+                </optgroup>
+                
+                
+                <optgroup label="按分类">
+                  
+                  <option value="c:Notes">Notes</option>
+                  
+                </optgroup>
+                
+                
+              </select>
+            </label>
+
+            <label class="post-reading-route-field">
+              <span>顺序</span>
+              <select data-reading-route-sort aria-describedby="reading-route-status">
+                
+                <option value="date-desc" selected>最新优先</option>
+                
+                <option value="date-asc">最早优先</option>
+                
+                <option value="title-asc">标题 A→Z</option>
+                
+                <option value="title-desc">标题 Z→A</option>
+                
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <p class="post-reading-route-status" id="reading-route-status" data-reading-route-status aria-live="polite">Cpp反编译与逆向分析技术解密 · 第 5 / 5 篇 · 已到本线路终点</p>
+      </fieldset>
+    </section>
+    
+
+    <div class="container post-navigation-shell" id="post-navigation" data-pagefind-ignore>
+      <div class="post-prev-next" data-post-navigation>
+        <div class="post-navigation-target previous" data-nav-target="previous" aria-disabled="false">
+          <a class="post-navigation-link" data-nav-link href="/2026/10/25/%E7%BC%96%E8%AF%91%E4%BC%98%E5%8C%96/?line=t%3ACpp%E5%8F%8D%E7%BC%96%E8%AF%91%E4%B8%8E%E9%80%86%E5%90%91%E5%88%86%E6%9E%90%E6%8A%80%E6%9C%AF%E8%A7%A3%E5%AF%86&amp;sort=date-desc">
+            <span class="post-navigation-label"><i class="bi bi-arrow-left" aria-hidden="true"></i>上一篇</span>
+            <span class="post-navigation-title" data-nav-title>编译优化</span>
+          </a>
+          <div class="post-navigation-boundary" data-nav-boundary hidden>
+            <span class="post-navigation-label"><i class="bi bi-dash-lg" aria-hidden="true"></i>上一篇</span>
+            <span data-nav-boundary-text>本线路已到起点</span>
+          </div>
+        </div>
+
+        <div class="post-navigation-target next is-boundary" data-nav-target="next" aria-disabled="true">
+          <a class="post-navigation-link" data-nav-link hidden>
+            <span class="post-navigation-label">下一篇<i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            <span class="post-navigation-title" data-nav-title></span>
+          </a>
+          <div class="post-navigation-boundary" data-nav-boundary>
+            <span class="post-navigation-label">下一篇<i class="bi bi-dash-lg" aria-hidden="true"></i></span>
+            <span data-nav-boundary-text>本线路已到终点</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+    <script type="application/json" id="post-navigation-data">{"version":1,"defaultLine":"t:Cpp反编译与逆向分析技术解密","defaultSort":"date-desc","contexts":[{"key":"t:Cpp反编译与逆向分析技术解密","type":"tag","name":"Cpp反编译与逆向分析技术解密","path":"tags/Cpp反编译与逆向分析技术解密/","modes":{"date-desc":{"previous":{"title":"编译优化","path":"2026/10/25/编译优化/","date":"2026-10-24T16:00:00.000Z"},"next":null,"position":5,"total":5},"date-asc":{"previous":{"title":"编译优化","path":"2026/10/25/编译优化/","date":"2026-10-24T16:00:00.000Z"},"next":{"title":"变量在内存中的位置和访问方式","path":"2026/10/26/变量在内存中的位置和访问方式/","date":"2026-10-25T16:00:00.000Z"},"position":2,"total":5},"title-asc":{"previous":{"title":"变量在内存中的位置和访问方式","path":"2026/10/26/变量在内存中的位置和访问方式/","date":"2026-10-25T16:00:00.000Z"},"next":{"title":"结构体和类","path":"2026/10/30/结构体和类/","date":"2026-10-29T16:00:00.000Z"},"position":3,"total":5},"title-desc":{"previous":{"title":"结构体和类","path":"2026/10/30/结构体和类/","date":"2026-10-29T16:00:00.000Z"},"next":{"title":"变量在内存中的位置和访问方式","path":"2026/10/26/变量在内存中的位置和访问方式/","date":"2026-10-25T16:00:00.000Z"},"position":3,"total":5}}},{"key":"c:Notes","type":"category","name":"Notes","path":"categories/Notes/","modes":{"date-desc":{"previous":{"title":"编译优化","path":"2026/10/25/编译优化/","date":"2026-10-24T16:00:00.000Z"},"next":{"title":"预备知识","path":"2026/10/19/预备知识/","date":"2026-10-18T16:00:00.000Z"},"position":5,"total":63},"date-asc":{"previous":{"title":"编译优化","path":"2026/10/25/编译优化/","date":"2026-10-24T16:00:00.000Z"},"next":{"title":"变量在内存中的位置和访问方式","path":"2026/10/26/变量在内存中的位置和访问方式/","date":"2026-10-25T16:00:00.000Z"},"position":60,"total":63},"title-asc":{"previous":{"title":"变量在内存中的位置和访问方式","path":"2026/10/26/变量在内存中的位置和访问方式/","date":"2026-10-25T16:00:00.000Z"},"next":{"title":"结构体和类","path":"2026/10/30/结构体和类/","date":"2026-10-29T16:00:00.000Z"},"position":57,"total":63},"title-desc":{"previous":{"title":"结构体和类","path":"2026/10/30/结构体和类/","date":"2026-10-29T16:00:00.000Z"},"next":{"title":"变量在内存中的位置和访问方式","path":"2026/10/26/变量在内存中的位置和访问方式/","date":"2026-10-25T16:00:00.000Z"},"position":7,"total":63}}}],"labels":{"allPosts":"全部文章","summary":"沿“{name}”连续阅读","position":"{name} · 第 {current} / {total} 篇","atStart":"已到本线路起点","atEnd":"已到本线路终点","onlyOne":"本线路只有这一篇","previousBoundary":"本线路已到起点","nextBoundary":"本线路已到终点","unavailable":"当前阅读线路不可用"}}</script>
+    
+  
+
+  
+    
+    
+  
+</article>
+
+
+    </main>
+    <!-- Footer removed by user request -->
+
+
+    
+<script src="/js/main.js"></script>
+
+
+    
+
+    
+
+    
+    
+<script src="/js/scroll-reveal.js"></script>
+
+    
+
+    
+
+    
+
+    
+
+    
+<script src="/js/custom-effects.js"></script>
+
+
+    
+    
+<script src="/js/lightbox.js"></script>
+
+    
+<script src="/js/content-fold.js"></script>
+
+    
+<script src="/js/post-navigation.js"></script>
+
+    
+
+    
+<script src="/js/hero-stats.js"></script>
+
+
+    
+  </body>
+</html>

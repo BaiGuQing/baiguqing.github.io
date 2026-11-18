@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+  <head prefix="og: https://ogp.me/ns#">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  
+  <title>脱壳 - GuQing&#39;s Blog</title>
+  
+    <link rel="shortcut icon" href="/favicon.png">
+  
+  
+
+  <meta name="description" content="什么是程序的入口程序的入口 由结构_IMAGE_OPTIONAL_HEADER中的成AddressOfEntryPoint指定，表示该模块被加载器加载后，该模块执行的第一条指令。该模块获得控制权的第一个位置。AddressOfEntryPoint是一个偏移值 真实入口地址 &#x3D; 该偏移值+模块地址 程序的入口：EntryPoint 简称EP 程序的原始入口：OriginalEntryPoi">
+<meta property="og:type" content="article">
+<meta property="og:title" content="脱壳">
+<meta property="og:url" content="https://baiguqing.github.io/2026/09/15/%E8%84%B1%E5%A3%B3/index.html">
+<meta property="og:site_name" content="GuQing&#39;s Blog">
+<meta property="og:description" content="什么是程序的入口程序的入口 由结构_IMAGE_OPTIONAL_HEADER中的成AddressOfEntryPoint指定，表示该模块被加载器加载后，该模块执行的第一条指令。该模块获得控制权的第一个位置。AddressOfEntryPoint是一个偏移值 真实入口地址 &#x3D; 该偏移值+模块地址 程序的入口：EntryPoint 简称EP 程序的原始入口：OriginalEntryPoi">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-09-14T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-10-06T14:32:25.084Z">
+<meta property="article:author" content="GuQing">
+<meta property="article:tag" content="VMP分析与还原">
+<meta name="twitter:card" content="summary">
+
+  <link rel="preconnect" href="https://rsms.me/">
+  <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+  
+  
+<link rel="stylesheet" href="https://unpkg.com/simple-icons-font@15/font/simple-icons.min.css">
+
+  
+  
+  
+<link rel="stylesheet" href="https://unpkg.com/bootstrap-icons@1/font/bootstrap-icons.min.css">
+
+  
+
+  
+<link rel="stylesheet" href="/css/var.css">
+
+  
+<link rel="stylesheet" href="/css/main.css">
+
+  
+<link rel="stylesheet" href="/css/typography.css">
+
+  
+<link rel="stylesheet" href="/css/code-highlighting.css">
+
+  
+  
+  
+<link rel="stylesheet" href="/css/components/card.css">
+
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/components/button.css">
+
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/components/badge.css">
+
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/components/utilities.css">
+
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/components/carousel.css">
+
+  
+  
+  
+<link rel="stylesheet" href="/css/nav.css">
+
+  
+<link rel="stylesheet" href="/css/paginator.css">
+
+  
+<link rel="stylesheet" href="/css/footer.css">
+
+  
+<link rel="stylesheet" href="/css/post-list.css">
+
+  
+  
+  
+<link rel="stylesheet" href="/css/toc.css">
+
+  
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/post.css">
+
+  
+  
+  
+<link rel="stylesheet" href="/css/lightbox.css">
+
+  
+<link rel="stylesheet" href="/css/content-fold.css">
+
+  
+  
+  
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/scroll-reveal.css">
+
+  
+  
+  
+<link rel="stylesheet" href="/css/view-transition.css">
+
+  
+  
+  
+  <script src="https://unpkg.com/lenis@1.3.26/dist/lenis.min.js"></script>
+  
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.26/dist/lenis.css">
+
+  
+<script src="/js/smooth-scroll.js"></script>
+
+  
+
+  
+
+  
+<link rel="stylesheet" href="/css/custom-enhancements.css">
+
+  
+<script src="/js/head.js"></script>
+
+
+  
+
+  
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+  <body
+    data-color-scheme="auto"
+    data-uppercase-categories="true"
+    
+    data-config-root="/"
+    
+    data-toc="true"
+    data-toc-max-depth="6"
+    
+    
+    
+    data-scroll-reveal-disappear="true"
+    data-scroll-reveal-query=".scroll-reveal, .post-list-item, .card, .friend-grid-item, .friend-apply, .content p img, .content li img, .content figure img, .content .block-large img"
+    
+    data-particle-frame-rate="unlimited"
+    data-nav-blur-gradient="false"
+    data-corner-squircle="true"
+  >
+    
+<script src="/js/body-top.js"></script>
+
+    <canvas id="site-particles" class="site-particles" aria-hidden="true"></canvas>
+    <a href="#main-content" id="skip-to-content">跳至主要内容</a>
+    
+
+<nav id="theme-nav">
+  <div class="inner">
+    <a class="title" href="/">GuQing&#39;s Blog</a>
+    <button type="button" class="nav-arrow" id="theme-nav-toggle" aria-label="切换导航菜单" aria-expanded="false" aria-controls="theme-nav-items"></button>
+    <div class="nav-items" id="theme-nav-items">
+      <a class="nav-item nav-item-home" href="/" style="--index: 0">主页</a>
+
+      
+      
+      <a class="nav-item" href="/About-Me" style="--index: 1">关于我</a>
+      
+      
+      <a class="nav-item" href="/friends" style="--index: 2">友链</a>
+      
+      
+      <a class="nav-item" href="/archives" style="--index: 3">归档</a>
+      
+      
+      <a class="nav-item" href="/tags" style="--index: 4">标签</a>
+      
+      
+      <a class="nav-item" href="/categories" style="--index: 5">分类</a>
+      
+      
+      <a class="nav-item is-icon" href="/search" style="--index: 6" aria-label="搜索" title="搜索"><i class="bi bi-search"></i></a>
+      
+      
+
+      
+      <div class="nav-item color-scheme-toggle" role="radiogroup" aria-label="颜色模式" style="--index: 7; margin-left: auto;">
+        <label>
+          <input type="radio" value="light" aria-label="浅色模式">
+          <span><i class="bi bi-sun" aria-hidden="true"></i></span>
+        </label>
+        <label>
+          <input type="radio" value="dark" aria-label="深色模式">
+          <span><i class="bi bi-moon-stars" aria-hidden="true"></i></span>
+        </label>
+        <label>
+          <input type="radio" value="auto" aria-label="跟随系统">
+          <span><i class="bi bi-circle-half" aria-hidden="true"></i></span>
+        </label>
+      </div>
+      
+      <button type="button" class="nav-item" id="theme-particle-toggle" style="--index: 8; margin-left: 10px;" aria-label="切换首页粒子效果" aria-pressed="true" title="切换首页粒子效果">
+        <i class="bi bi-stars" aria-hidden="true"></i>
+      </button>
+      
+    </div>
+  </div>
+</nav>
+
+    <main id="main-content" tabindex="-1" data-pagefind-body>
+      
+
+<article class="post">
+  
+  <div class="meta-card">
+    <h1 class="title" data-pagefind-meta="title">脱壳</h1>
+    
+    <div class="meta-info">
+      
+      <span class="meta-item date">
+        <i class="bi bi-calendar3"></i>
+        <time datetime="2026-09-15T00:00:00+08:00">2026-9-15</time>
+      </span>
+      
+
+      
+      <span class="meta-item categories text-uppercase">
+        <i class="bi bi-folder2-open"></i>
+        
+          <a href="/categories/Notes/">Notes</a>
+        
+      </span>
+      
+
+      
+      <span class="meta-item tags">
+        <i class="bi bi-tags"></i>
+        
+          <a href="/tags/VMP%E5%88%86%E6%9E%90%E4%B8%8E%E8%BF%98%E5%8E%9F/" class="tag">#VMP分析与还原</a>
+        
+      </span>
+      
+    </div>
+  </div>
+
+  <div class="content">
+    <h1 id="什么是程序的入口"><a href="#什么是程序的入口" class="headerlink" title="什么是程序的入口"></a>什么是程序的入口</h1><h2 id="程序的入口"><a href="#程序的入口" class="headerlink" title="程序的入口"></a>程序的入口</h2><ul>
+<li>由结构_IMAGE_OPTIONAL_HEADER中的成AddressOfEntryPoint指定，表示该模块被加载器加载后，该模块执行的第一条指令。该模块获得控制权的第一个位置。AddressOfEntryPoint是一个偏移值</li>
+<li>真实入口地址 &#x3D; 该偏移值+模块地址</li>
+<li>程序的入口：EntryPoint 简称EP</li>
+<li>程序的原始入口：OriginalEntryPoint 简称OEP</li>
+</ul>
+<h2 id="根据编译程序特征定位OEP"><a href="#根据编译程序特征定位OEP" class="headerlink" title="根据编译程序特征定位OEP"></a>根据编译程序特征定位OEP</h2><h3 id="API定位"><a href="#API定位" class="headerlink" title="API定位"></a>API定位</h3><ol>
+<li>确定目标程序出自哪一个编译器，需要运行程序</li>
+<li>找出该框架离OEP最进的API</li>
+<li>在该API设置断点</li>
+<li>运行程序，直到返回地址的代码符合该框架特征</li>
+</ol>
+<h3 id="特征码定位"><a href="#特征码定位" class="headerlink" title="特征码定位"></a>特征码定位</h3><ol>
+<li>确定目标程序出自哪一个编译器，需要运行程序</li>
+<li>提取该框架OEP附近的特征码</li>
+<li>在text段，搜索该特征码，该特征码的位置就是OEP附近</li>
+<li>重新加载程序，在该代码处设置执行断点，则到达OEP</li>
+</ol>
+<h2 id="到达入口的难点"><a href="#到达入口的难点" class="headerlink" title="到达入口的难点"></a>到达入口的难点</h2><ol>
+<li>反调试检测，可以找插件</li>
+<li>无法轻易的设置OEP处的执行断点，找附近的API进行断点</li>
+</ol>
+<h1 id="什么是dump文件"><a href="#什么是dump文件" class="headerlink" title="什么是dump文件"></a>什么是dump文件</h1><h2 id="dump文件"><a href="#dump文件" class="headerlink" title="dump文件"></a>dump文件</h2><ul>
+<li>降价在到内存中的模块的完整数据保存在文件中。相当于模块内存的一个拷贝</li>
+</ul>
+<h2 id="为什么要用到dump文件"><a href="#为什么要用到dump文件" class="headerlink" title="为什么要用到dump文件"></a>为什么要用到dump文件</h2><ul>
+<li>因为加了壳的程序，源代码和数据是以压缩或者加密的形式保存在文件中。只有程序运行到OEP时，内存中才会有完整的源代码和原数据。所以我们需要在OEP处dump模块</li>
+<li>那是不是OEP以后的位置都可以dump？<ul>
+<li>不是的，需要在处理数据之前，我们还要保证数据段是初始的状态</li>
+</ul>
+</li>
+</ul>
+<h2 id="dump需要注意的问题"><a href="#dump需要注意的问题" class="headerlink" title="dump需要注意的问题"></a>dump需要注意的问题</h2><ul>
+<li>在dump之前，需要先修复vmp保护的api调用，修复完成后再进行dump操作</li>
+</ul>
+<h1 id="为什么要修复PE数据"><a href="#为什么要修复PE数据" class="headerlink" title="为什么要修复PE数据"></a>为什么要修复PE数据</h1><h2 id="PE数据"><a href="#PE数据" class="headerlink" title="PE数据"></a>PE数据</h2><ul>
+<li>PE结构表示了该可执行文件的基本属性，需要和文件的实际属性对应起来，保证加载器正确的识别</li>
+<li>PE数据正确，IDA才能正常运行，方便进行静态分析</li>
+<li>保证数据正确的基础上，我们才可以做一些额外的优化，比如去掉多余的区段，不在文件中保存未初始化的数据等待，用来缩小文件的体积</li>
+</ul>
+<h2 id="需要修复的数据"><a href="#需要修复的数据" class="headerlink" title="需要修复的数据"></a>需要修复的数据</h2><ul>
+<li>_IMAGE_FILE_HEADER结构中的区段数</li>
+<li>_IMAGE_OPTIONAL_HEADER结构中的入口地址，模块基地址区段对齐，文件对齐，模块大小，DLL属性</li>
+<li>_IMAGE_SECTION_HEADER区段结构的数据需要和实际区段数据对应、区段属性“读、写、执行等”</li>
+<li>_IMAGE_DATA_DIRECTORY数据目录指向正确的位置</li>
+</ul>
+<h2 id="如何判定数据"><a href="#如何判定数据" class="headerlink" title="如何判定数据"></a>如何判定数据</h2><ul>
+<li>熟悉PE结构成员的定义</li>
+<li>检查的时候对照PE结构定义</li>
+<li>检查的时候参考未脱壳的PE数据</li>
+<li>工具dump的时候已经帮助我们修复了很多数据</li>
+</ul>
+<h1 id="什么是导入表"><a href="#什么是导入表" class="headerlink" title="什么是导入表"></a>什么是导入表</h1><h2 id="导入表"><a href="#导入表" class="headerlink" title="导入表"></a>导入表</h2><ul>
+<li>导入表是为实现代码重用而设置的。通过分析导入表数据，可以获得诸如PE文件的指令中调用了多少个外来函数，以及这些外来函数都存在于那些动态链接库里等信息。Windows加载器在运行PE时会将导入表中声明的动态链接库一并加载到进程的地址空间，并修正指令代码中调用的函数地址</li>
+</ul>
+<h2 id="为什么要修复导入表"><a href="#为什么要修复导入表" class="headerlink" title="为什么要修复导入表"></a>为什么要修复导入表</h2><ul>
+<li>因为vmp保护的程序，它的导入表是壳的导入表，不是原程序的导入表。dump下来后，代码和数据有了，但是代码中的API调用是错误的，脱壳后，壳的导入表就失去了作用，可以去掉它</li>
+</ul>
+<h2 id="导入地址表结构"><a href="#导入地址表结构" class="headerlink" title="导入地址表结构"></a>导入地址表结构</h2><ul>
+<li>导入地址表中存放的是外部API的函数地址，和它的名字一样是一个地址表</li>
+<li>导入表中的FirstThunk指向的就是导入地址表</li>
+<li>实际上数据目录中可以不存在导入地址表，只要导入表中的FirstThunk指向了有效的API地址，我们一般所说的修复IAT就是指的这个</li>
+</ul>
+<h1 id="什么是重定位"><a href="#什么是重定位" class="headerlink" title="什么是重定位"></a>什么是重定位</h1><h2 id="PE中的重定位"><a href="#PE中的重定位" class="headerlink" title="PE中的重定位"></a>PE中的重定位</h2><ul>
+<li>主要是寻址指令的重定位，当指令中的内存地址操作项有一个立即数地址的时候，该立即数编码需要随着模块地址的变化而重新定位</li>
+</ul>
+<h2 id="重定位涉及哪些数据"><a href="#重定位涉及哪些数据" class="headerlink" title="重定位涉及哪些数据"></a>重定位涉及哪些数据</h2><ul>
+<li>全局变量<ul>
+<li>其实就是对内存数据的访问。一个程序的全局变量一般保存在数据区，我们知道汇编指令对数据的访问需要用到内存地址操作项</li>
+</ul>
+</li>
+<li>外部API调用<ul>
+<li>对外部动态链接库函数的调用，即API调用。API地址保存在数据区，也就是导入地址表。API的调用有3种形式”call dword ptr ds:[0x00403000]” “mov eax,dword ptr ds:[0x00403000];call eax” “call displacement; jmp dword ptr ds:[0x00403000]”这三种形式，但是每一种形式都需要重定位[0x00403000]</li>
+</ul>
+</li>
+</ul>
+<h2 id="PE加载器如何修复重定位"><a href="#PE加载器如何修复重定位" class="headerlink" title="PE加载器如何修复重定位"></a>PE加载器如何修复重定位</h2><ul>
+<li>PE数据结构中有个重定位表，保存着需要重定位的编码地址</li>
+<li>_IMAGE_OPTIONAL_HEADER结构中数据目录的第6项保存着重定位表，PE加载器加载程序后，会根据该表去修复需要重定位的数据</li>
+</ul>
+<h2 id="IAMGE-BASE-RELOCATION"><a href="#IAMGE-BASE-RELOCATION" class="headerlink" title="_IAMGE_BASE_RELOCATION"></a>_IAMGE_BASE_RELOCATION</h2><ul>
+<li>重定位表是由很多个<code>_IMAGE_BASE_RELOCATION</code>组成的，每个结构描述一个页的重定位，一个页为0x1000，代码段有很多个页</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">typedef struct _IMAGE_BASE_RELOCATION</span><br><span class="line">&#123;</span><br><span class="line">	DWORD VirtualAddress;</span><br><span class="line">	DWORD SizeOfBloack;</span><br><span class="line">&#125;IMAGE_BASE_RELOCATION;</span><br><span class="line">typedef IMAGE_BASE_RELOCATION UNALIGNED * PIMAGE_BASE_RELOCATION</span><br></pre></td></tr></table></figure>
+<h2 id="重定位数据的计算"><a href="#重定位数据的计算" class="headerlink" title="重定位数据的计算"></a>重定位数据的计算</h2><ul>
+<li>内存数据值 &#x3D; 文件数据值 - 文件模块地址 + 内存模块地址</li>
+</ul>
+
+  </div>
+
+  
+  <div class="about" data-pagefind-ignore>
+    <h2>关于本文</h2>
+    <div class="details">
+      <p>由 GuQing 撰写，采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 许可协议。</p>
+    </div>
+
+    
+  </div>
+  
+
+  
+    
+    <section class="container post-reading-route" data-post-navigation-controls hidden data-pagefind-ignore>
+      <fieldset class="post-reading-route-fieldset">
+        <legend class="post-reading-route-title">
+          <i class="bi bi-signpost-split" aria-hidden="true"></i>
+          <span>阅读线路</span>
+        </legend>
+
+        <div class="post-reading-route-layout">
+          <div class="post-reading-route-copy">
+            <p class="post-reading-route-summary" data-reading-route-summary>沿“VMP分析与还原”连续阅读</p>
+            <p class="post-reading-route-hint">选择当前文章所属的标签或分类，并决定上下篇的排列顺序。</p>
+          </div>
+
+          <div class="post-reading-route-controls">
+            <label class="post-reading-route-field" data-reading-route-line-field>
+              <span>线路</span>
+              <select data-reading-route-line aria-describedby="reading-route-status">
+                
+                <optgroup label="按标签">
+                  
+                  <option value="t:VMP分析与还原" selected>VMP分析与还原</option>
+                  
+                </optgroup>
+                
+                
+                <optgroup label="按分类">
+                  
+                  <option value="c:Notes">Notes</option>
+                  
+                </optgroup>
+                
+                
+              </select>
+            </label>
+
+            <label class="post-reading-route-field">
+              <span>顺序</span>
+              <select data-reading-route-sort aria-describedby="reading-route-status">
+                
+                <option value="date-desc" selected>最新优先</option>
+                
+                <option value="date-asc">最早优先</option>
+                
+                <option value="title-asc">标题 A→Z</option>
+                
+                <option value="title-desc">标题 Z→A</option>
+                
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <p class="post-reading-route-status" id="reading-route-status" data-reading-route-status aria-live="polite">VMP分析与还原 · 第 2 / 2 篇 · 已到本线路终点</p>
+      </fieldset>
+    </section>
+    
+
+    <div class="container post-navigation-shell" id="post-navigation" data-pagefind-ignore>
+      <div class="post-prev-next" data-post-navigation>
+        <div class="post-navigation-target previous" data-nav-target="previous" aria-disabled="false">
+          <a
+            class="post-navigation-link"
+            data-nav-link
+            href="/2026/10/19/%E9%A2%84%E5%A4%87%E7%9F%A5%E8%AF%86/?line=t%3AVMP%E5%88%86%E6%9E%90%E4%B8%8E%E8%BF%98%E5%8E%9F&amp;sort=date-desc"
+          >
+            <span class="post-navigation-label"><i class="bi bi-arrow-left" aria-hidden="true"></i>上一篇</span>
+            <span class="post-navigation-title" data-nav-title>预备知识</span>
+          </a>
+          <div class="post-navigation-boundary" data-nav-boundary hidden>
+            <span class="post-navigation-label"><i class="bi bi-dash-lg" aria-hidden="true"></i>上一篇</span>
+            <span data-nav-boundary-text>本线路已到起点</span>
+          </div>
+        </div>
+
+        <div class="post-navigation-target next is-boundary" data-nav-target="next" aria-disabled="true">
+          <a
+            class="post-navigation-link"
+            data-nav-link
+            hidden
+          >
+            <span class="post-navigation-label">下一篇<i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            <span class="post-navigation-title" data-nav-title></span>
+          </a>
+          <div class="post-navigation-boundary" data-nav-boundary>
+            <span class="post-navigation-label">下一篇<i class="bi bi-dash-lg" aria-hidden="true"></i></span>
+            <span data-nav-boundary-text>本线路已到终点</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+    <script type="application/json" id="post-navigation-data">{"version":1,"defaultLine":"t:VMP分析与还原","defaultSort":"date-desc","contexts":[{"key":"t:VMP分析与还原","type":"tag","name":"VMP分析与还原","path":"tags/VMP分析与还原/","modes":{"date-desc":{"previous":{"title":"预备知识","path":"2026/10/19/预备知识/","date":"2026-10-18T16:00:00.000Z"},"next":null,"position":2,"total":2},"date-asc":{"previous":null,"next":{"title":"预备知识","path":"2026/10/19/预备知识/","date":"2026-10-18T16:00:00.000Z"},"position":1,"total":2},"title-asc":{"previous":null,"next":{"title":"预备知识","path":"2026/10/19/预备知识/","date":"2026-10-18T16:00:00.000Z"},"position":1,"total":2},"title-desc":{"previous":{"title":"预备知识","path":"2026/10/19/预备知识/","date":"2026-10-18T16:00:00.000Z"},"next":null,"position":2,"total":2}}},{"key":"c:Notes","type":"category","name":"Notes","path":"categories/Notes/","modes":{"date-desc":{"previous":{"title":"Shell入门","path":"2026/09/30/Shell入门/","date":"2026-09-29T16:00:00.000Z"},"next":{"title":"19.堆栈传参_堆栈平衡","path":"2026/08/20/19.堆栈传参_堆栈平衡/","date":"2026-08-19T16:00:00.000Z"},"position":9,"total":63},"date-asc":{"previous":{"title":"23.JCC","path":"2026/08/20/23.JCC/","date":"2026-08-19T16:00:00.000Z"},"next":{"title":"命令行环境","path":"2026/09/30/命令行环境/","date":"2026-09-29T16:00:00.000Z"},"position":55,"total":63},"title-asc":{"previous":{"title":"数组和指针的寻址","path":"2026/10/28/数组和指针的寻址/","date":"2026-10-27T16:00:00.000Z"},"next":{"title":"预备知识","path":"2026/10/19/预备知识/","date":"2026-10-18T16:00:00.000Z"},"position":61,"total":63},"title-desc":{"previous":{"title":"预备知识","path":"2026/10/19/预备知识/","date":"2026-10-18T16:00:00.000Z"},"next":{"title":"数组和指针的寻址","path":"2026/10/28/数组和指针的寻址/","date":"2026-10-27T16:00:00.000Z"},"position":3,"total":63}}}],"labels":{"allPosts":"全部文章","summary":"沿“{name}”连续阅读","position":"{name} · 第 {current} / {total} 篇","atStart":"已到本线路起点","atEnd":"已到本线路终点","onlyOne":"本线路只有这一篇","previousBoundary":"本线路已到起点","nextBoundary":"本线路已到终点","unavailable":"当前阅读线路不可用"}}</script>
+    
+  
+
+  
+    
+    
+  
+</article>
+
+
+    </main>
+    <!-- Footer removed by user request -->
+
+
+    
+<script src="/js/main.js"></script>
+
+
+    
+
+    
+
+    
+    
+<script src="/js/scroll-reveal.js"></script>
+
+    
+
+    
+
+    
+
+    
+
+    
+<script src="/js/custom-effects.js"></script>
+
+
+    
+    
+<script src="/js/lightbox.js"></script>
+
+    
+<script src="/js/content-fold.js"></script>
+
+    
+<script src="/js/post-navigation.js"></script>
+
+    
+
+    
+<script src="/js/hero-stats.js"></script>
+
+
+    
+  </body>
+</html>
