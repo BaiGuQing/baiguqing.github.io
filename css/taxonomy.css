@@ -288,6 +288,7 @@
 }
 
 .taxonomy-branch {
+  box-sizing: border-box;
   overflow: clip;
   border: 1px solid var(--color-border-primary);
   border-radius: var(--radius-large);
@@ -295,10 +296,10 @@
   box-shadow: var(--shadow-md);
   backdrop-filter: blur(20px) saturate(145%);
   -webkit-backdrop-filter: blur(20px) saturate(145%);
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: border-color 0.28s ease, box-shadow 0.28s ease;
 }
 
-.taxonomy-branch[open] {
+.taxonomy-branch[open]:not(.is-closing) {
   border-color: rgba(var(--color-accent-rgb), 0.24);
   box-shadow: var(--shadow-lg), 0 0 0 1px rgba(var(--color-accent-rgb), 0.04);
 }
@@ -340,11 +341,11 @@
   border-radius: 50%;
   color: var(--color-text-secondary);
   font-size: 12px;
-  transition: transform 0.2s ease, color 0.2s ease, background 0.2s ease;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease, background 0.25s ease;
 }
 
-.taxonomy-branch[open] > .taxonomy-root-summary .taxonomy-chevron,
-.taxonomy-subbranch[open] > .taxonomy-subbranch-summary .taxonomy-chevron {
+.taxonomy-branch[open]:not(.is-closing) > .taxonomy-root-summary .taxonomy-chevron,
+.taxonomy-subbranch[open]:not(.is-closing) > .taxonomy-subbranch-summary .taxonomy-chevron {
   transform: rotate(90deg);
   background: rgba(var(--color-accent-rgb), 0.12);
   color: var(--color-text-accent);
@@ -507,14 +508,17 @@
 }
 
 .taxonomy-subbranch {
+  box-sizing: border-box;
   overflow: clip;
   border: 1px solid var(--color-border-primary);
   border-radius: var(--radius-medium);
   background: var(--color-background-secondary);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
-.taxonomy-subbranch[open] {
+.taxonomy-subbranch[open]:not(.is-closing) {
   background: var(--color-background-secondary-hover);
+  border-color: rgba(var(--color-accent-rgb), 0.2);
 }
 
 .taxonomy-subbranch-summary {
@@ -763,11 +767,12 @@
     padding: 0 8px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .taxonomy-branch,
-  .taxonomy-chevron,
-  .taxonomy-search,
-  .taxonomy-sort button {
-    transition: none;
-  }
+.taxonomy-branch.is-animating,
+.taxonomy-subbranch.is-animating {
+  will-change: height;
+}
+
+.taxonomy-branch.is-animating > .taxonomy-branch-body,
+.taxonomy-subbranch.is-animating > .taxonomy-subbranch-body {
+  will-change: transform, opacity;
 }

@@ -27,6 +27,8 @@
   isolation: isolate;
   margin: 0;
   border-radius: calc(var(--radius-large) + 4px);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 260px;
 }
 .post-list-item .post-card-link {
   position: relative;
@@ -348,11 +350,5 @@
   }
   .post-list-item:hover, .post-list-item:focus-within {
     --lift: 0px !important;
-  }
-}
-@media (min-width: 2200px) {
-  .post-list-item .post-card-link {
-    backdrop-filter: blur(8px) saturate(120%);
-    -webkit-backdrop-filter: blur(8px) saturate(120%);
   }
 }

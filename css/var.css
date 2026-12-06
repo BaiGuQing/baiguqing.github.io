@@ -8,21 +8,17 @@
   --radius-medium: 16px;
   --radius-large: 24px;
   --radius-full: 999px;
-  /* Clean, modern, sans-serif font */
-  --font-sans-serif: "Inter", "Google Sans", system-ui, -apple-system, sans-serif;
+  /* Clean, modern sans-serif + crisp CJK UI fonts */
+  --font-sans-serif: "Inter", "Google Sans", "PingFang SC", "HarmonyOS Sans SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-serif-display: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", Georgia, serif;
   --font-sans-serif-feature-settings: 'liga' 1, 'calt' 1; /* fix for Chrome */
 }
 @supports (font-variation-settings: normal) {
   :root {
-    --font-sans-serif: "InterVariable", "Google Sans", system-ui, -apple-system, sans-serif;
+    --font-sans-serif: "InterVariable", "Google Sans", "PingFang SC", "HarmonyOS Sans SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
   }
 }
 
-@media (min-width: 2200px) {
-  :root {
-    --filter-blur: blur(8px) saturate(120%);
-  }
-}
 body[data-color-scheme=auto],
 body[data-color-scheme=light] {
   /* Clean, bright background for light mode */

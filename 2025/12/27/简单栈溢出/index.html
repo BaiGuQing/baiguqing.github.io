@@ -24,73 +24,18 @@
 <meta property="article:tag" content="Note_For_Pwn">
 <meta name="twitter:card" content="summary">
 
-  <link rel="preconnect" href="https://rsms.me/">
-  <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
-  
-  
-<link rel="stylesheet" href="https://unpkg.com/simple-icons-font@15/font/simple-icons.min.css">
-
+  <link rel="preconnect" href="https://rsms.me/" crossorigin>
+  <link rel="stylesheet" href="https://rsms.me/inter/inter.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://rsms.me/inter/inter.css"></noscript>
   
   
   
-<link rel="stylesheet" href="https://unpkg.com/bootstrap-icons@1/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
 
   
 
   
-<link rel="stylesheet" href="/css/var.css">
-
-  
-<link rel="stylesheet" href="/css/main.css">
-
-  
-<link rel="stylesheet" href="/css/typography.css">
-
-  
-<link rel="stylesheet" href="/css/code-highlighting.css">
-
-  
-  
-  
-<link rel="stylesheet" href="/css/components/card.css">
-
-  
-  
-  
-  
-<link rel="stylesheet" href="/css/components/button.css">
-
-  
-  
-  
-  
-<link rel="stylesheet" href="/css/components/badge.css">
-
-  
-  
-  
-  
-<link rel="stylesheet" href="/css/components/utilities.css">
-
-  
-  
-  
-  
-<link rel="stylesheet" href="/css/components/carousel.css">
-
-  
-  
-  
-<link rel="stylesheet" href="/css/nav.css">
-
-  
-<link rel="stylesheet" href="/css/paginator.css">
-
-  
-<link rel="stylesheet" href="/css/footer.css">
-
-  
-<link rel="stylesheet" href="/css/post-list.css">
+<link rel="stylesheet" href="/css/core.css">
 
   
   
@@ -117,31 +62,51 @@
   
   
   
-  
-  
-<link rel="stylesheet" href="/css/scroll-reveal.css">
+<link rel="stylesheet" href="/css/search.css">
 
   
   
   
-<link rel="stylesheet" href="/css/view-transition.css">
+  
+  
+  
+  
+  <script defer src="/vendor/lenis-1.3.26/lenis.min.js"></script>
+  
+<link rel="stylesheet" href="/vendor/lenis-1.3.26/lenis.css">
 
-  
-  
-  
-  <script src="https://unpkg.com/lenis@1.3.26/dist/lenis.min.js"></script>
-  
-<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.26/dist/lenis.css">
-
-  
-<script src="/js/smooth-scroll.js"></script>
-
+  <script defer src="/js/smooth-scroll.js"></script>
   
 
-  
+  <script type="speculationrules">
+    {
+      "prerender": [
+        {
+          "where": {
+            "and": [
+              { "href_matches": "/*" },
+              { "not": { "href_matches": "/search/*" } },
+              { "not": { "selector_matches": "[target=_blank], [download]" } }
+            ]
+          },
+          "eagerness": "moderate"
+        }
+      ],
+      "prefetch": [
+        {
+          "where": {
+            "and": [
+              { "href_matches": "/*" },
+              { "not": { "selector_matches": "[target=_blank], [download]" } }
+            ]
+          },
+          "eagerness": "conservative"
+        }
+      ]
+    }
+  </script>
 
   
-<link rel="stylesheet" href="/css/custom-enhancements.css">
 
   
 <script src="/js/head.js"></script>
@@ -167,6 +132,7 @@
     data-scroll-reveal-query=".scroll-reveal, .post-list-item, .card, .friend-grid-item, .friend-apply, .content p img, .content li img, .content figure img, .content .block-large img"
     
     data-particle-frame-rate="unlimited"
+    data-code-max-lines="20"
     data-nav-blur-gradient="false"
     data-corner-squircle="true"
   >
@@ -177,7 +143,8 @@
     <a href="#main-content" id="skip-to-content">跳至主要内容</a>
     
 
-<nav id="theme-nav">
+
+<nav id="theme-nav" aria-label="主导航">
   <div class="inner">
     <a class="title" href="/">GuQing&#39;s Blog</a>
     <button type="button" class="nav-arrow" id="theme-nav-toggle" aria-label="切换导航菜单" aria-expanded="false" aria-controls="theme-nav-items"></button>
@@ -186,44 +153,62 @@
 
       
       
+      
+      
       <a class="nav-item" href="/About-Me" style="--index: 1">关于我</a>
+      
+      
       
       
       <a class="nav-item" href="/friends" style="--index: 2">友链</a>
       
       
+      
+      
       <a class="nav-item" href="/archives" style="--index: 3">归档</a>
       
       
-      <a class="nav-item" href="/tags" style="--index: 4">标签</a>
       
       
-      <a class="nav-item" href="/categories" style="--index: 5">分类</a>
+      <a class="nav-item" href="/tree" style="--index: 4">关系树</a>
       
       
-      <a class="nav-item is-icon" href="/search" style="--index: 6" aria-label="搜索" title="搜索"><i class="bi bi-search"></i></a>
+      
+      
+      <a class="nav-item" href="/tags" style="--index: 5">标签</a>
+      
+      
+      
+      
+      <a class="nav-item" href="/categories" style="--index: 6">分类</a>
+      
+      
+      
+      
+      <a class="nav-item is-icon nav-search-trigger" href="/search" style="--index: 7" data-search-modal-trigger title="搜索文章 (Ctrl+K)" aria-label="搜索文章 (快捷键 Ctrl+K)"><i class="bi bi-search"></i><kbd class="nav-search-kbd" aria-hidden="true">⌘K</kbd></a>
       
       
 
       
-      <div class="nav-item color-scheme-toggle" role="radiogroup" aria-label="颜色模式" style="--index: 7; margin-left: auto;">
-        <label>
-          <input type="radio" value="light" aria-label="浅色模式">
-          <span><i class="bi bi-sun" aria-hidden="true"></i></span>
-        </label>
-        <label>
-          <input type="radio" value="dark" aria-label="深色模式">
-          <span><i class="bi bi-moon-stars" aria-hidden="true"></i></span>
-        </label>
-        <label>
-          <input type="radio" value="auto" aria-label="跟随系统">
-          <span><i class="bi bi-circle-half" aria-hidden="true"></i></span>
-        </label>
+      <div class="nav-controls" style="--index: 8">
+        <div class="nav-item is-control color-scheme-toggle" role="radiogroup" aria-label="颜色模式">
+          <label title="浅色模式">
+            <input type="radio" name="nav-color-scheme" value="light" aria-label="浅色模式">
+            <span><i class="bi bi-sun" aria-hidden="true"></i></span>
+          </label>
+          <label title="深色模式">
+            <input type="radio" name="nav-color-scheme" value="dark" aria-label="深色模式">
+            <span><i class="bi bi-moon-stars" aria-hidden="true"></i></span>
+          </label>
+          <label title="跟随系统">
+            <input type="radio" name="nav-color-scheme" value="auto" aria-label="跟随系统">
+            <span><i class="bi bi-circle-half" aria-hidden="true"></i></span>
+          </label>
+        </div>
+        <button type="button" class="nav-item is-control" id="theme-particle-toggle" aria-label="切换背景粒子效果" aria-pressed="true" title="切换背景粒子效果">
+          <i class="bi bi-stars" aria-hidden="true"></i>
+        </button>
       </div>
-      
-      <button type="button" class="nav-item" id="theme-particle-toggle" style="--index: 8; margin-left: 10px;" aria-label="切换首页粒子效果" aria-pressed="true" title="切换首页粒子效果">
-        <i class="bi bi-stars" aria-hidden="true"></i>
-      </button>
       
     </div>
   </div>
@@ -246,6 +231,12 @@
       
 
       
+      <span class="meta-item word-stats" title="正文字数与预计阅读时长">
+        <i class="bi bi-clock" aria-hidden="true"></i>
+        <span>390 字 · 约 1 分钟</span>
+      </span>
+      
+      
       <span class="meta-item categories text-uppercase">
         <i class="bi bi-folder2-open"></i>
         
@@ -264,6 +255,47 @@
       
     </div>
   </div>
+
+  
+  
+  <details class="post-series-box" data-pagefind-ignore>
+    <summary class="post-series-summary">
+      <span class="post-series-info">
+        <i class="bi bi-collection-play" aria-hidden="true"></i>
+        <span>所属专栏：Note · For · Pwn</span>
+        <span class="post-series-badge">第 2 / 3 节</span>
+      </span>
+      <i class="bi bi-chevron-down post-series-chevron" aria-hidden="true"></i>
+    </summary>
+    <ol class="post-series-chapters">
+      
+      
+      <li>
+        <a href="/2025/12/27/%E4%B8%8D%E8%83%BD%E7%94%A8cat%E5%92%8Csh%E6%8C%87%E4%BB%A4/" class="">
+          <span class="post-series-idx">01</span>
+          <span>不能用cat和sh指令</span>
+        </a>
+      </li>
+      
+      
+      <li>
+        <a href="/2025/12/27/%E7%AE%80%E5%8D%95%E6%A0%88%E6%BA%A2%E5%87%BA/" class="is-current">
+          <span class="post-series-idx">02</span>
+          <span>简单栈溢出</span>
+        </a>
+      </li>
+      
+      
+      <li>
+        <a href="/2025/12/30/ret2libc/" class="">
+          <span class="post-series-idx">03</span>
+          <span>ret2libc</span>
+        </a>
+      </li>
+      
+    </ol>
+  </details>
+  
 
   <div class="content">
     <h1 id="例子"><a href="#例子" class="headerlink" title="例子"></a>例子</h1><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">int __fastcall main(int argc, const char **argv, const char **envp)</span><br><span class="line">&#123;</span><br><span class="line">  _BYTE buf[48]; // [rsp+0h] [rbp-30h] BYREF</span><br><span class="line"></span><br><span class="line">  setvbuf(stdout, 0, 2, 0);</span><br><span class="line">  setvbuf(stdin, 0, 2, 0);</span><br><span class="line">  setvbuf(stderr, 0, 2, 0);</span><br><span class="line">  puts(&quot;Just say something...&quot;);</span><br><span class="line">  read(0, buf, 0x100u);</span><br><span class="line">  return 0;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
@@ -411,12 +443,31 @@
 
 
     </main>
-    <!-- Footer removed by user request -->
+    <footer class="site-footer" data-pagefind-ignore>
+  <div class="site-footer-inner">
+    <div class="site-footer-brand">
+      <span class="site-footer-copy">&copy; 2026 GuQing</span>
+      
+      <span class="site-footer-dot" aria-hidden="true">·</span>
+      <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer" class="site-footer-link">CC BY-NC 4.0</a>
+      
+    </div>
+
+    <div class="site-footer-nav" role="navigation" aria-label="页脚链接">
+      <a href="/archives" class="site-footer-link">归档</a>
+      <a href="/friends" class="site-footer-link">友链</a>
+      <a href="/About-Me" class="site-footer-link">关于</a>
+      <a href="https://hexo.io/" target="_blank" rel="noopener noreferrer" class="site-footer-link">Hexo</a>
+    </div>
+  </div>
+</footer>
 
 
     
 <script src="/js/main.js"></script>
 
+
+    
 
     
 
@@ -451,8 +502,12 @@
     
 
     
-<script src="/js/hero-stats.js"></script>
 
+    
+    
+<script src="/js/search-modal.js"></script>
+
+    
 
     
   </body>

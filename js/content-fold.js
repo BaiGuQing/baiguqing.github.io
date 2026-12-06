@@ -93,6 +93,7 @@
   // ── code-block folding ───────────────────────────────────────────
 
   function setupCodeBlocks(content) {
+    const maxLines = parseInt(document.body.dataset.codeMaxLines || '20', 10) || 20
     const blocks = Array.from(content.querySelectorAll(CODE_SEL))
     blocks.forEach(block => {
       // Skip if already wrapped
@@ -100,14 +101,28 @@
 
       // Don't wrap if block is inside another code-fold-wrapper (safety check)
       if (block.closest('.code-fold-wrapper')) return
+      if (block.tagName === 'PRE' && block.closest('figure.highlight')) return
+
+      // Compute line count
+      let lineCount = 0
+      if (block.classList.contains('highlight')) {
+        const lines = block.querySelectorAll('.code .line')
+        lineCount = lines.length
+      }
+      if (!lineCount) {
+        const raw = (block.innerText || block.textContent || '').replace(/\n$/, '')
+        lineCount = raw ? raw.split('\n').length : 0
+      }
 
       // Wrap in a container for positioning the toggle
       const wrapper = document.createElement('div')
       wrapper.className = 'code-fold-wrapper'
+      const shouldClamp = lineCount > maxLines
+      if (shouldClamp) wrapper.classList.add('is-clamped')
       block.parentNode.insertBefore(wrapper, block)
       wrapper.appendChild(block)
 
-      // Create header bar with language label and fold toggle
+      // Create header bar with language label, line count, and fold toggle
       const header = document.createElement('div')
       header.className = 'code-fold-header'
 
@@ -124,10 +139,21 @@
         }
       }
 
+      const metaLeft = document.createElement('div')
+      metaLeft.className = 'code-fold-meta'
+
       const label = document.createElement('span')
       label.className = 'code-fold-lang'
       label.textContent = lang || 'code'
-      header.appendChild(label)
+      metaLeft.appendChild(label)
+
+      if (lineCount > 0) {
+        const countBadge = document.createElement('span')
+        countBadge.className = 'code-fold-lines'
+        countBadge.textContent = `${lineCount} 行`
+        metaLeft.appendChild(countBadge)
+      }
+      header.appendChild(metaLeft)
 
       const toggle = createToggle('折叠代码块', '<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 5.5L8 10.5L13 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>', 'fold-toggle-code')
       toggle.addEventListener('click', () => {
@@ -165,6 +191,12 @@
         }
       })
 
+      header.style.cursor = 'pointer'
+      header.addEventListener('click', e => {
+        if (e.target.closest('.copy-toggle-code') || e.target.closest('.fold-toggle-code')) return
+        wrapper.classList.toggle('folded')
+      })
+
       const controls = document.createElement('div')
       controls.className = 'code-fold-controls'
       controls.style.display = 'flex'
@@ -178,11 +210,26 @@
       codeBody.className = 'code-fold-body'
       const codeInner = document.createElement('div')
       codeInner.className = 'code-fold-body-inner'
-      
+
       wrapper.insertBefore(header, block)
       wrapper.insertBefore(codeBody, block)
       codeBody.appendChild(codeInner)
       codeInner.appendChild(block)
+
+      // Smart gradient clamp for long code blocks (> maxLines)
+      if (shouldClamp) {
+        const expandBar = document.createElement('div')
+        expandBar.className = 'code-fold-expand-bar'
+        const expandBtn = document.createElement('button')
+        expandBtn.type = 'button'
+        expandBtn.className = 'code-fold-expand-btn'
+        expandBtn.innerHTML = `<i class="bi bi-arrows-expand" aria-hidden="true"></i><span>展开完整代码（共 ${lineCount} 行）</span>`
+        expandBtn.addEventListener('click', () => {
+          wrapper.classList.remove('is-clamped')
+        })
+        expandBar.appendChild(expandBtn)
+        codeBody.appendChild(expandBar)
+      }
     })
   }
 

@@ -1,51 +1,143 @@
-/* This Code Highlighting Theme is based on GitHub Theme */
+/* Enhanced Code Highlighting Theme (GitHub / Antigravity inspired)
+   Full token coverage for C/C++, x86 Assembly, Python, Shell, JS & IDA pseudocode */
 .gutter {
   color: var(--color-text-tertiary);
   -webkit-user-select: none;
      -moz-user-select: none;
           user-select: none;
+  opacity: 0.72;
 }
 
+body[data-color-scheme=auto] .highlight,
+body[data-color-scheme=light] .highlight {
+  color: #24292f;
+}
+body[data-color-scheme=auto] .highlight .comment,
+body[data-color-scheme=auto] .highlight .quote,
+body[data-color-scheme=light] .highlight .comment,
+body[data-color-scheme=light] .highlight .quote {
+  color: #6e7781;
+  font-style: italic;
+}
+body[data-color-scheme=auto] .highlight .keyword,
+body[data-color-scheme=auto] .highlight .selector-tag,
+body[data-color-scheme=auto] .highlight .doctag,
+body[data-color-scheme=auto] .highlight .template-tag,
+body[data-color-scheme=light] .highlight .keyword,
+body[data-color-scheme=light] .highlight .selector-tag,
+body[data-color-scheme=light] .highlight .doctag,
+body[data-color-scheme=light] .highlight .template-tag {
+  color: #cf222e;
+  font-weight: 500;
+}
+body[data-color-scheme=auto] .highlight .type,
+body[data-color-scheme=auto] .highlight .class .title,
+body[data-color-scheme=auto] .highlight .title.class_,
+body[data-color-scheme=light] .highlight .type,
+body[data-color-scheme=light] .highlight .class .title,
+body[data-color-scheme=light] .highlight .title.class_ {
+  color: #953800;
+}
+body[data-color-scheme=auto] .highlight .title,
+body[data-color-scheme=auto] .highlight .title.function_,
+body[data-color-scheme=auto] .highlight .function,
+body[data-color-scheme=auto] .highlight .section,
+body[data-color-scheme=light] .highlight .title,
+body[data-color-scheme=light] .highlight .title.function_,
+body[data-color-scheme=light] .highlight .function,
+body[data-color-scheme=light] .highlight .section {
+  color: #8250df;
+}
 body[data-color-scheme=auto] .highlight .name,
 body[data-color-scheme=light] .highlight .name {
-  color: #22863a;
+  color: #116329;
 }
 body[data-color-scheme=auto] .highlight .attr,
 body[data-color-scheme=auto] .highlight .meta,
 body[data-color-scheme=auto] .highlight .meta-keyword,
 body[data-color-scheme=auto] .highlight .attribute,
 body[data-color-scheme=auto] .highlight .number,
+body[data-color-scheme=auto] .highlight .literal,
 body[data-color-scheme=auto] .highlight .selector-class,
+body[data-color-scheme=auto] .highlight .selector-id,
+body[data-color-scheme=auto] .highlight .variable.language_,
 body[data-color-scheme=light] .highlight .attr,
 body[data-color-scheme=light] .highlight .meta,
 body[data-color-scheme=light] .highlight .meta-keyword,
 body[data-color-scheme=light] .highlight .attribute,
 body[data-color-scheme=light] .highlight .number,
-body[data-color-scheme=light] .highlight .selector-class {
-  color: #005cc5;
+body[data-color-scheme=light] .highlight .literal,
+body[data-color-scheme=light] .highlight .selector-class,
+body[data-color-scheme=light] .highlight .selector-id,
+body[data-color-scheme=light] .highlight .variable.language_ {
+  color: #0550ae;
 }
 body[data-color-scheme=auto] .highlight .string,
-body[data-color-scheme=light] .highlight .string {
-  color: #032f62;
+body[data-color-scheme=auto] .highlight .regexp,
+body[data-color-scheme=auto] .highlight .meta .string,
+body[data-color-scheme=light] .highlight .string,
+body[data-color-scheme=light] .highlight .regexp,
+body[data-color-scheme=light] .highlight .meta .string {
+  color: #0a3069;
 }
 body[data-color-scheme=auto] .highlight .symbol,
-body[data-color-scheme=light] .highlight .symbol {
-  color: #005cc5;
-}
-body[data-color-scheme=auto] .highlight .selector-tag,
-body[data-color-scheme=light] .highlight .selector-tag {
-  color: #22863a;
+body[data-color-scheme=auto] .highlight .bullet,
+body[data-color-scheme=auto] .highlight .variable,
+body[data-color-scheme=auto] .highlight .template-variable,
+body[data-color-scheme=light] .highlight .symbol,
+body[data-color-scheme=light] .highlight .bullet,
+body[data-color-scheme=light] .highlight .variable,
+body[data-color-scheme=light] .highlight .template-variable {
+  color: #0550ae;
 }
 body[data-color-scheme=auto] .highlight .built_in,
 body[data-color-scheme=light] .highlight .built_in {
-  color: #6f42c1;
+  color: #6639ba;
 }
-body[data-color-scheme=auto] .highlight .keyword,
-body[data-color-scheme=light] .highlight .keyword {
-  color: #d73a49;
+body[data-color-scheme=auto] .highlight .operator,
+body[data-color-scheme=auto] .highlight .punctuation,
+body[data-color-scheme=light] .highlight .operator,
+body[data-color-scheme=light] .highlight .punctuation {
+  color: #57606a;
+}
+body[data-color-scheme=auto] .highlight .addition,
+body[data-color-scheme=light] .highlight .addition {
+  color: #116329;
+  background-color: rgba(46, 160, 67, 0.14);
+}
+body[data-color-scheme=auto] .highlight .deletion,
+body[data-color-scheme=light] .highlight .deletion {
+  color: #82071e;
+  background-color: rgba(248, 81, 73, 0.14);
 }
 
 @media (prefers-color-scheme: dark) {
+  body[data-color-scheme=auto] .highlight {
+    color: #e6edf3;
+  }
+  body[data-color-scheme=auto] .highlight .comment,
+  body[data-color-scheme=auto] .highlight .quote {
+    color: #8b949e;
+    font-style: italic;
+  }
+  body[data-color-scheme=auto] .highlight .keyword,
+  body[data-color-scheme=auto] .highlight .selector-tag,
+  body[data-color-scheme=auto] .highlight .doctag,
+  body[data-color-scheme=auto] .highlight .template-tag {
+    color: #ff7b72;
+    font-weight: 500;
+  }
+  body[data-color-scheme=auto] .highlight .type,
+  body[data-color-scheme=auto] .highlight .class .title,
+  body[data-color-scheme=auto] .highlight .title.class_ {
+    color: #ffa657;
+  }
+  body[data-color-scheme=auto] .highlight .title,
+  body[data-color-scheme=auto] .highlight .title.function_,
+  body[data-color-scheme=auto] .highlight .function,
+  body[data-color-scheme=auto] .highlight .section {
+    color: #d2a8ff;
+  }
   body[data-color-scheme=auto] .highlight .name {
     color: #7ee787;
   }
@@ -54,24 +146,64 @@ body[data-color-scheme=light] .highlight .keyword {
   body[data-color-scheme=auto] .highlight .meta-keyword,
   body[data-color-scheme=auto] .highlight .attribute,
   body[data-color-scheme=auto] .highlight .number,
-  body[data-color-scheme=auto] .highlight .selector-class {
+  body[data-color-scheme=auto] .highlight .literal,
+  body[data-color-scheme=auto] .highlight .selector-class,
+  body[data-color-scheme=auto] .highlight .selector-id,
+  body[data-color-scheme=auto] .highlight .variable.language_ {
     color: #79c0ff;
   }
-  body[data-color-scheme=auto] .highlight .string {
+  body[data-color-scheme=auto] .highlight .string,
+  body[data-color-scheme=auto] .highlight .regexp,
+  body[data-color-scheme=auto] .highlight .meta .string {
     color: #a5d6ff;
   }
-  body[data-color-scheme=auto] .highlight .symbol {
-    color: #79b8ff;
-  }
-  body[data-color-scheme=auto] .highlight .selector-tag {
-    color: #7ee787;
+  body[data-color-scheme=auto] .highlight .symbol,
+  body[data-color-scheme=auto] .highlight .bullet,
+  body[data-color-scheme=auto] .highlight .variable,
+  body[data-color-scheme=auto] .highlight .template-variable {
+    color: #79c0ff;
   }
   body[data-color-scheme=auto] .highlight .built_in {
     color: #d2a8ff;
   }
-  body[data-color-scheme=auto] .highlight .keyword {
-    color: #ff7b72;
+  body[data-color-scheme=auto] .highlight .operator,
+  body[data-color-scheme=auto] .highlight .punctuation {
+    color: #c9d1d9;
   }
+  body[data-color-scheme=auto] .highlight .addition {
+    color: #aff5b4;
+    background-color: rgba(46, 160, 67, 0.18);
+  }
+  body[data-color-scheme=auto] .highlight .deletion {
+    color: #ffdcd7;
+    background-color: rgba(248, 81, 73, 0.18);
+  }
+}
+body[data-color-scheme=dark] .highlight {
+  color: #e6edf3;
+}
+body[data-color-scheme=dark] .highlight .comment,
+body[data-color-scheme=dark] .highlight .quote {
+  color: #8b949e;
+  font-style: italic;
+}
+body[data-color-scheme=dark] .highlight .keyword,
+body[data-color-scheme=dark] .highlight .selector-tag,
+body[data-color-scheme=dark] .highlight .doctag,
+body[data-color-scheme=dark] .highlight .template-tag {
+  color: #ff7b72;
+  font-weight: 500;
+}
+body[data-color-scheme=dark] .highlight .type,
+body[data-color-scheme=dark] .highlight .class .title,
+body[data-color-scheme=dark] .highlight .title.class_ {
+  color: #ffa657;
+}
+body[data-color-scheme=dark] .highlight .title,
+body[data-color-scheme=dark] .highlight .title.function_,
+body[data-color-scheme=dark] .highlight .function,
+body[data-color-scheme=dark] .highlight .section {
+  color: #d2a8ff;
 }
 body[data-color-scheme=dark] .highlight .name {
   color: #7ee787;
@@ -81,21 +213,35 @@ body[data-color-scheme=dark] .highlight .meta,
 body[data-color-scheme=dark] .highlight .meta-keyword,
 body[data-color-scheme=dark] .highlight .attribute,
 body[data-color-scheme=dark] .highlight .number,
-body[data-color-scheme=dark] .highlight .selector-class {
+body[data-color-scheme=dark] .highlight .literal,
+body[data-color-scheme=dark] .highlight .selector-class,
+body[data-color-scheme=dark] .highlight .selector-id,
+body[data-color-scheme=dark] .highlight .variable.language_ {
   color: #79c0ff;
 }
-body[data-color-scheme=dark] .highlight .string {
+body[data-color-scheme=dark] .highlight .string,
+body[data-color-scheme=dark] .highlight .regexp,
+body[data-color-scheme=dark] .highlight .meta .string {
   color: #a5d6ff;
 }
-body[data-color-scheme=dark] .highlight .symbol {
-  color: #79b8ff;
-}
-body[data-color-scheme=dark] .highlight .selector-tag {
-  color: #7ee787;
+body[data-color-scheme=dark] .highlight .symbol,
+body[data-color-scheme=dark] .highlight .bullet,
+body[data-color-scheme=dark] .highlight .variable,
+body[data-color-scheme=dark] .highlight .template-variable {
+  color: #79c0ff;
 }
 body[data-color-scheme=dark] .highlight .built_in {
   color: #d2a8ff;
 }
-body[data-color-scheme=dark] .highlight .keyword {
-  color: #ff7b72;
+body[data-color-scheme=dark] .highlight .operator,
+body[data-color-scheme=dark] .highlight .punctuation {
+  color: #c9d1d9;
+}
+body[data-color-scheme=dark] .highlight .addition {
+  color: #aff5b4;
+  background-color: rgba(46, 160, 67, 0.18);
+}
+body[data-color-scheme=dark] .highlight .deletion {
+  color: #ffdcd7;
+  background-color: rgba(248, 81, 73, 0.18);
 }

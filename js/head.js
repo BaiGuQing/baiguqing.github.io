@@ -24,14 +24,17 @@ ThemeCupertino['ColorScheme'] = new (class {
     return value
   }
   updateCurrent(value) {
+    const resolved = value ?? localStorage.getItem('color-scheme') ?? 'auto'
     var current = 'light'
-    if (value == 'auto') {
+    if (resolved == 'auto') {
       if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
         current = 'dark'
       }
-    } else {
-      current = value
+    } else if (resolved === 'dark' || resolved === 'light') {
+      current = resolved
     }
-    document.body.dataset.currentColorScheme = current
+    if (document.body) {
+      document.body.dataset.currentColorScheme = current
+    }
   }
 })()

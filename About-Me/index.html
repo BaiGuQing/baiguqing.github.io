@@ -5,92 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   
-  <title>About Me - GuQing&#39;s Blog</title>
+  <title>关于我 - GuQing&#39;s Blog</title>
   
     <link rel="shortcut icon" href="/favicon.png">
   
   
 
-  <meta name="description" content="关于我 一名25级的信息安全专业学生  正在学习逆向  有问题请联系我  https:&#x2F;&#x2F;t.me&#x2F;BaiGuQing &amp;&amp; QQ:3268983565">
+  <meta name="description" content="欢迎来到我的Blog，嘿嘿😄">
 <meta property="og:type" content="website">
-<meta property="og:title" content="About Me">
+<meta property="og:title" content="关于我">
 <meta property="og:url" content="https://baiguqing.github.io/About-Me/index.html">
 <meta property="og:site_name" content="GuQing&#39;s Blog">
-<meta property="og:description" content="关于我 一名25级的信息安全专业学生  正在学习逆向  有问题请联系我  https:&#x2F;&#x2F;t.me&#x2F;BaiGuQing &amp;&amp; QQ:3268983565">
+<meta property="og:description" content="欢迎来到我的Blog，嘿嘿😄">
 <meta property="og:locale" content="zh_CN">
-<meta property="article:published_time" content="2026-07-21T23:47:03.668Z">
-<meta property="article:modified_time" content="2026-06-25T06:20:55.577Z">
+<meta property="article:published_time" content="2026-12-06T09:40:21.397Z">
+<meta property="article:modified_time" content="2026-12-06T09:40:21.397Z">
 <meta property="article:author" content="GuQing">
 <meta property="article:tag" content="CTF,Reverse,Note">
 <meta name="twitter:card" content="summary">
 
-  <link rel="preconnect" href="https://rsms.me/">
-  <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
-  
-  
-<link rel="stylesheet" href="https://unpkg.com/simple-icons-font@15/font/simple-icons.min.css">
-
+  <link rel="preconnect" href="https://rsms.me/" crossorigin>
+  <link rel="stylesheet" href="https://rsms.me/inter/inter.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://rsms.me/inter/inter.css"></noscript>
   
   
   
-<link rel="stylesheet" href="https://unpkg.com/bootstrap-icons@1/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
 
   
 
   
-<link rel="stylesheet" href="/css/var.css">
-
-  
-<link rel="stylesheet" href="/css/main.css">
-
-  
-<link rel="stylesheet" href="/css/typography.css">
-
-  
-<link rel="stylesheet" href="/css/code-highlighting.css">
-
-  
-  
-  
-<link rel="stylesheet" href="/css/components/card.css">
-
-  
-  
-  
-  
-<link rel="stylesheet" href="/css/components/button.css">
-
-  
-  
-  
-  
-<link rel="stylesheet" href="/css/components/badge.css">
-
-  
-  
-  
-  
-<link rel="stylesheet" href="/css/components/utilities.css">
-
-  
-  
-  
-  
-<link rel="stylesheet" href="/css/components/carousel.css">
-
-  
-  
-  
-<link rel="stylesheet" href="/css/nav.css">
-
-  
-<link rel="stylesheet" href="/css/paginator.css">
-
-  
-<link rel="stylesheet" href="/css/footer.css">
-
-  
-<link rel="stylesheet" href="/css/post-list.css">
+<link rel="stylesheet" href="/css/core.css">
 
   
   
@@ -110,31 +55,55 @@
   
   
   
-  
-  
-<link rel="stylesheet" href="/css/scroll-reveal.css">
+<link rel="stylesheet" href="/css/search.css">
 
   
   
   
-<link rel="stylesheet" href="/css/view-transition.css">
+  
+  
+<link rel="stylesheet" href="/css/about.css">
 
   
   
   
-  <script src="https://unpkg.com/lenis@1.3.26/dist/lenis.min.js"></script>
   
-<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.26/dist/lenis.css">
-
+  <script defer src="/vendor/lenis-1.3.26/lenis.min.js"></script>
   
-<script src="/js/smooth-scroll.js"></script>
+<link rel="stylesheet" href="/vendor/lenis-1.3.26/lenis.css">
 
-  
-
+  <script defer src="/js/smooth-scroll.js"></script>
   
 
+  <script type="speculationrules">
+    {
+      "prerender": [
+        {
+          "where": {
+            "and": [
+              { "href_matches": "/*" },
+              { "not": { "href_matches": "/search/*" } },
+              { "not": { "selector_matches": "[target=_blank], [download]" } }
+            ]
+          },
+          "eagerness": "moderate"
+        }
+      ],
+      "prefetch": [
+        {
+          "where": {
+            "and": [
+              { "href_matches": "/*" },
+              { "not": { "selector_matches": "[target=_blank], [download]" } }
+            ]
+          },
+          "eagerness": "conservative"
+        }
+      ]
+    }
+  </script>
+
   
-<link rel="stylesheet" href="/css/custom-enhancements.css">
 
   
 <script src="/js/head.js"></script>
@@ -145,24 +114,7 @@
   
 <meta name="generator" content="Hexo 8.1.1"></head>
 
-  <body
-    data-color-scheme="auto"
-    data-uppercase-categories="true"
-    
-    data-config-root="/"
-    
-    data-toc="true"
-    data-toc-max-depth="6"
-    
-    
-    
-    data-scroll-reveal-disappear="true"
-    data-scroll-reveal-query=".scroll-reveal, .post-list-item, .card, .friend-grid-item, .friend-apply, .content p img, .content li img, .content figure img, .content .block-large img"
-    
-    data-particle-frame-rate="unlimited"
-    data-nav-blur-gradient="false"
-    data-corner-squircle="true"
-  >
+  <body data-color-scheme="auto" data-uppercase-categories="true" data-config-root="/" data-toc="true" data-toc-max-depth="6" data-scroll-reveal-disappear="true" data-scroll-reveal-query=".scroll-reveal, .post-list-item, .card, .friend-grid-item, .friend-apply, .content p img, .content li img, .content figure img, .content .block-large img" data-particle-frame-rate="unlimited" data-code-max-lines="20" data-nav-blur-gradient="false" data-corner-squircle="true">
     
 <script src="/js/body-top.js"></script>
 
@@ -170,7 +122,8 @@
     <a href="#main-content" id="skip-to-content">跳至主要内容</a>
     
 
-<nav id="theme-nav">
+
+<nav id="theme-nav" aria-label="主导航">
   <div class="inner">
     <a class="title" href="/">GuQing&#39;s Blog</a>
     <button type="button" class="nav-arrow" id="theme-nav-toggle" aria-label="切换导航菜单" aria-expanded="false" aria-controls="theme-nav-items"></button>
@@ -179,44 +132,62 @@
 
       
       
-      <a class="nav-item" href="/About-Me" style="--index: 1">关于我</a>
+      
+      
+      <a class="nav-item is-active" href="/About-Me" style="--index: 1" aria-current="page">关于我</a>
+      
+      
       
       
       <a class="nav-item" href="/friends" style="--index: 2">友链</a>
       
       
+      
+      
       <a class="nav-item" href="/archives" style="--index: 3">归档</a>
       
       
-      <a class="nav-item" href="/tags" style="--index: 4">标签</a>
       
       
-      <a class="nav-item" href="/categories" style="--index: 5">分类</a>
+      <a class="nav-item" href="/tree" style="--index: 4">关系树</a>
       
       
-      <a class="nav-item is-icon" href="/search" style="--index: 6" aria-label="搜索" title="搜索"><i class="bi bi-search"></i></a>
+      
+      
+      <a class="nav-item" href="/tags" style="--index: 5">标签</a>
+      
+      
+      
+      
+      <a class="nav-item" href="/categories" style="--index: 6">分类</a>
+      
+      
+      
+      
+      <a class="nav-item is-icon nav-search-trigger" href="/search" style="--index: 7" data-search-modal-trigger title="搜索文章 (Ctrl+K)" aria-label="搜索文章 (快捷键 Ctrl+K)"><i class="bi bi-search"></i><kbd class="nav-search-kbd" aria-hidden="true">⌘K</kbd></a>
       
       
 
       
-      <div class="nav-item color-scheme-toggle" role="radiogroup" aria-label="颜色模式" style="--index: 7; margin-left: auto;">
-        <label>
-          <input type="radio" value="light" aria-label="浅色模式">
-          <span><i class="bi bi-sun" aria-hidden="true"></i></span>
-        </label>
-        <label>
-          <input type="radio" value="dark" aria-label="深色模式">
-          <span><i class="bi bi-moon-stars" aria-hidden="true"></i></span>
-        </label>
-        <label>
-          <input type="radio" value="auto" aria-label="跟随系统">
-          <span><i class="bi bi-circle-half" aria-hidden="true"></i></span>
-        </label>
+      <div class="nav-controls" style="--index: 8">
+        <div class="nav-item is-control color-scheme-toggle" role="radiogroup" aria-label="颜色模式">
+          <label title="浅色模式">
+            <input type="radio" name="nav-color-scheme" value="light" aria-label="浅色模式">
+            <span><i class="bi bi-sun" aria-hidden="true"></i></span>
+          </label>
+          <label title="深色模式">
+            <input type="radio" name="nav-color-scheme" value="dark" aria-label="深色模式">
+            <span><i class="bi bi-moon-stars" aria-hidden="true"></i></span>
+          </label>
+          <label title="跟随系统">
+            <input type="radio" name="nav-color-scheme" value="auto" aria-label="跟随系统">
+            <span><i class="bi bi-circle-half" aria-hidden="true"></i></span>
+          </label>
+        </div>
+        <button type="button" class="nav-item is-control" id="theme-particle-toggle" aria-label="切换背景粒子效果" aria-pressed="true" title="切换背景粒子效果">
+          <i class="bi bi-stars" aria-hidden="true"></i>
+        </button>
       </div>
-      
-      <button type="button" class="nav-item" id="theme-particle-toggle" style="--index: 8; margin-left: 10px;" aria-label="切换首页粒子效果" aria-pressed="true" title="切换首页粒子效果">
-        <i class="bi bi-stars" aria-hidden="true"></i>
-      </button>
       
     </div>
   </div>
@@ -225,66 +196,233 @@
     <main id="main-content" tabindex="-1" data-pagefind-body>
       
 
-<article class="post">
-  
-  <div class="meta-card">
-    <h1 class="title" data-pagefind-meta="title">About Me</h1>
-    
-    <div class="meta-info">
-      
-      <span class="meta-item date">
-        <i class="bi bi-calendar3"></i>
-        <time datetime="2026-07-22T07:47:03+08:00">2026-7-22</time>
-      </span>
-      
+<div class="container about-bento-page">
+  <!-- Hero Identity Card -->
+  <section class="about-hero-card scroll-reveal">
+    <div class="about-hero-banner" aria-hidden="true">
+      <img src="/Blossom.png" alt loading="eager" decoding="async" width="1024" height="576">
+      <span class="about-hero-banner-veil"></span>
+    </div>
 
-      
+    <div class="about-hero-body">
+      <div class="about-identity">
+        <div class="about-avatar-wrap">
+          <img src="/favicon.png" alt="GuQing" class="about-avatar" width="88" height="88" loading="lazy" decoding="async">
+          <span class="about-status-dot" title="Studying Reverse Engineering" aria-hidden="true"></span>
+        </div>
 
-      
+        <div class="about-identity-copy">
+          <div class="about-name-row">
+            <h1 class="about-name" data-pagefind-meta="title">GuQing</h1>
+            <span class="about-badge">骨清</span>
+          </div>
+          <p class="about-role">
+            <i class="bi bi-shield-lock" aria-hidden="true"></i>
+            <span>25 级 · 信息安全专业学生</span>
+          </p>
+          <p class="about-bio">正在深入学习二进制逆向工程（Reverse Engineering）与 Windows 底层机制，在这里记录日常学习笔记与 CTF 赛题复盘。</p>
+        </div>
+      </div>
+
+      <div class="about-hero-footer">
+        <blockquote class="about-quote">“何须浅碧深红色，自是花中第一流”</blockquote>
+
+        <dl class="about-stats" aria-label="创作统计">
+          <a href="/archives" class="about-stat-item">
+            <dt>文章</dt>
+            <dd>81</dd>
+          </a>
+          <a href="/categories" class="about-stat-item">
+            <dt>分类</dt>
+            <dd>4</dd>
+          </a>
+          <a href="/tags" class="about-stat-item">
+            <dt>标签</dt>
+            <dd>9</dd>
+          </a>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bento Grid -->
+  <div class="about-bento-grid">
+    <!-- Focus Areas -->
+    <section class="about-bento-card about-card-focus scroll-reveal">
+      <h2 class="about-card-title">
+        <i class="bi bi-compass" aria-hidden="true"></i>
+        <span>探索方向</span>
+      </h2>
+      <div class="about-focus-list">
+        
+        <div class="about-focus-item">
+          <span class="about-focus-icon" aria-hidden="true">
+            <i class="bi bi-cpu"></i>
+          </span>
+          <div>
+            <strong>Reverse Engineering</strong>
+            <p>PE / ELF 逆向分析、脱壳、反调试对抗与算法还原</p>
+          </div>
+        </div>
+        
+        <div class="about-focus-item">
+          <span class="about-focus-icon" aria-hidden="true">
+            <i class="bi bi-windows"></i>
+          </span>
+          <div>
+            <strong>Windows Internals</strong>
+            <p>进程线程、内存管理、DLL 注入与内核/消息机制</p>
+          </div>
+        </div>
+        
+        <div class="about-focus-item">
+          <span class="about-focus-icon" aria-hidden="true">
+            <i class="bi bi-flag"></i>
+          </span>
+          <div>
+            <strong>CTF Writeups</strong>
+            <p>赛事复盘与解题思路沉淀（0xGame / UniCTF / LitCTF 等）</p>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+
+    <!-- Toolkit & Contact Column -->
+    <div class="about-bento-side">
+      <section class="about-bento-card scroll-reveal">
+        <h2 class="about-card-title">
+          <i class="bi bi-tools" aria-hidden="true"></i>
+          <span>常用工具与技术栈</span>
+        </h2>
+        <div class="about-skill-tags">
+          
+          <span class="about-skill-chip">x86 / x64 Assembly</span>
+          
+          <span class="about-skill-chip">C / C++</span>
+          
+          <span class="about-skill-chip">Python</span>
+          
+          <span class="about-skill-chip">IDA Pro</span>
+          
+          <span class="about-skill-chip">x64dbg / OllyDbg</span>
+          
+          <span class="about-skill-chip">GDB / pwndbg</span>
+          
+          <span class="about-skill-chip">Win32 API</span>
+          
+          <span class="about-skill-chip">Linux Binary</span>
+          
+        </div>
+      </section>
+
+      <section class="about-bento-card scroll-reveal">
+        <h2 class="about-card-title">
+          <i class="bi bi-chat-dots" aria-hidden="true"></i>
+          <span>联系与交流</span>
+        </h2>
+        <p class="about-contact-lead">有问题或想交流逆向 / CTF / 互换友链，随时联系我：</p>
+
+        <div class="about-contact-grid">
+          
+          <a class="about-contact-btn" href="https://t.me/BaiGuQing" target="_blank" rel="noopener noreferrer">
+            <i class="bi bi-telegram" aria-hidden="true"></i>
+            <span class="about-contact-meta">
+              <strong>Telegram</strong>
+              <small>@BaiGuQing</small>
+            </span>
+            <i class="bi bi-arrow-up-right about-contact-arrow" aria-hidden="true"></i>
+          </a>
+          
+
+          
+          <button type="button" class="about-contact-btn about-copy-qq" data-copy-value="3268983565" aria-label="点击复制 QQ 号 3268983565">
+            <i class="bi bi-chat-square-heart" aria-hidden="true"></i>
+            <span class="about-contact-meta">
+              <strong>QQ</strong>
+              <small data-qq-label>3268983565（点击复制）</small>
+            </span>
+            <i class="bi bi-copy about-contact-arrow" aria-hidden="true"></i>
+          </button>
+          
+
+          
+          <a class="about-contact-btn" href="https://github.com/BaiGuQing" target="_blank" rel="noopener noreferrer">
+            <i class="bi bi-github" aria-hidden="true"></i>
+            <span class="about-contact-meta">
+              <strong>GitHub</strong>
+              <small>@BaiGuQing</small>
+            </span>
+            <i class="bi bi-arrow-up-right about-contact-arrow" aria-hidden="true"></i>
+          </a>
+          
+
+          <a class="about-contact-btn" href="/friends">
+            <i class="bi bi-link-45deg" aria-hidden="true"></i>
+            <span class="about-contact-meta">
+              <strong>友情链接</strong>
+              <small>查看伙伴站点 / 互换友链</small>
+            </span>
+            <i class="bi bi-arrow-right about-contact-arrow" aria-hidden="true"></i>
+          </a>
+        </div>
+      </section>
     </div>
   </div>
 
-  <div class="content">
-    <h1 id="关于我"><a href="#关于我" class="headerlink" title="关于我"></a>关于我</h1><ul>
-<li><p>一名25级的信息安全专业学生</p>
-</li>
-<li><p>正在学习逆向</p>
-</li>
-<li><p>有问题请联系我</p>
-</li>
-<li><p><code>https://t.me/BaiGuQing</code> &amp;&amp; <code>QQ:3268983565</code></p>
-</li>
-</ul>
-
-  </div>
-
   
-  <div class="about" data-pagefind-ignore>
-    <h2>关于本文</h2>
-    <div class="details">
-      <p>由 GuQing 撰写，采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 许可协议。</p>
-    </div>
+</div>
 
-    
-  </div>
-  
-
-  
-
-  
-    
-    
-  
-</article>
-
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.about-copy-qq').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const val = btn.getAttribute('data-copy-value')
+        const label = btn.querySelector('[data-qq-label]')
+        if (!val || !label) return
+        const prev = label.textContent
+        try {
+          await navigator.clipboard.writeText(val)
+          label.textContent = '已复制：' + val
+          btn.classList.add('is-copied')
+          setTimeout(() => {
+            label.textContent = prev
+            btn.classList.remove('is-copied')
+          }, 2000)
+        } catch (err) {
+          label.textContent = val
+        }
+      })
+    })
+  })
+</script>
 
     </main>
-    <!-- Footer removed by user request -->
+    <footer class="site-footer" data-pagefind-ignore>
+  <div class="site-footer-inner">
+    <div class="site-footer-brand">
+      <span class="site-footer-copy">&copy; 2026 GuQing</span>
+      
+      <span class="site-footer-dot" aria-hidden="true">·</span>
+      <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer" class="site-footer-link">CC BY-NC 4.0</a>
+      
+    </div>
+
+    <div class="site-footer-nav" role="navigation" aria-label="页脚链接">
+      <a href="/archives" class="site-footer-link">归档</a>
+      <a href="/friends" class="site-footer-link">友链</a>
+      <a href="/About-Me" class="site-footer-link">关于</a>
+      <a href="https://hexo.io/" target="_blank" rel="noopener noreferrer" class="site-footer-link">Hexo</a>
+    </div>
+  </div>
+</footer>
 
 
     
 <script src="/js/main.js"></script>
 
+
+    
 
     
 
@@ -309,8 +447,12 @@
     
 
     
-<script src="/js/hero-stats.js"></script>
 
+    
+    
+<script src="/js/search-modal.js"></script>
+
+    
 
     
   </body>

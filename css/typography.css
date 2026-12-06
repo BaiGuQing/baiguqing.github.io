@@ -8,21 +8,17 @@
   --radius-medium: 16px;
   --radius-large: 24px;
   --radius-full: 999px;
-  /* Clean, modern, sans-serif font */
-  --font-sans-serif: "Inter", "Google Sans", system-ui, -apple-system, sans-serif;
+  /* Clean, modern sans-serif + crisp CJK UI fonts */
+  --font-sans-serif: "Inter", "Google Sans", "PingFang SC", "HarmonyOS Sans SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-serif-display: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", Georgia, serif;
   --font-sans-serif-feature-settings: 'liga' 1, 'calt' 1; /* fix for Chrome */
 }
 @supports (font-variation-settings: normal) {
   :root {
-    --font-sans-serif: "InterVariable", "Google Sans", system-ui, -apple-system, sans-serif;
+    --font-sans-serif: "InterVariable", "Google Sans", "PingFang SC", "HarmonyOS Sans SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
   }
 }
 
-@media (min-width: 2200px) {
-  :root {
-    --filter-blur: blur(8px) saturate(120%);
-  }
-}
 body[data-color-scheme=auto],
 body[data-color-scheme=light] {
   /* Clean, bright background for light mode */
@@ -244,23 +240,33 @@ img {
 }
 
 blockquote {
-  border-left: 4px solid var(--color-border-primary);
+  border-left: 3.5px solid var(--color-background-accent);
+  background: rgba(var(--color-accent-rgb), 0.05);
+  border-radius: 0 var(--radius-small) var(--radius-small) 0;
+  color: var(--color-text-secondary);
 }
 
 pre,
 code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-family: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
 pre {
-  font-size: 14px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  -moz-tab-size: 4;
+    -o-tab-size: 4;
+       tab-size: 4;
 }
 
 code {
-  font-size: 0.9em;
-  background-color: var(--color-background-secondary);
-  padding: 2px 4px;
-  border-radius: var(--radius-tiny);
+  font-size: 0.875em;
+  background-color: rgba(var(--color-accent-rgb), 0.1);
+  color: var(--color-text-accent);
+  border: 1px solid rgba(var(--color-accent-rgb), 0.16);
+  padding: 2px 6px;
+  border-radius: 6px;
+  word-break: break-word;
 }
 @supports (corner-shape: squircle) {
   [data-corner-squircle=true] code {
@@ -278,4 +284,14 @@ code {
     --radius-large: 24px;
     --radius-full: 999px;
   }
+}
+
+pre code,
+.highlight code {
+  background-color: transparent;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  font-size: inherit;
+  word-break: normal;
 }
