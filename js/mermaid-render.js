@@ -23,6 +23,7 @@
       padding: 16,
       nodeSpacing: 36,
       rankSpacing: 46,
+      wrappingWidth: 240,
       htmlLabels: true,
       useMaxWidth: true,
     },
@@ -94,21 +95,19 @@
     canvas.className = 'mermaid-canvas'
     canvas.innerHTML = '<span class="mermaid-loading">渲染流程图中…</span>'
 
-    const pre = document.createElement('pre')
-    pre.className = 'mermaid-raw'
-    pre.hidden = true
-    const code = document.createElement('code')
-    code.textContent = source
-    pre.appendChild(code)
+    const raw = document.createElement('div')
+    raw.className = 'mermaid-raw'
+    raw.hidden = true
+    raw.textContent = source
 
     block.appendChild(header)
     block.appendChild(canvas)
-    block.appendChild(pre)
+    block.appendChild(raw)
 
     const toggleBtn = header.querySelector('[data-mermaid-toggle-src]')
     toggleBtn?.addEventListener('click', () => {
-      const showingRaw = !pre.hidden
-      pre.hidden = showingRaw
+      const showingRaw = !raw.hidden
+      raw.hidden = showingRaw
       canvas.hidden = !showingRaw
       toggleBtn.classList.toggle('is-active', !showingRaw)
       const label = toggleBtn.querySelector('span')
@@ -158,8 +157,15 @@
   blocks.forEach(buildShell)
 
   loadMermaid()
-    .then(() => {
-      renderAll()
+    .then(async () => {
+      if (document.fonts && document.fonts.ready) {
+        try {
+          await document.fonts.ready
+        } catch {
+          // ignore
+        }
+      }
+      await renderAll()
 
       let lastDark = isDarkMode()
       const handleThemeChange = () => {
