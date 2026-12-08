@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+  <head prefix="og: https://ogp.me/ns#">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  
+  <title>程序的编译、链接、装载 - GuQing&#39;s Blog</title>
+  
+    <link rel="shortcut icon" href="/favicon.png">
+  
+  
+
+  <meta name="description" content="预编译首先是源代码文件和相关的头文件，如stdio.h等被预编译器cpp预编译成一个.i文件。对于cpp程序来说，它的原来马文件的扩展名可能是.cpp或.cxx，头文件的扩展名可能是.hpp，而预编译后的文件扩展名是.i第一步与编译过程相当于如下命令（-E表示只进行预编译） 1gcc -E study.c -o study.i 或者： 1cpp study.c &gt; study.i 预编译过程">
+<meta property="og:type" content="article">
+<meta property="og:title" content="程序的编译、链接、装载">
+<meta property="og:url" content="https://baiguqing.github.io/2026/11/19/%E7%A8%8B%E5%BA%8F%E7%9A%84%E7%BC%96%E8%AF%91%E3%80%81%E9%93%BE%E6%8E%A5%E3%80%81%E8%A3%85%E8%BD%BD/index.html">
+<meta property="og:site_name" content="GuQing&#39;s Blog">
+<meta property="og:description" content="预编译首先是源代码文件和相关的头文件，如stdio.h等被预编译器cpp预编译成一个.i文件。对于cpp程序来说，它的原来马文件的扩展名可能是.cpp或.cxx，头文件的扩展名可能是.hpp，而预编译后的文件扩展名是.i第一步与编译过程相当于如下命令（-E表示只进行预编译） 1gcc -E study.c -o study.i 或者： 1cpp study.c &gt; study.i 预编译过程">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-11-18T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-11-19T07:25:03.777Z">
+<meta property="article:author" content="GuQing">
+<meta property="article:tag" content="Linux_pwn_探索篇">
+<meta name="twitter:card" content="summary">
+
+  <link rel="preconnect" href="https://rsms.me/" crossorigin>
+  <link rel="stylesheet" href="https://rsms.me/inter/inter.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://rsms.me/inter/inter.css"></noscript>
+  
+  
+  
+<link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+
+  
+
+  
+<link rel="stylesheet" href="/css/core.css">
+
+  
+  
+  
+<link rel="stylesheet" href="/css/toc.css">
+
+  
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/post.css">
+
+  
+  
+  
+<link rel="stylesheet" href="/css/lightbox.css">
+
+  
+<link rel="stylesheet" href="/css/content-fold.css">
+
+  
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/search.css">
+
+  
+  
+  
+  
+  
+  
+  
+  <script defer src="/vendor/lenis-1.3.26/lenis.min.js"></script>
+  
+<link rel="stylesheet" href="/vendor/lenis-1.3.26/lenis.css">
+
+  <script defer src="/js/smooth-scroll.js"></script>
+  
+
+  <script type="speculationrules">
+    {
+      "prerender": [
+        {
+          "where": {
+            "and": [
+              { "href_matches": "/*" },
+              { "not": { "href_matches": "/search/*" } },
+              { "not": { "selector_matches": "[target=_blank], [download]" } }
+            ]
+          },
+          "eagerness": "moderate"
+        }
+      ],
+      "prefetch": [
+        {
+          "where": {
+            "and": [
+              { "href_matches": "/*" },
+              { "not": { "selector_matches": "[target=_blank], [download]" } }
+            ]
+          },
+          "eagerness": "conservative"
+        }
+      ]
+    }
+  </script>
+
+  
+
+  
+<script src="/js/head.js"></script>
+
+
+  
+
+  
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+  <body
+    data-color-scheme="auto"
+    data-uppercase-categories="true"
+    
+    data-config-root="/"
+    
+    data-toc="true"
+    data-toc-max-depth="6"
+    
+    
+    
+    data-scroll-reveal-disappear="true"
+    data-scroll-reveal-query=".scroll-reveal, .post-list-item, .card, .friend-grid-item, .friend-apply, .content p img, .content li img, .content figure img, .content .block-large img"
+    
+    data-particle-frame-rate="unlimited"
+    data-code-max-lines="20"
+    data-nav-blur-gradient="false"
+    data-corner-squircle="true"
+  >
+    
+<script src="/js/body-top.js"></script>
+
+    <canvas id="site-particles" class="site-particles" aria-hidden="true"></canvas>
+    <a href="#main-content" id="skip-to-content">跳至主要内容</a>
+    
+
+
+<nav id="theme-nav" aria-label="主导航">
+  <div class="inner">
+    <a class="title" href="/">GuQing&#39;s Blog</a>
+    <button type="button" class="nav-arrow" id="theme-nav-toggle" aria-label="切换导航菜单" aria-expanded="false" aria-controls="theme-nav-items"></button>
+    <div class="nav-items" id="theme-nav-items">
+      <a class="nav-item nav-item-home" href="/" style="--index: 0">主页</a>
+
+      
+      
+      
+      
+      <a class="nav-item" href="/About-Me" style="--index: 1">关于我</a>
+      
+      
+      
+      
+      <a class="nav-item" href="/friends" style="--index: 2">友链</a>
+      
+      
+      
+      
+      <a class="nav-item" href="/archives" style="--index: 3">归档</a>
+      
+      
+      
+      
+      <a class="nav-item" href="/tree" style="--index: 4">关系树</a>
+      
+      
+      
+      
+      <a class="nav-item" href="/tags" style="--index: 5">标签</a>
+      
+      
+      
+      
+      <a class="nav-item" href="/categories" style="--index: 6">分类</a>
+      
+      
+      
+      
+      <a class="nav-item is-icon nav-search-trigger" href="/search" style="--index: 7" data-search-modal-trigger title="搜索文章 (Ctrl+K)" aria-label="搜索文章 (快捷键 Ctrl+K)"><i class="bi bi-search"></i><kbd class="nav-search-kbd" aria-hidden="true">⌘K</kbd></a>
+      
+      
+
+      
+      <div class="nav-controls" style="--index: 8">
+        <div class="nav-item is-control color-scheme-toggle" role="radiogroup" aria-label="颜色模式">
+          <label title="浅色模式">
+            <input type="radio" name="nav-color-scheme" value="light" aria-label="浅色模式">
+            <span><i class="bi bi-sun" aria-hidden="true"></i></span>
+          </label>
+          <label title="深色模式">
+            <input type="radio" name="nav-color-scheme" value="dark" aria-label="深色模式">
+            <span><i class="bi bi-moon-stars" aria-hidden="true"></i></span>
+          </label>
+          <label title="跟随系统">
+            <input type="radio" name="nav-color-scheme" value="auto" aria-label="跟随系统">
+            <span><i class="bi bi-circle-half" aria-hidden="true"></i></span>
+          </label>
+        </div>
+        <button type="button" class="nav-item is-control" id="theme-particle-toggle" aria-label="切换背景粒子效果" aria-pressed="true" title="切换背景粒子效果">
+          <i class="bi bi-stars" aria-hidden="true"></i>
+        </button>
+      </div>
+      
+    </div>
+  </div>
+</nav>
+
+    <main id="main-content" tabindex="-1" data-pagefind-body>
+      
+
+<article class="post">
+  
+  <div class="meta-card">
+    <h1 class="title" data-pagefind-meta="title">程序的编译、链接、装载</h1>
+    
+    <div class="meta-info">
+      
+      <span class="meta-item date">
+        <i class="bi bi-calendar3"></i>
+        <time datetime="2026-11-19T00:00:00+08:00">2026-11-19</time>
+      </span>
+      
+
+      
+      <span class="meta-item word-stats" title="正文字数与预计阅读时长">
+        <i class="bi bi-clock" aria-hidden="true"></i>
+        <span>3.9k 字 · 约 11 分钟</span>
+      </span>
+      
+      
+      <span class="meta-item categories text-uppercase">
+        <i class="bi bi-folder2-open"></i>
+        
+          <a href="/categories/Notes/">Notes</a>
+        
+      </span>
+      
+
+      
+      <span class="meta-item tags">
+        <i class="bi bi-tags"></i>
+        
+          <a href="/tags/Linux-pwn-%E6%8E%A2%E7%B4%A2%E7%AF%87/" class="tag">#Linux_pwn_探索篇</a>
+        
+      </span>
+      
+    </div>
+  </div>
+
+  
+  
+  <details class="post-series-box" data-pagefind-ignore>
+    <summary class="post-series-summary">
+      <span class="post-series-info">
+        <i class="bi bi-collection-play" aria-hidden="true"></i>
+        <span>所属专栏：Linux · pwn · 探索篇</span>
+        <span class="post-series-badge">第 1 / 4 节</span>
+      </span>
+      <i class="bi bi-chevron-down post-series-chevron" aria-hidden="true"></i>
+    </summary>
+    <ol class="post-series-chapters">
+      
+      
+      <li>
+        <a href="/2026/11/19/%E7%A8%8B%E5%BA%8F%E7%9A%84%E7%BC%96%E8%AF%91%E3%80%81%E9%93%BE%E6%8E%A5%E3%80%81%E8%A3%85%E8%BD%BD/" class="is-current">
+          <span class="post-series-idx">01</span>
+          <span>程序的编译、链接、装载</span>
+        </a>
+      </li>
+      
+      
+      <li>
+        <a href="/2026/11/19/ELF%E6%96%87%E4%BB%B6/" class="">
+          <span class="post-series-idx">02</span>
+          <span>ELF文件</span>
+        </a>
+      </li>
+      
+      
+      <li>
+        <a href="/2026/11/21/%E5%85%B1%E4%BA%AB%E5%BA%93/" class="">
+          <span class="post-series-idx">03</span>
+          <span>共享库</span>
+        </a>
+      </li>
+      
+      
+      <li>
+        <a href="/2026/11/25/TLS%E7%BB%93%E6%9E%84%E4%BD%93/" class="">
+          <span class="post-series-idx">04</span>
+          <span>TLS结构体</span>
+        </a>
+      </li>
+      
+    </ol>
+  </details>
+  
+
+  <div class="content">
+    <h1 id="预编译"><a href="#预编译" class="headerlink" title="预编译"></a>预编译</h1><p>首先是源代码文件和相关的头文件，如stdio.h等被预编译器cpp预编译成一个.i文件。对于cpp程序来说，它的原来马文件的扩展名可能是.cpp或.cxx，头文件的扩展名可能是.hpp，而预编译后的文件扩展名是.i<br>第一步与编译过程相当于如下命令（-E表示只进行预编译）</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">gcc -E study.c -o study.i</span><br></pre></td></tr></table></figure>
+<p>或者：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">cpp study.c &gt; study.i</span><br></pre></td></tr></table></figure>
+<p>预编译过程主要处理那些源代码文件中的以 <code>#</code> 开始的预编译指令。比如 <code>#include</code> 、<code>#define</code> 等，主要处理规则如下：</p>
+<ul>
+<li>将所有<code>#define</code>删除，并且展开所有的宏定义</li>
+<li>处理所有条件预编译指令，比如<code>#if 、 #ifdef 、 #elif 、 #else 、 #endif 。</code></li>
+<li>处理<code>#include</code>预编译指令，将被包含的文件插入到该预编译指令的位置。注意，这个过程是递归进行的，也就是说被包含的文件可能还包含其他文件。</li>
+<li>删除所有的注释 <code>// </code>和<code> /* */ 。</code></li>
+<li>添加行号和文件名标识，比如 <code>#2&quot;hello.c&quot;2</code> ，以便于编译时编译器产生调试用的行号信息及用于编译时产生编译错误或警告时能够显示行号。</li>
+<li>保留所有的<code>#pragma</code>编译器指令，因为编译器需要使用它们</li>
+<li>经过预编译后的 .i 文件不包含任何宏定义，因为所有的宏已经被展开，并且包含的文件也已经被插入到 .i 文件中。所以当我们无法判断宏定义是否正确或头文件包含是否正确时，可以查看预编译后的文件来确定问题。</li>
+</ul>
+<h1 id="编译"><a href="#编译" class="headerlink" title="编译"></a>编译</h1><p>编译过程就是把预处理完的文件进行一系列词法分析、语法分析、语义分析及优化后生产相应的汇编代<br>码文件，这个过程往往是我们所说的整个程序构建的核心部分，也是最复杂的部分之一。<br>上面的编译过程相当于如下命令：<br><code>gcc -s study.i -o study.s</code></p>
+<h1 id="汇编"><a href="#汇编" class="headerlink" title="汇编"></a>汇编</h1><p>汇编器是将汇编代码转变成机器可以执行的指令，每一个汇编语句几乎都对应一条机器指令。所以汇编器的汇编过程相对于编译器来讲比较简单，它没有复杂的语法，也没有语义，也不需要做指令优化，只是根据汇编指令和机器指令的对照表一一翻译就可以了，“汇编”这个名字也来源于此。<br>上面的汇编过程我们可以调用汇编器 as 来完成：<br><code>as study.s -o hello.o</code><br>或者使用 gcc 命令从 C 源代码文件开始，经过预编译、编译和汇编直接输出目标文件（Object File）：<br><code>gcc -c study.c -o study.o</code></p>
+<h2 id="静态链接"><a href="#静态链接" class="headerlink" title="静态链接"></a>静态链接</h2><p>静态链接是在编译过程的最后阶段将多个目标文件（如 <code>.o</code> 文件）以及所需的库文件合并在一起，生成最终的可执行文件或共享库的过程。</p>
+<p>可以使用如下命令将 <code>a.o</code> 和 <code>b.o</code> 链接为目标文件 ab </p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">ld a.o b.o -o ab</span><br><span class="line">gcc hello.o world.o</span><br></pre></td></tr></table></figure>
+<h2 id="合并代码和数据段（Code-and-Data-Segment-Merging）"><a href="#合并代码和数据段（Code-and-Data-Segment-Merging）" class="headerlink" title="合并代码和数据段（Code and Data Segment Merging）"></a>合并代码和数据段（Code and Data Segment Merging）</h2><p>链接器将多个目标文件中的代码段和数据段合并成一个更大的代码段和数据段。这样，所有的目标文件中的代码和数据都会被整合到最终的可执行文件或静态库中。<br>可以使用如下命令将 <code>a.o</code> 和 <code>b.o</code> 链接为目标文件 ab 。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"> ld a.o b.o -o ab  </span><br><span class="line"> gcc hello.o world.o</span><br></pre></td></tr></table></figure>
+<h2 id="符号解析（Symbol-Resolution）"><a href="#符号解析（Symbol-Resolution）" class="headerlink" title="符号解析（Symbol Resolution）"></a>符号解析（Symbol Resolution）</h2><p>链接器通过<strong>重定位表</strong>解析目标文件中的符号引用。每个目标文件都包含对其他目标文件或库中定义的符号的引用，例如函数、变量等。链接器会检查这些引用并确定对应的定义位置。</p>
+<p>对于可重定位的 ELF 文件来说，它必须包含有重定位表，用来描述如何修改相应的段里的内容。对于每个要被重定位的 ELF 段都有一个对应的重定位表，而一个重定位表往往就是 ELF 文件中的一个段，所以其实重定位表也可以叫重定位段。</p>
+<p>比如代码段 <code>.text</code> 如有要被重定位的地方，那么会有一个相对应叫 <code>.rel.text</code> 的段保存了代码段的重定位表；如果代码段 <code>.data</code> 有要被重定位的地方，就会有一个相对应叫 <code>.rel.data</code> 的段保存了数据段的重定位表。</p>
+<p>链接器通过 <code>Elf32_Rel</code> 的 <code>r_offset</code> 加上所在段的起始位置得到<strong>重定位入口的位置</strong>；通过 <code>r_info</code> 的低 8 为得知<strong>重定位类型</strong>；通过 <code>r_info</code> 的高 24 位得到重定位符号在符号表（<code>.symtab</code> ）中的下标。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">readelf -r a.out <span class="comment"># 重定位</span></span><br><span class="line">readelf -s a.out <span class="comment"># 符号表</span></span><br></pre></td></tr></table></figure>
+<h2 id="符号重定位（Symbol-Relocation）"><a href="#符号重定位（Symbol-Relocation）" class="headerlink" title="符号重定位（Symbol Relocation）"></a>符号重定位（Symbol Relocation）</h2><p>链接器通过符号表对应的 <code>Elf32_Rel</code> 的 <code>st_value</code> 表示该符号在段中的<strong>偏移</strong>，进而可以根据<strong>重定位类型</strong>计算出重定位入口所要修正的值。最后将对应的重定位入口 patch 成正确的值。32 位静态链接常用到的重定位类型如下：</p>
+<ul>
+<li><code>R_386_32</code> ：绝对地址。</li>
+<li><code>R_386_PC32</code> ：相对于当前指令地址的下一条指令相对地址。<br><code>readelf -r a.out # 重定位</code></li>
+</ul>
+<h2 id="解析库依赖关系（Library-Dependency-Resolution）"><a href="#解析库依赖关系（Library-Dependency-Resolution）" class="headerlink" title="解析库依赖关系（Library Dependency Resolution）"></a>解析库依赖关系（Library Dependency Resolution）</h2><p>如果目标文件依赖于外部库文件（如标准库或其他第三方库），链接器会解析这些库的依赖关系，并将所需的库文件链接到最终的可执行文件或静态库中。这样，在运行时，可执行文件或静态库就能够访问和使用这些库中提供的功能。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">/lib/x86_64-linux-gnu/libc.a</span><br></pre></td></tr></table></figure>
+<h2 id="生成重定位表（Relocation-Table）"><a href="#生成重定位表（Relocation-Table）" class="headerlink" title="生成重定位表（Relocation Table）"></a>生成重定位表（Relocation Table）</h2><p>链接器生成重定位表，记录了需要进行符号重定位的位置和相关信息。这些重定位表将在最终的可执行文件或静态库中被使用，以便在加载和执行时进行正确的符号重定位。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">readelf -r a.out <span class="comment"># 重定位</span></span><br></pre></td></tr></table></figure>
+<h2 id="制作签名文件"><a href="#制作签名文件" class="headerlink" title="制作签名文件"></a>制作签名文件</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> <span class="built_in">cp</span> /lib/x86_64-linux-gnu/libc.a .</span><br><span class="line">./pelf libc.a libc-2.31.pat</span><br><span class="line">./sigmake ./libc-2.31.pat libc-2.31.sig</span><br></pre></td></tr></table></figure>
+<h1 id="装载"><a href="#装载" class="headerlink" title="装载"></a>装载</h1><h2 id="Linux-内核装载-ELF-过程"><a href="#Linux-内核装载-ELF-过程" class="headerlink" title="Linux 内核装载 ELF 过程"></a>Linux 内核装载 ELF 过程</h2><p>首先在用户层面，bash 进程会调用 <code>fork()</code> 系统调用创建一个新的进程，然后新的进程调用 <code>execve()</code> 系统调用执行指定的 ELF 文件，原先的 bash 进程继续返回等待刚才启动的新进程结束，然后继续等待用户输入命令。<br><code>execve()</code> 系统调用被定义在 <code>unistd.h</code> ，它的原型如下：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">/* Replace the current process, executing PATH with arguments ARGV and</span></span><br><span class="line"><span class="comment">   environment ENVP.  ARGV and ENVP are terminated by NULL pointers.  */</span></span><br><span class="line"><span class="type">int</span> <span class="title function_">execve</span> <span class="params">(<span class="type">const</span> <span class="type">char</span> *__path, <span class="type">char</span> *<span class="type">const</span> __argv[], <span class="type">char</span> *<span class="type">const</span> __envp[])</span>;</span><br></pre></td></tr></table></figure>
+<p>它的三个参数分别是被执行的程序文件名、执行参数和环境变量。在 linux 程序中，通过调用 <code>execve</code> ，进程能够以全新程序来替换当前运行的程序。在此过程中，将丢弃旧有程序，进程的栈，数据以及堆段会被新程序所替换。</p>
+<p>Glibc 对 <code>execvp()</code> 系统调用进行了包装，提供了 <code>execl()</code> 、<code>execlp()</code> 、<code>execle()</code> 、<code>execv()</code> 和 <code>execvp()</code> 等5个不同形式的 <code>exec</code> 系列 API ，它们只是在调用的参数形式上有所区别，但最终都会调用到 <code>execve()</code> 这个系统调用。下面是一个简单的使用 <code>fork()</code> 和 <code>execlp()</code> 实现的 minibash ：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdlib.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;string.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;unistd.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;sys/wait.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdbool.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> MAX_COMMAND_LENGTH 1024</span></span><br><span class="line"></span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">()</span> &#123;</span><br><span class="line">    <span class="type">char</span> command[MAX_COMMAND_LENGTH];</span><br><span class="line"></span><br><span class="line">    <span class="keyword">while</span> (<span class="literal">true</span>) &#123;</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;minibash$ &quot;</span>);</span><br><span class="line">        fgets(command, <span class="keyword">sizeof</span>(command), <span class="built_in">stdin</span>);</span><br><span class="line"></span><br><span class="line">        <span class="comment">// 删除换行符</span></span><br><span class="line">        command[<span class="built_in">strcspn</span>(command, <span class="string">&quot;n&quot;</span>)] = <span class="string">&#x27;\0&#x27;</span>;</span><br><span class="line">        <span class="comment">// 检查是否输入了退出命令</span></span><br><span class="line">        <span class="keyword">if</span> (<span class="built_in">strcmp</span>(command, <span class="string">&quot;exit&quot;</span>) == <span class="number">0</span>) &#123;</span><br><span class="line">            <span class="keyword">break</span>;</span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">        <span class="keyword">if</span> (<span class="built_in">strlen</span>(command) == <span class="number">0</span>) &#123;</span><br><span class="line">            <span class="keyword">continue</span>;</span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">        <span class="type">pid_t</span> pid = fork();</span><br><span class="line">        <span class="keyword">if</span> (pid == <span class="number">0</span>) &#123;</span><br><span class="line">            <span class="comment">// 子进程执行命令</span></span><br><span class="line">            <span class="keyword">if</span> (execlp(command, command, <span class="literal">NULL</span>) &lt; <span class="number">0</span>) &#123;</span><br><span class="line">                perror(<span class="string">&quot;minibash&quot;</span>);</span><br><span class="line">                <span class="built_in">exit</span>(<span class="number">1</span>);</span><br><span class="line">            &#125;</span><br><span class="line">        &#125; <span class="keyword">else</span> <span class="keyword">if</span> (pid &gt; <span class="number">0</span>) &#123;</span><br><span class="line">            <span class="comment">// 父进程等待子进程结束</span></span><br><span class="line">            <span class="type">int</span> status;</span><br><span class="line">            waitpid(pid, &amp;status, <span class="number">0</span>);</span><br><span class="line">        &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">            <span class="comment">// fork失败</span></span><br><span class="line">            <span class="built_in">printf</span>(<span class="string">&quot;fork errorn&quot;</span>);</span><br><span class="line">            <span class="built_in">exit</span>(<span class="number">1</span>);</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>在进入 <code>execve()</code> 系统调用之后，Linux 内核就开始进行真正的装载工作。在内核中， <code>execve()</code> 系统调用相应的入口是 sys_execve()， 它被定义在 <code>archi386kernelProcess.c</code> 。<code>sys_execve()</code> 进行一些参数的检查复制之后，调用 <code>do_execve()</code> 。<code>do_execve()</code> 会首先查找被执行的文件，如果找到文件，则 <code>do_execve()</code> 读取文件的前128个字节判断文件的格式，每种可执行文件的格式的开头几个字节都是很特殊的，特别是开头4个字节，常常被称做魔数（Magic Number），通过对魔数的判断可以确定文件的格式和类型。比如 ELF 的可执行文件格式的头 4 个字节为 <code>x7felf</code> ；而 Java 的可执行文件格式的头4个字节为 <code>cafe</code> ；如果被执行的是 Shell 脚本或 perl 、python 等这种解释型语言的脚本，那么它的第一行往往是 <code>#!/bin/sh</code> 或 <code>#!/usr/bin/perl</code> 或 <code>#!/usr/bin/python</code> ，这时候前两个字节 <code>#</code> 和 <code>!</code> 就构成了魔数，系统一旦判断到这两个字节，就对后面的字符串进行解析，以确定具体的解释程序的路径。</p>
+<p>当 <code>do_execve()</code> 读取了这 128 个字节的文件头部之后，然后调用 <code>search_binary_handle()</code> 去搜索和匹配合适的可执行文件装载处理过程。Linux中所有被支持的可执行文件格式都有相应的装载处理过程， <code>search_binary_handle()</code> 会通过判断文件头部的魔数确定文件的格式，并且调用相应的装载处理过程。比如 ELF 可执行文件的装载处理过程叫做 <code>load_elf_binary()</code> ； a.out 可执行文件的装载处理过程叫做 <code>load_aout_binary()</code> ；而装载可执行脚本程序的处理过程叫做 <code>load_script()</code> 。 这里我们只关心 ELF 可执行文件的装载， <code>load_elf_binary()</code> 被定义在 <code>fs/Binfmt_elf.c</code> ，这个函数的代码比较长，它的主要步骤是：</p>
+<ul>
+<li>检查ELF可执行文件格式的有效性，比如魔数、程序头表中段（Segment）的数量。</li>
+<li>寻找动态链接的 <code>.interp</code> 段，设置动态链接器路径。</li>
+<li>根据 ELF 可执行文件的<strong>程序头表</strong>的描述，对 ELF 文件进行映射，比如代码、数据、只读数据。</li>
+<li>初始化 ELF 进程环境，比如进程启动时 EDX 寄存器的地址应该是 <code>DT_FINI</code> 的地址（参照动态链接）。</li>
+<li>将系统调用的返回地址修改成 ELF 可执行文件的入口点，这个入口点取决于程序的链接方式，对于<strong>静态链接</strong>的 ELF 可执行文件，这个程序入口就是 ELF 文件的文件头中 <code>e_entry</code> <strong>所指的地址</strong>；对于<strong>动态链接</strong>的 ELF 可执行文件，程序入口点是<strong>动态链接器</strong>。<br>当 <code>load_elf_binary()</code> 执行完毕，返回至 <code>do_execve()</code> 再返回至 <code>sys_execve()</code> 时，上面的第 5 步中已经把系统调用的返回地址改成了被装载的 ELF 程序的入口地址了。所以当 <code>sys_execve()</code> 系统调用从内核态返回到用户态时，EIP 寄存器直接跳转到了 ELF 程序的入口地址，于是新的程序开始执行，ELF 可执行文件装载完成。</li>
+</ul>
+<h2 id="进程虚拟地址空间"><a href="#进程虚拟地址空间" class="headerlink" title="进程虚拟地址空间"></a>进程虚拟地址空间</h2><p>在现代操作系统中，每个进程都有自己的虚拟地址空间，这是一个抽象的地址空间，由连续的虚拟地址组成。每个进程在其虚拟地址空间中运行，不会直接访问物理内存地址。<br>操作系统将每个进程的虚拟地址空间划分为多个区域，例如代码段、数据段、堆和栈等。每个区域具有特定的用途和权限。</p>
+<ul>
+<li>代码段：包含可执行程序的机器指令。</li>
+<li>数据段：包含静态和全局变量的。( <code>.bss</code> + <code>.data</code> +…)</li>
+<li>动态链接段：包含动态链接所需的信息。<br>加载器将这些段从 ELF 文件中复制到相应的虚拟内存地址，并建立虚拟地址与物理内存地址的映射关系。</li>
+</ul>
+
+  </div>
+
+  
+  <div class="about" data-pagefind-ignore>
+    <h2>关于本文</h2>
+    <div class="details">
+      <p>由 GuQing 撰写，采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 许可协议。</p>
+    </div>
+
+    
+  </div>
+  
+
+  
+    
+    <section class="container post-reading-route" data-post-navigation-controls hidden data-pagefind-ignore>
+      <fieldset class="post-reading-route-fieldset">
+        <legend class="post-reading-route-title">
+          <i class="bi bi-signpost-split" aria-hidden="true"></i>
+          <span>阅读线路</span>
+        </legend>
+
+        <div class="post-reading-route-layout">
+          <div class="post-reading-route-copy">
+            <p class="post-reading-route-summary" data-reading-route-summary>沿“Linux_pwn_探索篇”连续阅读</p>
+            <p class="post-reading-route-hint">选择当前文章所属的标签或分类，并决定上下篇的排列顺序。</p>
+          </div>
+
+          <div class="post-reading-route-controls">
+            <label class="post-reading-route-field" data-reading-route-line-field>
+              <span>线路</span>
+              <select data-reading-route-line aria-describedby="reading-route-status">
+                
+                <optgroup label="按标签">
+                  
+                  <option value="t:Linux_pwn_探索篇" selected>Linux_pwn_探索篇</option>
+                  
+                </optgroup>
+                
+                
+                <optgroup label="按分类">
+                  
+                  <option value="c:Notes">Notes</option>
+                  
+                </optgroup>
+                
+                
+              </select>
+            </label>
+
+            <label class="post-reading-route-field">
+              <span>顺序</span>
+              <select data-reading-route-sort aria-describedby="reading-route-status">
+                
+                <option value="date-desc" selected>最新优先</option>
+                
+                <option value="date-asc">最早优先</option>
+                
+                <option value="title-asc">标题 A→Z</option>
+                
+                <option value="title-desc">标题 Z→A</option>
+                
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <p class="post-reading-route-status" id="reading-route-status" data-reading-route-status aria-live="polite">Linux_pwn_探索篇 · 第 3 / 4 篇</p>
+      </fieldset>
+    </section>
+    
+
+    <div class="container post-navigation-shell" id="post-navigation" data-pagefind-ignore>
+      <div class="post-prev-next" data-post-navigation>
+        <div class="post-navigation-target previous" data-nav-target="previous" aria-disabled="false">
+          <a
+            class="post-navigation-link"
+            data-nav-link
+            href="/2026/11/21/%E5%85%B1%E4%BA%AB%E5%BA%93/?line=t%3ALinux_pwn_%E6%8E%A2%E7%B4%A2%E7%AF%87&amp;sort=date-desc"
+          >
+            <span class="post-navigation-label"><i class="bi bi-arrow-left" aria-hidden="true"></i>上一篇</span>
+            <span class="post-navigation-title" data-nav-title>共享库</span>
+          </a>
+          <div class="post-navigation-boundary" data-nav-boundary hidden>
+            <span class="post-navigation-label"><i class="bi bi-dash-lg" aria-hidden="true"></i>上一篇</span>
+            <span data-nav-boundary-text>本线路已到起点</span>
+          </div>
+        </div>
+
+        <div class="post-navigation-target next" data-nav-target="next" aria-disabled="false">
+          <a
+            class="post-navigation-link"
+            data-nav-link
+            href="/2026/11/19/ELF%E6%96%87%E4%BB%B6/?line=t%3ALinux_pwn_%E6%8E%A2%E7%B4%A2%E7%AF%87&amp;sort=date-desc"
+          >
+            <span class="post-navigation-label">下一篇<i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            <span class="post-navigation-title" data-nav-title>ELF文件</span>
+          </a>
+          <div class="post-navigation-boundary" data-nav-boundary hidden>
+            <span class="post-navigation-label">下一篇<i class="bi bi-dash-lg" aria-hidden="true"></i></span>
+            <span data-nav-boundary-text>本线路已到终点</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+    <script type="application/json" id="post-navigation-data">{"version":1,"defaultLine":"t:Linux_pwn_探索篇","defaultSort":"date-desc","contexts":[{"key":"t:Linux_pwn_探索篇","type":"tag","name":"Linux_pwn_探索篇","path":"tags/Linux-pwn-探索篇/","modes":{"date-desc":{"previous":{"title":"共享库","path":"2026/11/21/共享库/","date":"2026-11-20T16:00:00.000Z"},"next":{"title":"ELF文件","path":"2026/11/19/ELF文件/","date":"2026-11-18T16:00:00.000Z"},"position":3,"total":4},"date-asc":{"previous":null,"next":{"title":"ELF文件","path":"2026/11/19/ELF文件/","date":"2026-11-18T16:00:00.000Z"},"position":1,"total":4},"title-asc":{"previous":null,"next":{"title":"共享库","path":"2026/11/21/共享库/","date":"2026-11-20T16:00:00.000Z"},"position":1,"total":4},"title-desc":{"previous":{"title":"共享库","path":"2026/11/21/共享库/","date":"2026-11-20T16:00:00.000Z"},"next":null,"position":4,"total":4}}},{"key":"c:Notes","type":"category","name":"Notes","path":"categories/Notes/","modes":{"date-desc":{"previous":{"title":"共享库","path":"2026/11/21/共享库/","date":"2026-11-20T16:00:00.000Z"},"next":{"title":"ELF文件","path":"2026/11/19/ELF文件/","date":"2026-11-18T16:00:00.000Z"},"position":3,"total":67},"date-asc":{"previous":{"title":"结构体和类","path":"2026/10/30/结构体和类/","date":"2026-10-29T16:00:00.000Z"},"next":{"title":"ELF文件","path":"2026/11/19/ELF文件/","date":"2026-11-18T16:00:00.000Z"},"position":64,"total":67},"title-asc":{"previous":{"title":"变量在内存中的位置和访问方式","path":"2026/10/26/变量在内存中的位置和访问方式/","date":"2026-10-25T16:00:00.000Z"},"next":{"title":"共享库","path":"2026/11/21/共享库/","date":"2026-11-20T16:00:00.000Z"},"position":57,"total":67},"title-desc":{"previous":{"title":"共享库","path":"2026/11/21/共享库/","date":"2026-11-20T16:00:00.000Z"},"next":{"title":"变量在内存中的位置和访问方式","path":"2026/10/26/变量在内存中的位置和访问方式/","date":"2026-10-25T16:00:00.000Z"},"position":11,"total":67}}}],"labels":{"allPosts":"全部文章","summary":"沿“{name}”连续阅读","position":"{name} · 第 {current} / {total} 篇","atStart":"已到本线路起点","atEnd":"已到本线路终点","onlyOne":"本线路只有这一篇","previousBoundary":"本线路已到起点","nextBoundary":"本线路已到终点","unavailable":"当前阅读线路不可用"}}</script>
+    
+  
+
+  
+    
+    
+  
+</article>
+
+
+    </main>
+    <footer class="site-footer" data-pagefind-ignore>
+  <div class="site-footer-inner">
+    <div class="site-footer-brand">
+      <span class="site-footer-copy">&copy; 2026 GuQing</span>
+      
+      <span class="site-footer-dot" aria-hidden="true">·</span>
+      <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer" class="site-footer-link">CC BY-NC 4.0</a>
+      
+    </div>
+
+    <div class="site-footer-nav" role="navigation" aria-label="页脚链接">
+      <a href="/archives" class="site-footer-link">归档</a>
+      <a href="/friends" class="site-footer-link">友链</a>
+      <a href="/About-Me" class="site-footer-link">关于</a>
+      <a href="https://hexo.io/" target="_blank" rel="noopener noreferrer" class="site-footer-link">Hexo</a>
+    </div>
+  </div>
+</footer>
+
+
+    
+<script src="/js/main.js"></script>
+
+
+    
+
+    
+
+    
+
+    
+    
+<script src="/js/scroll-reveal.js"></script>
+
+    
+
+    
+
+    
+
+    
+
+    
+<script src="/js/custom-effects.js"></script>
+
+
+    
+    
+<script src="/js/lightbox.js"></script>
+
+    
+<script src="/js/content-fold.js"></script>
+
+    
+<script src="/js/post-navigation.js"></script>
+
+    
+
+    
+
+    
+    
+<script src="/js/search-modal.js"></script>
+
+    
+
+    
+  </body>
+</html>

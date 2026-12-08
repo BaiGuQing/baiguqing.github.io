@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+  <head prefix="og: https://ogp.me/ns#">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  
+  <title>ELF文件 - GuQing&#39;s Blog</title>
+  
+    <link rel="shortcut icon" href="/favicon.png">
+  
+  
+
+  <meta name="description" content="ELF文件格式ELF（Executable and Linkable Format）是一种常见的可执行文件和可链接文件格式，主要用于Linux和类Unix系统。ELF 文件可以包含不同的类型，常见的 ELF 文件类型包括：  可执行文件（ET_EXEC ）：这种类型的 ELF 文件是可直接执行的程序，可以在操作系统上运行。 共享目标文件（ET_DYN ）：这种类型的 ELF 文件是可被动态链接的共">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ELF文件">
+<meta property="og:url" content="https://baiguqing.github.io/2026/11/19/ELF%E6%96%87%E4%BB%B6/index.html">
+<meta property="og:site_name" content="GuQing&#39;s Blog">
+<meta property="og:description" content="ELF文件格式ELF（Executable and Linkable Format）是一种常见的可执行文件和可链接文件格式，主要用于Linux和类Unix系统。ELF 文件可以包含不同的类型，常见的 ELF 文件类型包括：  可执行文件（ET_EXEC ）：这种类型的 ELF 文件是可直接执行的程序，可以在操作系统上运行。 共享目标文件（ET_DYN ）：这种类型的 ELF 文件是可被动态链接的共">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://baiguqing.github.io/Images/202611192028.png">
+<meta property="article:published_time" content="2026-11-18T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-11-19T12:35:41.581Z">
+<meta property="article:author" content="GuQing">
+<meta property="article:tag" content="Linux_pwn_探索篇">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://baiguqing.github.io/Images/202611192028.png">
+
+  <link rel="preconnect" href="https://rsms.me/" crossorigin>
+  <link rel="stylesheet" href="https://rsms.me/inter/inter.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://rsms.me/inter/inter.css"></noscript>
+  
+  
+  
+<link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+
+  
+
+  
+<link rel="stylesheet" href="/css/core.css">
+
+  
+  
+  
+<link rel="stylesheet" href="/css/toc.css">
+
+  
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/post.css">
+
+  
+  
+  
+<link rel="stylesheet" href="/css/lightbox.css">
+
+  
+<link rel="stylesheet" href="/css/content-fold.css">
+
+  
+  
+  
+  
+  
+<link rel="stylesheet" href="/css/search.css">
+
+  
+  
+  
+  
+  
+  
+  
+  <script defer src="/vendor/lenis-1.3.26/lenis.min.js"></script>
+  
+<link rel="stylesheet" href="/vendor/lenis-1.3.26/lenis.css">
+
+  <script defer src="/js/smooth-scroll.js"></script>
+  
+
+  <script type="speculationrules">
+    {
+      "prerender": [
+        {
+          "where": {
+            "and": [
+              { "href_matches": "/*" },
+              { "not": { "href_matches": "/search/*" } },
+              { "not": { "selector_matches": "[target=_blank], [download]" } }
+            ]
+          },
+          "eagerness": "moderate"
+        }
+      ],
+      "prefetch": [
+        {
+          "where": {
+            "and": [
+              { "href_matches": "/*" },
+              { "not": { "selector_matches": "[target=_blank], [download]" } }
+            ]
+          },
+          "eagerness": "conservative"
+        }
+      ]
+    }
+  </script>
+
+  
+
+  
+<script src="/js/head.js"></script>
+
+
+  
+
+  
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+  <body data-color-scheme="auto" data-uppercase-categories="true" data-config-root="/" data-toc="true" data-toc-max-depth="6" data-scroll-reveal-disappear="true" data-scroll-reveal-query=".scroll-reveal, .post-list-item, .card, .friend-grid-item, .friend-apply, .content p img, .content li img, .content figure img, .content .block-large img" data-particle-frame-rate="unlimited" data-code-max-lines="20" data-nav-blur-gradient="false" data-corner-squircle="true">
+    
+<script src="/js/body-top.js"></script>
+
+    <canvas id="site-particles" class="site-particles" aria-hidden="true"></canvas>
+    <a href="#main-content" id="skip-to-content">跳至主要内容</a>
+    
+
+
+<nav id="theme-nav" aria-label="主导航">
+  <div class="inner">
+    <a class="title" href="/">GuQing&#39;s Blog</a>
+    <button type="button" class="nav-arrow" id="theme-nav-toggle" aria-label="切换导航菜单" aria-expanded="false" aria-controls="theme-nav-items"></button>
+    <div class="nav-items" id="theme-nav-items">
+      <a class="nav-item nav-item-home" href="/" style="--index: 0">主页</a>
+
+      
+      
+      
+      
+      <a class="nav-item" href="/About-Me" style="--index: 1">关于我</a>
+      
+      
+      
+      
+      <a class="nav-item" href="/friends" style="--index: 2">友链</a>
+      
+      
+      
+      
+      <a class="nav-item" href="/archives" style="--index: 3">归档</a>
+      
+      
+      
+      
+      <a class="nav-item" href="/tree" style="--index: 4">关系树</a>
+      
+      
+      
+      
+      <a class="nav-item" href="/tags" style="--index: 5">标签</a>
+      
+      
+      
+      
+      <a class="nav-item" href="/categories" style="--index: 6">分类</a>
+      
+      
+      
+      
+      <a class="nav-item is-icon nav-search-trigger" href="/search" style="--index: 7" data-search-modal-trigger title="搜索文章 (Ctrl+K)" aria-label="搜索文章 (快捷键 Ctrl+K)"><i class="bi bi-search"></i><kbd class="nav-search-kbd" aria-hidden="true">⌘K</kbd></a>
+      
+      
+
+      
+      <div class="nav-controls" style="--index: 8">
+        <div class="nav-item is-control color-scheme-toggle" role="radiogroup" aria-label="颜色模式">
+          <label title="浅色模式">
+            <input type="radio" name="nav-color-scheme" value="light" aria-label="浅色模式">
+            <span><i class="bi bi-sun" aria-hidden="true"></i></span>
+          </label>
+          <label title="深色模式">
+            <input type="radio" name="nav-color-scheme" value="dark" aria-label="深色模式">
+            <span><i class="bi bi-moon-stars" aria-hidden="true"></i></span>
+          </label>
+          <label title="跟随系统">
+            <input type="radio" name="nav-color-scheme" value="auto" aria-label="跟随系统">
+            <span><i class="bi bi-circle-half" aria-hidden="true"></i></span>
+          </label>
+        </div>
+        <button type="button" class="nav-item is-control" id="theme-particle-toggle" aria-label="切换背景粒子效果" aria-pressed="true" title="切换背景粒子效果">
+          <i class="bi bi-stars" aria-hidden="true"></i>
+        </button>
+      </div>
+      
+    </div>
+  </div>
+</nav>
+
+    <main id="main-content" tabindex="-1" data-pagefind-body>
+      
+
+<article class="post">
+  
+  <div class="meta-card">
+    <h1 class="title" data-pagefind-meta="title">ELF文件</h1>
+    
+    <div class="meta-info">
+      
+      <span class="meta-item date">
+        <i class="bi bi-calendar3"></i>
+        <time datetime="2026-11-19T00:00:00+08:00">2026-11-19</time>
+      </span>
+      
+
+      
+      <span class="meta-item word-stats" title="正文字数与预计阅读时长">
+        <i class="bi bi-clock" aria-hidden="true"></i>
+        <span>8.9k 字 · 约 25 分钟</span>
+      </span>
+      
+      
+      <span class="meta-item categories text-uppercase">
+        <i class="bi bi-folder2-open"></i>
+        
+          <a href="/categories/Notes/">Notes</a>
+        
+      </span>
+      
+
+      
+      <span class="meta-item tags">
+        <i class="bi bi-tags"></i>
+        
+          <a href="/tags/Linux-pwn-%E6%8E%A2%E7%B4%A2%E7%AF%87/" class="tag">#Linux_pwn_探索篇</a>
+        
+      </span>
+      
+    </div>
+  </div>
+
+  
+  
+  <details class="post-series-box" data-pagefind-ignore>
+    <summary class="post-series-summary">
+      <span class="post-series-info">
+        <i class="bi bi-collection-play" aria-hidden="true"></i>
+        <span>所属专栏：Linux · pwn · 探索篇</span>
+        <span class="post-series-badge">第 2 / 4 节</span>
+      </span>
+      <i class="bi bi-chevron-down post-series-chevron" aria-hidden="true"></i>
+    </summary>
+    <ol class="post-series-chapters">
+      
+      
+      <li>
+        <a href="/2026/11/19/%E7%A8%8B%E5%BA%8F%E7%9A%84%E7%BC%96%E8%AF%91%E3%80%81%E9%93%BE%E6%8E%A5%E3%80%81%E8%A3%85%E8%BD%BD/" class>
+          <span class="post-series-idx">01</span>
+          <span>程序的编译、链接、装载</span>
+        </a>
+      </li>
+      
+      
+      <li>
+        <a href="/2026/11/19/ELF%E6%96%87%E4%BB%B6/" class="is-current">
+          <span class="post-series-idx">02</span>
+          <span>ELF文件</span>
+        </a>
+      </li>
+      
+      
+      <li>
+        <a href="/2026/11/21/%E5%85%B1%E4%BA%AB%E5%BA%93/" class>
+          <span class="post-series-idx">03</span>
+          <span>共享库</span>
+        </a>
+      </li>
+      
+      
+      <li>
+        <a href="/2026/11/25/TLS%E7%BB%93%E6%9E%84%E4%BD%93/" class>
+          <span class="post-series-idx">04</span>
+          <span>TLS结构体</span>
+        </a>
+      </li>
+      
+    </ol>
+  </details>
+  
+
+  <div class="content">
+    <h1 id="ELF文件格式"><a href="#ELF文件格式" class="headerlink" title="ELF文件格式"></a>ELF文件格式</h1><p>ELF（Executable and Linkable Format）是一种常见的可执行文件和可链接文件格式，主要用于Linux和类Unix系统。ELF 文件可以包含不同的类型，常见的 ELF 文件类型包括：</p>
+<ul>
+<li>可执行文件（<code>ET_EXEC</code> ）：这种类型的 ELF 文件是可直接执行的程序，可以在操作系统上运行。</li>
+<li>共享目标文件（<code>ET_DYN</code> ）：这种类型的 ELF 文件是可被动态链接的共享库，可以在运行时与其他程序动态链接。该类型文件后缀名为 <code>.so</code> 。</li>
+<li>可重定位文件（<code>ET_REL</code> ）：这种类型的 ELF 文件是编译器生成的目标文件，通常用于将多个目标文件链接到一个可执行文件或共享库中。该类型文件后缀名为 <code>.o</code> ，静态链接库（<code>.a</code> ）也可以归为这一类。</li>
+<li>核心转储文件（<code>ET_CORE</code> ）：这种类型的 ELF 文件是操作系统在程序崩溃或发生错误时生成的核心转储文件，用于调试和分析程序崩溃的原因。<br>ELF 文件结构及相关常数被定义在 <code>/usr/include/elf.h</code> 里，因为 ELF 文件在各种平台下都通用，ELF文件有 32 位版本和 64 位版本。32 位版本与 64 位版本的 ELF 文件的格式基本是一样的（部分结构体为了优化对齐后大小调整了成员的顺序），只不过有些成员的大小不一样。<br><code>elf.h</code> 使用 typedef 定义了一套自己的变量体系：</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>自定义类型</th>
+<th>描述</th>
+<th>原始类型</th>
+<th>长度（字节）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Elf32_Addr</td>
+<td>32 位版本程序地址</td>
+<td>uint32_t</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Elf32_Half</td>
+<td>32 位版本的无符号短整型</td>
+<td>uint16_t</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Elf32_Off</td>
+<td>32 位版本的偏移地址</td>
+<td>uint32_t</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Elf32_Sword</td>
+<td>32 位版本有符号整型</td>
+<td>uint32_t</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Elf32_Word</td>
+<td>32 位版本无符号整型</td>
+<td>int32_t</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Elf64_Addr</td>
+<td>64 位版本程序地址</td>
+<td>uint64_t</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Elf64_Half</td>
+<td>64 位版本的无符号短整型</td>
+<td>uint16_t</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Elf64_Off</td>
+<td>64 位版本的偏移地址</td>
+<td>uint64_t</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Elf64_Sword</td>
+<td>64 位版本有符号整型</td>
+<td>uint32_t</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Elf64_Word</td>
+<td>64 位版本无符号整型</td>
+<td>int32_t</td>
+<td>4</td>
+</tr>
+<tr>
+<td>ELF 主要管理结构为文件头，程序头表（可重定位文件没有）和节表，其他部分有一个个节组成，多个属性相同的节构成一个段。对于节的介绍这里按照静态链接相关和动态链接相关分别介绍。</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+<h2 id="文件头"><a href="#文件头" class="headerlink" title="文件头"></a>文件头</h2><p>我们这里以 32 位版本的文件头结构 <code>Elf32_Ehdr</code> 作为例子来描述，它的定义如下：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">/* The ELF file header.  This appears at the start of every ELF file.  */</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> EI_NIDENT (16)</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">typedef</span> <span class="class"><span class="keyword">struct</span></span></span><br><span class="line"><span class="class">&#123;</span></span><br><span class="line">  <span class="type">unsigned</span> <span class="type">char</span> e_ident[EI_NIDENT]; <span class="comment">/* Magic number and other info */</span></span><br><span class="line">  Elf32_Half    e_type;         <span class="comment">/* Object file type */</span></span><br><span class="line">  Elf32_Half    e_machine;      <span class="comment">/* Architecture */</span></span><br><span class="line">  Elf32_Word    e_version;      <span class="comment">/* Object file version */</span></span><br><span class="line">  Elf32_Addr    e_entry;        <span class="comment">/* Entry point virtual address */</span></span><br><span class="line">  Elf32_Off e_phoff;        <span class="comment">/* Program header table file offset */</span></span><br><span class="line">  Elf32_Off e_shoff;        <span class="comment">/* Section header table file offset */</span></span><br><span class="line">  Elf32_Word    e_flags;        <span class="comment">/* Processor-specific flags */</span></span><br><span class="line">  Elf32_Half    e_ehsize;       <span class="comment">/* ELF header size in bytes */</span></span><br><span class="line">  Elf32_Half    e_phentsize;        <span class="comment">/* Program header table entry size */</span></span><br><span class="line">  Elf32_Half    e_phnum;        <span class="comment">/* Program header table entry count */</span></span><br><span class="line">  Elf32_Half    e_shentsize;        <span class="comment">/* Section header table entry size */</span></span><br><span class="line">  Elf32_Half    e_shnum;        <span class="comment">/* Section header table entry count */</span></span><br><span class="line">  Elf32_Half    e_shstrndx;     <span class="comment">/* Section header string table index */</span></span><br><span class="line">&#125; Elf32_Ehdr;</span><br></pre></td></tr></table></figure>
+<ul>
+<li><code>e_ident</code> <strong>：ELF 文件的魔数和其他信息。</strong><br>前 4 字节为 <code>ELFMAG</code> 即 <code>x7fELF</code> 。第 5 字节为 ELF 文件类型，值为 <code>ELFCLASS32(1)</code> 代表 32 位，值为 <code>ELFCLASS64(2)</code> 代表 64 位。 第 6 字节为 ELF 的字节序，0 为无效格式，1 为小端格式，2 为大端格式。第 7 字节为 ELF 版本，一般为 1 ，即 1.2 版本。后面 9 字节没有定义一般填 0 ，有些平台会使用这 9 个字节作为扩展标志。</li>
+<li><code>e_type</code> <strong>：表示ELF文件类型，如可执行文件、共享对象文件（</strong><code>.so</code> <strong>）、可重定位文件（</strong><code>.o</code> <strong>）等。</strong></li>
+<li><code>e_machine</code> ：表示目标体系结构，即程序的目标平台，如 x86、ARM 等。相关常量以 <code>EM_</code> 开头。</li>
+<li><code>e_version</code> ：ELF 文件版本号，一般为常数 1 。</li>
+<li><code>e_entry</code> <strong>：表示程序入口点虚拟地址。操作系统加载完程序后从这个地址开始执行进程的命令。可重定位文件一般没有入口地址，则这个值为 0 。</strong></li>
+<li><code>e_phoff</code> <strong>：表示程序头表的文件偏移量。</strong></li>
+<li><code>e_shoff</code> <strong>：表示节表的文件偏移量。</strong></li>
+<li><code>e_flags</code> ：表示处理器特定标志。</li>
+<li><code>e_ehsize</code> <strong>：表示 ELF 文件头的大小。</strong></li>
+<li><code>e_phentsize</code> <strong>：表示程序头表中每个表项的大小。</strong></li>
+<li><code>e_phnum</code> <strong>：表示程序头表中表项的数量。</strong></li>
+<li><code>e_shentsize</code> <strong>：表示节表中每个表项的大小。</strong></li>
+<li><code>e_shnum</code> <strong>：表示节表中表项的数量。</strong></li>
+<li><code>e_shstrndx</code> ：<strong>表示节表中字符串表的索引。</strong></li>
+</ul>
+<h2 id="程序头表"><a href="#程序头表" class="headerlink" title="程序头表"></a>程序头表</h2><p>ELF 可执行文件中有一个专门的数据结构叫做程序头表（Program Header Table）用来保存<strong>段</strong>（<strong>注意不是节</strong>）的信息。因为 ELF <strong>目标文件</strong>不需要被装载，所以它没有程序头表，而 ELF 的<strong>可执行文件</strong>和<strong>共享库文件</strong>都有程序头表。程序头表是由 <code>Elf*_Phdr</code> 组成的数组，用于描述 ELF 文件中每个节的属性和信息。</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">/* Program segment header.  */</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">typedef</span> <span class="class"><span class="keyword">struct</span></span></span><br><span class="line"><span class="class">&#123;</span></span><br><span class="line">  Elf32_Word    p_type;         <span class="comment">/* Segment type */</span></span><br><span class="line">  Elf32_Off p_offset;       <span class="comment">/* Segment file offset */</span></span><br><span class="line">  Elf32_Addr    p_vaddr;        <span class="comment">/* Segment virtual address */</span></span><br><span class="line">  Elf32_Addr    p_paddr;        <span class="comment">/* Segment physical address */</span></span><br><span class="line">  Elf32_Word    p_filesz;       <span class="comment">/* Segment size in file */</span></span><br><span class="line">  Elf32_Word    p_memsz;        <span class="comment">/* Segment size in memory */</span></span><br><span class="line">  Elf32_Word    p_flags;        <span class="comment">/* Segment flags */</span></span><br><span class="line">  Elf32_Word    p_align;        <span class="comment">/* Segment alignment */</span></span><br><span class="line">&#125; Elf32_Phdr;</span><br></pre></td></tr></table></figure>
+<ul>
+<li><code>p_type</code> ：段的类型，例如可执行段、数据段等。</li>
+<li><code>p_offset</code> ：段在文件中的偏移量。</li>
+<li><code>p_vaddr</code> ：段在虚拟内存中的起始地址。</li>
+<li><code>p_paddr</code> ：段在物理内存中的起始地址。因为 ELF 还没装载不知道物理地址，所以作为保留字段。通常和 <code>p_vaddr</code> 的值是一样的。</li>
+<li><code>p_filesz</code> ：段在文件中的大小。</li>
+<li><code>p_memsz</code> ：段在内存中的大小。</li>
+<li><code>p_flags</code> ：段的标志，例如可读、可写、可执行等。</li>
+<li><code>p_align</code> ：段在文件和内存中的对齐方式。段的的加载地址要能被 $2^{p_align}$ 整除。</li>
+</ul>
+<h2 id="节表"><a href="#节表" class="headerlink" title="节表"></a>节表</h2><p>ELF文件里面定义一个固定长度的 <code>Elf*_Shdr</code> 结构体数组用来存放<strong>节</strong>相关信息，与 PE 文件的节表相似。</p>
+<p>在 ELF 文件中，<strong>段</strong>（Segment）和<strong>节</strong>（Section）是两个不同的概念，它们在文件结构中具有不同的作用和目的。</p>
+<p>段（Segment）是一种逻辑上的组织单位，它定义了可执行文件或共享库在内存中的一个连续区域。每个段都有自己的虚拟地址空间，可以包含多个节。常见的段类型包括代码段（<code>.text</code> ），数据段（<code>.data</code> 、<code>.bss</code> ），只读数据段（<code>.rodata</code> ）等。段在加载和执行时被操作系统用来管理内存，设置内存保护属性以及指定虚拟地址空间的起始地址和大小。</p>
+<p>节（Section）是一种更细粒度的组织单位，它包含了文件中的特定类型的数据或代码。每个节都有自己的名字、类型和内容。常见的节类型包括代码节（<code>.text</code> ），数据节（<code>.data</code> 、<code>.bss</code> ），只读数据节（<code>.rodata</code> ），符号表节（<code>.symtab</code> ），字符串表节（<code>.strtab</code> ）等。节不直接参与内存的加载和执行，而是用于链接器（Linker）和调试器（Debugger）等工具对文件进行处理和分析。</p>
+<p><strong>通俗的讲，在装载程序的时候为了节省内存会将 ELF 文件中属性相同的节（Section）合并成在一个段（Segment）加载到内存中。</strong></p>
+<p>段和节之间存在对应关系和映射关系：</p>
+<ul>
+<li><p>一个段可以包含多个节，这些节的内容和属性都属于该段。</p>
+</li>
+<li><p>段提供了对应于虚拟内存的逻辑映射，而节则提供了对应于文件的逻辑映射。</p>
+</li>
+<li><p>段的加载和执行涉及内存管理和地址映射，而节则用于链接和调试过程中的符号解析、重定位等操作。</p>
+</li>
+</ul>
+<p>其中 <code>Elf32_Shdr</code> 定义如下：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">/* Section header.  */</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">typedef</span> <span class="class"><span class="keyword">struct</span></span></span><br><span class="line"><span class="class">&#123;</span></span><br><span class="line">  Elf32_Word    sh_name;        <span class="comment">/* Section name (string tbl index) */</span></span><br><span class="line">  Elf32_Word    sh_type;        <span class="comment">/* Section type */</span></span><br><span class="line">  Elf32_Word    sh_flags;       <span class="comment">/* Section flags */</span></span><br><span class="line">  Elf32_Addr    sh_addr;        <span class="comment">/* Section virtual addr at execution */</span></span><br><span class="line">  Elf32_Off sh_offset;      <span class="comment">/* Section file offset */</span></span><br><span class="line">  Elf32_Word    sh_size;        <span class="comment">/* Section size in bytes */</span></span><br><span class="line">  Elf32_Word    sh_link;        <span class="comment">/* Link to another section */</span></span><br><span class="line">  Elf32_Word    sh_info;        <span class="comment">/* Additional section information */</span></span><br><span class="line">  Elf32_Word    sh_addralign;       <span class="comment">/* Section alignment */</span></span><br><span class="line">  Elf32_Word    sh_entsize;     <span class="comment">/* Entry size if section holds table */</span></span><br><span class="line">&#125; Elf32_Shdr;</span><br></pre></td></tr></table></figure>
+<ul>
+<li><p><code>sh_name</code> <strong>：表示节的名称在字符串表中的索引。字符串表节存储了所有节的名称，</strong><code>sh_name</code> <strong>指定了节的名称在字符串表中的位置。</strong></p>
+</li>
+<li><p><code>sh_type</code> <strong>：表示节的类型，指定了节的用途和属性。常见的类型包括代码段（</strong><code>SHT_PROGBITS(1)</code> <strong>）、数据段（</strong><code>SHT_PROGBITS(1)</code> <strong>）、符号表（</strong><code>SHT_SYMTAB(2)</code> <strong>）、字符串表（</strong><code>SHT_STRTAB(3)</code> <strong>）等。</strong></p>
+</li>
+<li><p><code>sh_flags</code> ：表示节的标志，用于描述节的特性和属性。标志的具体含义取决于节的类型和上下文。</p>
+</li>
+<li><p><code>sh_addr</code> <strong>：表示节的虚拟地址，只在可执行文件中有意义。对于可执行文件，</strong><code>sh_addr</code> <strong>指定了节在内存中的加载地址，如果该节不可被加载，则该值为 0 。</strong></p>
+</li>
+<li><p><code>sh_offset</code> <strong>：表示节在文件中的偏移量，指定了节在文件中的位置。对于 bss 段来说该值没有意义。</strong></p>
+</li>
+<li><p><code>sh_size</code> <strong>：表示节的大小，指定了节所占据的字节数。</strong></p>
+</li>
+<li><p><code>sh_link</code> ：表示链接到的其他节的索引，用于建立节之间的关联关系，具体含义依赖于节的类型。</p>
+</li>
+<li><p><code>sh_info</code> ：附加信息，具体含义依赖于节的类型。</p>
+</li>
+<li><p><code>sh_addralign</code> ：表示节的地址对齐要求，指定了节在内存中的对齐方式。即 <code>sh_addr</code> 需要满足 $sh_addr$ $mod$ $2^{sh_addralign} &#x3D; 0$ 。如果 <code>sh_addralign</code> 为 0 或 1 表示该段没有对齐要求。</p>
+</li>
+<li><p><code>sh_entsize</code> <strong>：表示节中每个项的大小，如果该字段为 0 说明节中不包含固定大小的项。</strong><br>ELF 中常见的节如下：</p>
+</li>
+<li><p><code>.text</code> ：代码段（Code Section），用于存储程序的可执行指令。</p>
+</li>
+<li><p><code>.rodata</code> ：只读数据段（Read-Only Data Section），用于存储只读的常量数据，例如字符串常量。</p>
+</li>
+<li><p><code>.data</code> ：数据段（Data Section），用于存储已初始化的全局变量和静态变量。</p>
+</li>
+<li><p><code>.bss</code> ：未初始化的数据段（Block Started by Symbol），用于存储未初始化的全局变量和静态变量。它不占用实际的文件空间，而是在运行时由系统自动初始化为零。</p>
+</li>
+<li><p><code>.symtab</code> ：符号表节（Symbol Table Section），用于存储程序的符号表信息，包括函数、变量和其他符号的名称、类型和地址等。</p>
+</li>
+<li><p><code>.strtab</code> ：字符串表节（String Table Section），用于存储字符串数据，如节名称、符号名称等。字符串表节被多个其他节引用，通过偏移量和索引来访问具体的字符串。</p>
+</li>
+<li><p><code>.rel.text</code> 或 <code>.rela.text</code> ：代码重定位节（Relocation Section），用于存储代码段中的重定位信息，以便在链接时修正代码中的符号引用。</p>
+</li>
+<li><p><code>.rel.data</code> 或 <code>.rela.data</code> ：数据重定位节（Relocation Section），用于存储数据段中的重定位信息，以便在链接时修正数据段中的符号引用。</p>
+</li>
+<li><p><code>.dynamic</code> ：动态节（Dynamic Section），用于存储程序的动态链接信息，包括动态链接器需要的重定位表、共享对象的名称、版本信息等。</p>
+</li>
+<li><p><code>.note</code> ：注释节（Note Section），用于存储与程序或库相关的注释或调试信息。</p>
+</li>
+</ul>
+<h1 id="静态链接相关"><a href="#静态链接相关" class="headerlink" title="静态链接相关"></a>静态链接相关</h1><p><strong>注意：静态链接相关只在可重定位文件中存在。比如可执行文件，如果不开启 PIE 加载地址固定，不需要对自身进行重定位，而开启 PIE 后为地址无关代码，也不需要对自身进行重定位。因此不需要静态链接也就丢弃了静态链接相关的节。</strong></p>
+<h2 id="符号表（-symtab）"><a href="#符号表（-symtab）" class="headerlink" title="符号表（.symtab）"></a>符号表（.symtab）</h2><p><strong>注意：符号表除了静态链接外没有用，但是程序为了方便调试会保留符号表，我们可以通过</strong> <code>strip +</code> <code>程序名</code> <strong>的方式将符号表去除，这就是为什么有的 pwn 题的附件没有函数和变量名而有的却有。</strong></p>
+<p>ELF 文件中的符号表往往是文件中的一个段，段名一般叫 <code>.symtab</code> 。符号表是一个 <code>Elf*_Sym</code> 结构（32 位 ELF 文件）的数组，每个 <code>Elf*_Sym</code> 结构对应一个符号。</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">/* Symbol table entry.  */</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">typedef</span> <span class="class"><span class="keyword">struct</span></span></span><br><span class="line"><span class="class">&#123;</span></span><br><span class="line">  Elf32_Word    st_name;        <span class="comment">/* Symbol name (string tbl index) */</span></span><br><span class="line">  Elf32_Addr    st_value;       <span class="comment">/* Symbol value */</span></span><br><span class="line">  Elf32_Word    st_size;        <span class="comment">/* Symbol size */</span></span><br><span class="line">  <span class="type">unsigned</span> <span class="type">char</span> st_info;        <span class="comment">/* Symbol type and binding */</span></span><br><span class="line">  <span class="type">unsigned</span> <span class="type">char</span> st_other;       <span class="comment">/* Symbol visibility */</span></span><br><span class="line">  Elf32_Section st_shndx;       <span class="comment">/* Section index */</span></span><br><span class="line">&#125; Elf32_Sym;</span><br></pre></td></tr></table></figure>
+<ul>
+<li><p><code>st_name</code> ：符号名称在<strong>字符串</strong>表中的偏移量。</p>
+</li>
+<li><p><code>st_value</code> ：符号的值，即符号的地址或偏移量。</p>
+</li>
+</ul>
+<p>如果该符号在<strong>目标文件</strong>中，如果是符号的定义并且该符号不是 <code>COMMON</code> 块类型的则 <code>st_value</code> 表示该符号在段中的<strong>偏移</strong>。在<strong>目标文件</strong>中，如果符号是 <code>COMMON</code> 块类型的则 <code>st_value</code> 表示该符号的<strong>对齐属性</strong>。在<strong>可执行文件</strong>中，<code>st_value</code> 表示符号的<strong>虚拟地址</strong>。</p>
+<ul>
+<li><p><code>st_size</code> ：符号的大小，如果符号是一个函数，则表示函数的大小。如果该值为 0 表示符号的大小为 0 或未知。</p>
+</li>
+<li><p><code>st_info</code> ：该字段是一个字节，包含符号的类型和绑定信息。符号类型包括函数、数据、对象等，符号绑定包括局部符号、全局符号、弱符号等。该字段的高 4 位表示符号的类型，低 4 位表示符号的绑定信息。</p>
+</li>
+<li><p><code>st_other</code> ：保留字段，通常为 0 。</p>
+</li>
+<li><p><code>st_shndx</code> ：通常为符号所在<strong>节</strong>的索引。</p>
+</li>
+</ul>
+<p>如果符号是一个常量，该字段为 <code>SHN_ABS</code> （初始值不为 0 的全局变量） 或 <code>SHN_COMMON</code>（初始值为 0 的全局变量）。如果该符号未定义但是在该文件中被引用到，说明该符号可能定义在其他目标文件中，则该字段为 <code>SHN_UNDEF</code> 。</p>
+<h2 id="重定位表（-rel-text-rel-data）"><a href="#重定位表（-rel-text-rel-data）" class="headerlink" title="重定位表（.rel.text&#x2F;.rel.data）"></a>重定位表（.rel.text&#x2F;.rel.data）</h2><p>重定位表是一个 <code>Elf*_Rel</code> 结构的数组，每个数组元素对应一个重定位入口。重定位表主要有<code>.rel.text</code> 或 <code>.rela.text</code> ，即代码重定位节（Relocation Section）和 <code>.rel.data</code> 或 <code>.rela.data</code> ：数据重定位节（Relocation Section）。</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">/* Relocation table entry without addend (in section of type SHT_REL).  */</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">typedef</span> <span class="class"><span class="keyword">struct</span></span></span><br><span class="line"><span class="class">&#123;</span></span><br><span class="line">  Elf32_Addr    r_offset;       <span class="comment">/* Address */</span></span><br><span class="line">  Elf32_Word    r_info;         <span class="comment">/* Relocation type and symbol index */</span></span><br><span class="line">&#125; Elf32_Rel;</span><br></pre></td></tr></table></figure>
+<ul>
+<li><code>r_offset</code> ：需要进行重定位的位置的偏移量或地址。这个位置通常是指令中的某个操作数或数据的地址，需要在链接时进行修正，以便正确地引用目标符号。</li>
+</ul>
+<p>对于可执行文件或共享库，<code>r_offset</code> 表示需要修改的位置在内存中的位置（用于动态链接）。对于<strong>可重定位文件</strong>，<code>r_offset</code> 表示需要修改的位置相对于段起始位置的偏移（用于静态链接）。</p>
+<ul>
+<li><code>r_info</code> ：低 8 位表示符号的重定位类型，重定位类型指定了进行何种类型的修正，例如绝对重定位、PC 相对重定位等。高 24 位表示该符号在<strong>符号表</strong>中的索引，用于解析重定位所引用的符号。</li>
+</ul>
+<h2 id="字符串表（-strtab）"><a href="#字符串表（-strtab）" class="headerlink" title="字符串表（.strtab）"></a>字符串表（.strtab）</h2><p>ELF 文件中用到了很多字符串，比如段名、变量名等。因为字符串的长度往往是不定的，所以用固定的结构来表示它比较困难。一种很常见的做法是把字符串集中起来存放到一个表，然后使用字符串在表中的偏移来引用字符串。</p>
+<p>通过这种方法，在ELF文件中引用字符串只须给出一个数字下标即可，不用考虑字符串长度的问题。一般字符串表在ELF文件中也以段的形式保存，常见的段名为“ <code>.strtab</code> ”或“ <code>.shstrtab</code> ”。这两个字符串表分别为字符串表（String Table）和段表字符串表（Section Header String Table）。顾名思义，字符串表用来保存普通的字符串，比如符号的名字；段表字符串表用来保存段表中用到的字符串，最常见的就是段名（<code>sh_name</code> ）。</p>
+<p>注意，在字符串表中的每个字符串的<strong>开头</strong>和<strong>结尾</strong>都有一个 <code>x00</code> 填充。</p>
+<h1 id="动态链接相关"><a href="#动态链接相关" class="headerlink" title="动态链接相关"></a>动态链接相关</h1><h2 id="interp-段"><a href="#interp-段" class="headerlink" title=".interp 段"></a>.interp 段</h2><p>在动态链接的 ELF 可执行文件中，有一个专门的段叫做 <code>.interp</code> 段（“interp”是“interpreter”（解释器）的缩写）。</p>
+<p><code>.interp</code> 的内容很简单，里面保存的就是一个字符串 <code>/lib64/ld</code>-<code>linux</code>-<code>x86</code>-<code>64.so.2</code> ，这个字符串就是可执行文件所需要的动态链接器的路径。</p>
+<p>通常系统通过判断一个 ELF 程序是否有 <code>.interp</code> 来判断该 ELF 文件是否为动态链接程序。</p>
+<h2 id="dynamic-段"><a href="#dynamic-段" class="headerlink" title=".dynamic 段"></a>.dynamic 段</h2><p>动态链接 ELF 中最重要的结构是 <code>.dynamic</code> 段，这个段里面保存了动态链接器所需要的基本信息，比如依赖于哪些共享对象、动态链接符号表的位置、动态链接重定位表的位置、共享对象初始化代码的地址等。<code>.dynamic</code> 段是由<code>Elf*_Dyn</code> 构成的结构体数组。</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">/* Dynamic section entry.  */</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">typedef</span> <span class="class"><span class="keyword">struct</span></span></span><br><span class="line"><span class="class">&#123;</span></span><br><span class="line">  Elf32_Sword   d_tag;          <span class="comment">/* Dynamic entry type */</span></span><br><span class="line">  <span class="class"><span class="keyword">union</span></span></span><br><span class="line"><span class="class">    &#123;</span></span><br><span class="line">      Elf32_Word d_val;         <span class="comment">/* Integer value */</span></span><br><span class="line">      Elf32_Addr d_ptr;         <span class="comment">/* Address value */</span></span><br><span class="line">    &#125; d_un;</span><br><span class="line">&#125; Elf32_Dyn;</span><br></pre></td></tr></table></figure>
+<p><code>Elf32_Dyn</code> 结构由一个类型值加上一个附加的数值或指针，对于不同的类型，后面附加的数值或者指针有着不同的含义。我们这里列举几个比较常见的类型值（这些值都是定义在 <code>elf.h</code> 里面的宏），</p>
+<ul>
+<li><p><code>DT_SYMTAB</code> ：指定了符号表的地址，<code>d_ptr</code> 表示 <code>.dynsym</code> 的地址。</p>
+</li>
+<li><p><code>DT_STRTAB</code> ：指定了字符串表的地址，<code>d_ptr</code> 表示 <code>.synstr</code> 的地址。</p>
+</li>
+<li><p><code>DT_STRSZ</code> ：指定了字符串表的大小，<code>d_val</code> 表示大小。</p>
+</li>
+<li><p><code>DT_HASH</code> ：指定了符号哈希表的地址，用于加快符号查找的速度，<code>d_ptr</code> 表示 <code>.hash</code> 的地址。</p>
+</li>
+<li><p><code>DT_SONAME</code> ：指定了共享库的名称。</p>
+</li>
+<li><p><code>DT_RPATH</code> ：指定了库搜索路径（已废弃，不推荐使用）。</p>
+</li>
+<li><p><code>DT_INIT</code> ：指定了初始化函数的地址，动态链接器在加载可执行文件或共享库时会调用该函数。</p>
+</li>
+<li><p><code>DT_FINI</code> ：指定了终止函数的地址，动态链接器在程序结束时会调用该函数。</p>
+</li>
+<li><p><code>DT_NEEDED</code> ：指定了需要的共享库的名称。</p>
+</li>
+<li><p><code>DT_REL/DT_RELA</code> ：指定了重定位表的地址。</p>
+</li>
+</ul>
+<h2 id="动态符号表（-dynsym）"><a href="#动态符号表（-dynsym）" class="headerlink" title="动态符号表（.dynsym）"></a>动态符号表（.dynsym）</h2><p>为了完成动态链接，最关键的还是所依赖的符号和相关文件的信息。我们知道在静态链接中，有一个专门的段叫做符号表 <code>.symtab</code> （Symbol Table），里面保存了所有关于该目标文件的符号的定义和引用。为了表示动态链接这些模块之间的符号导入导出关系，ELF 专门有一个叫做动态符号表（Dynamic Symbol Table）的段用来保存这些信息，这个段的段名通常叫做 <code>.dynsym</code> （Dynamic Symbol），同样也是由 <code>Elf*_Sym</code> 构成的结构体数组。</p>
+<p>与 <code>.symtab</code> 不同的是，<code>.dynsym</code> 只保存了与动态链接相关的符号，对于那些模块内部的符号，比如模块私有变量则不保存。很多时候动态链接的模块同时拥有 <code>.dynsym</code> 和 <code>.symtab</code> 两个表，<code>.symtab</code> 中往往保存了所有符号，包括 <code>.dynsym</code> 中的符号。</p>
+<p>与 <code>.symtab</code> 类似，动态符号表也需要一些辅助的表，比如用于保存符号名的字符串表。静态链接时叫做符号字符串表 <code>.strtab</code> （String Table），在这里就是动态符号字符串表 <code>.dynstr</code> （Dynamic String Table）；由于动态链接下，我们需要在程序运行时查找符号，为了加快符号的查找过程，往往还有辅助的符号哈希表（<code>.hash</code> ）。</p>
+<h2 id="动态链接重定位表（-rel-dyn-rel-data）"><a href="#动态链接重定位表（-rel-dyn-rel-data）" class="headerlink" title="动态链接重定位表（.rel.dyn&#x2F;.rel.data）"></a>动态链接重定位表（.rel.dyn&#x2F;.rel.data）</h2><p>共享对象需要重定位的主要原因是导入符号的存在。动态链接下，无论是可执行文件或共享对象，一旦它依赖于其他共享对象，也就是说有导入的符号时，那么它的代码或数据中就会有对于导入符号的引用。在编译时这些导入符号的地址未知，在静态链接中，这些未知的地址引用在最终链接时被修正。但是在动态链接中，导入符号的地址在运行时才确定，所以需要在运行时将这些导入符号的引用修正，即需要重定位。</p>
+<p>共享对象的重定位与我们在前面“静态链接”中分析过的目标文件的重定位十分类似，唯一有区别的是目标文件的重定位是在静态链接时完成的，而共享对象的重定位是在装载时完成的。在静态链接中，目标文件里面包含有专门用于表示重定位信息的重定位表，比如 <code>.rel.text</code> 表示是代码段的重定位表，<code>.rel.data</code> 是数据段的重定位表。</p>
+<p>动态链接的文件中，也有类似的重定位表分别叫做 <code>.rel.dyn</code> 和 <code>.rel.plt</code> ，它们分别相当于 <code>.rel.data</code> 和 <code>.rel.text</code> 。<code>.rel.dyn</code> 实际上是对数据引用的修正，它所修正的位置位于 <code>.got</code> 以及数据段；而 <code>.rel.plt</code> 是对函数引用的修正，它所修正的位置位于 <code>.got.plt</code> 。</p>
+<h2 id="PLT-表（-plt）"><a href="#PLT-表（-plt）" class="headerlink" title="PLT 表（.plt）"></a>PLT 表（.plt）</h2><p>在未开启 FULL RELRO 的情况下 PLT 表的结构如下图所示， PLT 表在 <code>.plt</code> （有的还包括 <code>.plt.got</code> ） 中。</p>
+<p>PLT 表的形式如下所示：<br><img src="/Images/202611192028.png" alt="截图 202611192028" loading="lazy" decoding="async" width="256" height="265"><br>其中 n 为函数 <code>bar</code> 在 GOT 表中的值的索引，<code>bar@GOT</code> 中初始值为 <code>jmp *(bar@GOT)</code> 指令的下一条指令，也就是说第一次调用 <code>bar</code> 函数的时候会继续执行跳转至 <code>PLT0</code> 进行 <code>bar@GOT</code> 的重定位并调用 <code>bar</code> 函数；第二次调用 <code>bar</code> 函数的时候由于 <code>bar@GOT</code> 已完成重定位因此会直接跳转至 <code>bar</code> 函数。</p>
+<p>在开启 FULL RELRO 的情况下 PLT 表的结构如下图所示，此时的 PLT 表在 <code>.plt.sec</code> 而不是 <code>.plt</code> 中。</p>
+<p>由于 GOT 表在装载时已经完成重定位且不可写，因此不存在延迟绑定，PLT 直接根据 GOT 表存储的函数地址进行跳转。</p>
+<h2 id="GOT-表（-got-got-plt）"><a href="#GOT-表（-got-got-plt）" class="headerlink" title="GOT 表（.got&#x2F;.got.plt）"></a>GOT 表（.got&#x2F;.got.plt）</h2><p>ELF 将 GOT 拆分成了两个表叫做 <code>.got</code> 和 <code>.got.plt</code> 。其中 <code>.got</code> 用来保存全局变量引用的地址，<code>.got.plt</code> 用来保存函数引用的地址，也就是说，所有对于外部函数的引用全部被分离出来放到了 <code>.got.plt</code> 中（当然有的 ELF 文件可能吧这两个表合并为一个 <code>.got</code> 表，结构等同于后面提到的 <code>.got.plt</code> ）。另外 <code>.got.plt</code> 还有一个特殊的地方是它的前三项是有特殊意义的，分别含义如下：</p>
+<ul>
+<li><p>第一项保存的是 <code>.dynamic</code> 段的偏移（也有可能是 <code>.dynamic</code> 段的地址）。</p>
+</li>
+<li><p>第二项是一个 <code>link_map</code> 的结构体指针，里面保存着动态链接的一些相关信息，是重定位函数 <code>_dl_runtime_resolve</code> 的第一个参数。</p>
+</li>
+<li><p>第三项保存的是 <code>_dl_runtime_resolve</code> 的地址。</p>
+</li>
+</ul>
+<p><code>.got.plt</code> 在内存中的状态如下图所示：</p>
+<p><strong>静态链接程序也是有 plt 表和 got 表的，并且 plt 表也会被调用。</strong></p>
+<h2 id="辅助信息数组"><a href="#辅助信息数组" class="headerlink" title="辅助信息数组"></a>辅助信息数组</h2><p><strong>无论静态还是动态链接程序都有辅助信息数组，只是动态链接程序是动态链接器使用辅助信息数组。</strong></p>
+<p>站在动态链接器的角度看，当操作系统把控制权交给它的时候，它将开始做链接工作，那么至少它需要知道关于可执行文件和本进程的一些信息，比如可执行文件有几个段（“Segment”）、每个段的属性、程序的入口地址（因为动态链接器到时候需要把控制权交给可执行文件）等。</p>
+<p>这些信息往往由操作系统传递给动态链接器，保存在进程的堆栈里面。我们在前面提到过，进程初始化的时候，事实上，堆栈里面还保存了动态链接器所需要的一些辅助信息数组（Auxiliary Vector）。辅助信息的格式也是一个结构数组，它的结构被定义在 <code>elf.h</code> ：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">typedef</span> <span class="class"><span class="keyword">struct</span></span></span><br><span class="line"><span class="class">&#123;</span></span><br><span class="line">  <span class="type">uint32_t</span> a_type;      <span class="comment">/* Entry type */</span></span><br><span class="line">  <span class="class"><span class="keyword">union</span></span></span><br><span class="line"><span class="class">    &#123;</span></span><br><span class="line">      <span class="type">uint32_t</span> a_val;       <span class="comment">/* Integer value */</span></span><br><span class="line">      <span class="comment">/* We use to have pointer elements added here.  We cannot do that,</span></span><br><span class="line"><span class="comment">     though, since it does not work when using 32-bit definitions</span></span><br><span class="line"><span class="comment">     on 64-bit platforms and vice versa.  */</span></span><br><span class="line">    &#125; a_un;</span><br><span class="line">&#125; Elf32_auxv_t;</span><br></pre></td></tr></table></figure>
+<ul>
+<li><code>a_type</code> 字段表示辅助信息数组的类型。下面是一些常见的 <code>a_type</code> 值及其对应的含义：</li>
+</ul>
+<p><code>AT_NULL (0)</code> ：辅助向量列表的结束标志。在列表的最后一个条目中使用。<code>AT_IGNORE (1)</code> ：忽略的辅助向量类型。在某些情况下，可以将该类型的辅助向量忽略。<code>AT_EXECFD (2)</code> ：可执行文件的文件描述符。表示打开可执行文件的文件描述符。<code>AT_PHDR (3)</code> ：程序头表的地址。指向程序头表在内存中的起始地址。<code>AT_PHENT (4)</code> ：程序头表中每个条目的大小（字节）。指示每个程序头表条目的字节数。<code>AT_PHNUM (5)</code> ：程序头表的条目数量。指示程序头表中的条目数量。<code>AT_PAGESZ (6)</code> ：页面大小。表示操作系统使用的页面大小。<code>AT_BASE (7)</code> ：共享对象的基地址。指向主共享对象的基地址。<code>AT_FLAGS (8)</code> ：标志位。包含一些特定于操作系统的标志。<code>AT_ENTRY (9)</code> ：程序入口点的地址。指向程序的入口点地址。<code>AT_NOTELF (10)</code> ：不是ELF文件。指示加载程序的文件不是有效的ELF文件。</p>
+<ul>
+<li><code>a_un</code> ：该成员是一个联合体（union），用于存储辅助向量条目的值。在这段代码中，由于指针类型的元素会在 32 位和 64 位平台上产生兼容性问题，所以注释中提到不再添加指针元素。</li>
+<li><code>a_val</code> ：如果辅助向量条目的类型是一个整数值，那么该成员将存储该整数值。它也是一个 32 位的无符号整数。</li>
+</ul>
+
+  </div>
+
+  
+  <div class="about" data-pagefind-ignore>
+    <h2>关于本文</h2>
+    <div class="details">
+      <p>由 GuQing 撰写，采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 许可协议。</p>
+    </div>
+
+    
+  </div>
+  
+
+  
+    
+    <section class="container post-reading-route" data-post-navigation-controls hidden data-pagefind-ignore>
+      <fieldset class="post-reading-route-fieldset">
+        <legend class="post-reading-route-title">
+          <i class="bi bi-signpost-split" aria-hidden="true"></i>
+          <span>阅读线路</span>
+        </legend>
+
+        <div class="post-reading-route-layout">
+          <div class="post-reading-route-copy">
+            <p class="post-reading-route-summary" data-reading-route-summary>沿“Linux_pwn_探索篇”连续阅读</p>
+            <p class="post-reading-route-hint">选择当前文章所属的标签或分类，并决定上下篇的排列顺序。</p>
+          </div>
+
+          <div class="post-reading-route-controls">
+            <label class="post-reading-route-field" data-reading-route-line-field>
+              <span>线路</span>
+              <select data-reading-route-line aria-describedby="reading-route-status">
+                
+                <optgroup label="按标签">
+                  
+                  <option value="t:Linux_pwn_探索篇" selected>Linux_pwn_探索篇</option>
+                  
+                </optgroup>
+                
+                
+                <optgroup label="按分类">
+                  
+                  <option value="c:Notes">Notes</option>
+                  
+                </optgroup>
+                
+                
+              </select>
+            </label>
+
+            <label class="post-reading-route-field">
+              <span>顺序</span>
+              <select data-reading-route-sort aria-describedby="reading-route-status">
+                
+                <option value="date-desc" selected>最新优先</option>
+                
+                <option value="date-asc">最早优先</option>
+                
+                <option value="title-asc">标题 A→Z</option>
+                
+                <option value="title-desc">标题 Z→A</option>
+                
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <p class="post-reading-route-status" id="reading-route-status" data-reading-route-status aria-live="polite">Linux_pwn_探索篇 · 第 4 / 4 篇 · 已到本线路终点</p>
+      </fieldset>
+    </section>
+    
+
+    <div class="container post-navigation-shell" id="post-navigation" data-pagefind-ignore>
+      <div class="post-prev-next" data-post-navigation>
+        <div class="post-navigation-target previous" data-nav-target="previous" aria-disabled="false">
+          <a class="post-navigation-link" data-nav-link href="/2026/11/19/%E7%A8%8B%E5%BA%8F%E7%9A%84%E7%BC%96%E8%AF%91%E3%80%81%E9%93%BE%E6%8E%A5%E3%80%81%E8%A3%85%E8%BD%BD/?line=t%3ALinux_pwn_%E6%8E%A2%E7%B4%A2%E7%AF%87&amp;sort=date-desc">
+            <span class="post-navigation-label"><i class="bi bi-arrow-left" aria-hidden="true"></i>上一篇</span>
+            <span class="post-navigation-title" data-nav-title>程序的编译、链接、装载</span>
+          </a>
+          <div class="post-navigation-boundary" data-nav-boundary hidden>
+            <span class="post-navigation-label"><i class="bi bi-dash-lg" aria-hidden="true"></i>上一篇</span>
+            <span data-nav-boundary-text>本线路已到起点</span>
+          </div>
+        </div>
+
+        <div class="post-navigation-target next is-boundary" data-nav-target="next" aria-disabled="true">
+          <a class="post-navigation-link" data-nav-link hidden>
+            <span class="post-navigation-label">下一篇<i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            <span class="post-navigation-title" data-nav-title></span>
+          </a>
+          <div class="post-navigation-boundary" data-nav-boundary>
+            <span class="post-navigation-label">下一篇<i class="bi bi-dash-lg" aria-hidden="true"></i></span>
+            <span data-nav-boundary-text>本线路已到终点</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+    <script type="application/json" id="post-navigation-data">{"version":1,"defaultLine":"t:Linux_pwn_探索篇","defaultSort":"date-desc","contexts":[{"key":"t:Linux_pwn_探索篇","type":"tag","name":"Linux_pwn_探索篇","path":"tags/Linux-pwn-探索篇/","modes":{"date-desc":{"previous":{"title":"程序的编译、链接、装载","path":"2026/11/19/程序的编译、链接、装载/","date":"2026-11-18T16:00:00.000Z"},"next":null,"position":4,"total":4},"date-asc":{"previous":{"title":"程序的编译、链接、装载","path":"2026/11/19/程序的编译、链接、装载/","date":"2026-11-18T16:00:00.000Z"},"next":{"title":"共享库","path":"2026/11/21/共享库/","date":"2026-11-20T16:00:00.000Z"},"position":2,"total":4},"title-asc":{"previous":{"title":"共享库","path":"2026/11/21/共享库/","date":"2026-11-20T16:00:00.000Z"},"next":{"title":"TLS结构体","path":"2026/11/25/TLS结构体/","date":"2026-11-24T16:00:00.000Z"},"position":3,"total":4},"title-desc":{"previous":{"title":"TLS结构体","path":"2026/11/25/TLS结构体/","date":"2026-11-24T16:00:00.000Z"},"next":{"title":"共享库","path":"2026/11/21/共享库/","date":"2026-11-20T16:00:00.000Z"},"position":2,"total":4}}},{"key":"c:Notes","type":"category","name":"Notes","path":"categories/Notes/","modes":{"date-desc":{"previous":{"title":"程序的编译、链接、装载","path":"2026/11/19/程序的编译、链接、装载/","date":"2026-11-18T16:00:00.000Z"},"next":{"title":"结构体和类","path":"2026/10/30/结构体和类/","date":"2026-10-29T16:00:00.000Z"},"position":4,"total":67},"date-asc":{"previous":{"title":"程序的编译、链接、装载","path":"2026/11/19/程序的编译、链接、装载/","date":"2026-11-18T16:00:00.000Z"},"next":{"title":"共享库","path":"2026/11/21/共享库/","date":"2026-11-20T16:00:00.000Z"},"position":65,"total":67},"title-asc":{"previous":{"title":"预备知识","path":"2026/10/19/预备知识/","date":"2026-10-18T16:00:00.000Z"},"next":{"title":"Shell入门","path":"2026/09/30/Shell入门/","date":"2026-09-29T16:00:00.000Z"},"position":65,"total":67},"title-desc":{"previous":{"title":"Shell入门","path":"2026/09/30/Shell入门/","date":"2026-09-29T16:00:00.000Z"},"next":{"title":"预备知识","path":"2026/10/19/预备知识/","date":"2026-10-18T16:00:00.000Z"},"position":3,"total":67}}}],"labels":{"allPosts":"全部文章","summary":"沿“{name}”连续阅读","position":"{name} · 第 {current} / {total} 篇","atStart":"已到本线路起点","atEnd":"已到本线路终点","onlyOne":"本线路只有这一篇","previousBoundary":"本线路已到起点","nextBoundary":"本线路已到终点","unavailable":"当前阅读线路不可用"}}</script>
+    
+  
+
+  
+    
+    
+  
+</article>
+
+
+    </main>
+    <footer class="site-footer" data-pagefind-ignore>
+  <div class="site-footer-inner">
+    <div class="site-footer-brand">
+      <span class="site-footer-copy">&copy; 2026 GuQing</span>
+      
+      <span class="site-footer-dot" aria-hidden="true">·</span>
+      <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer" class="site-footer-link">CC BY-NC 4.0</a>
+      
+    </div>
+
+    <div class="site-footer-nav" role="navigation" aria-label="页脚链接">
+      <a href="/archives" class="site-footer-link">归档</a>
+      <a href="/friends" class="site-footer-link">友链</a>
+      <a href="/About-Me" class="site-footer-link">关于</a>
+      <a href="https://hexo.io/" target="_blank" rel="noopener noreferrer" class="site-footer-link">Hexo</a>
+    </div>
+  </div>
+</footer>
+
+
+    
+<script src="/js/main.js"></script>
+
+
+    
+
+    
+
+    
+
+    
+    
+<script src="/js/scroll-reveal.js"></script>
+
+    
+
+    
+
+    
+
+    
+
+    
+<script src="/js/custom-effects.js"></script>
+
+
+    
+    
+<script src="/js/lightbox.js"></script>
+
+    
+<script src="/js/content-fold.js"></script>
+
+    
+<script src="/js/post-navigation.js"></script>
+
+    
+
+    
+
+    
+    
+<script src="/js/search-modal.js"></script>
+
+    
+
+    
+  </body>
+</html>
