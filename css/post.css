@@ -667,19 +667,6 @@ body {
   height: auto;
   display: block;
 }
-.post > .content .mermaid-block .mermaid-canvas foreignObject,
-.post > .content .mermaid-block .mermaid-canvas foreignObject div,
-.post > .content .mermaid-block .mermaid-canvas foreignObject span,
-.post > .content .mermaid-block .mermaid-canvas foreignObject p {
-  margin: 0 !important;
-  padding: 0 !important;
-  max-width: none !important;
-  line-height: 1.45 !important;
-  box-sizing: border-box;
-}
-.post > .content .mermaid-block .mermaid-canvas foreignObject p {
-  font-size: 14px !important;
-}
 .post > .content .mermaid-block .mermaid-loading,
 .post > .content .mermaid-block .mermaid-error {
   font-size: 13px;

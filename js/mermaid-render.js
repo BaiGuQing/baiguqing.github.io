@@ -16,6 +16,7 @@
     startOnLoad: false,
     securityLevel: 'loose',
     theme: 'base',
+    htmlLabels: false,
     fontFamily:
       '-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif',
     flowchart: {
@@ -23,8 +24,8 @@
       padding: 16,
       nodeSpacing: 36,
       rankSpacing: 46,
-      wrappingWidth: 240,
-      htmlLabels: true,
+      wrappingWidth: 260,
+      htmlLabels: false,
       useMaxWidth: true,
     },
     themeVariables: dark
