@@ -28,7 +28,7 @@
 <meta property="og:image" content="https://baiguqing.github.io/Images/202612081542.png">
 <meta property="og:image" content="https://baiguqing.github.io/Images/202612081543.png">
 <meta property="article:published_time" content="2026-12-06T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-08T08:42:47.946Z">
+<meta property="article:modified_time" content="2026-12-08T10:48:08.308Z">
 <meta property="article:author" content="GuQing">
 <meta property="article:tag" content="飞塔逆向">
 <meta name="twitter:card" content="summary">
@@ -225,7 +225,7 @@
       
       <span class="meta-item word-stats" title="正文字数与预计阅读时长">
         <i class="bi bi-clock" aria-hidden="true"></i>
-        <span>2.4k 字 · 约 7 分钟</span>
+        <span>2.3k 字 · 约 6 分钟</span>
       </span>
       
       
@@ -254,7 +254,7 @@
   <div class="content">
     <h1 id="提取rootfs和flatkc文件"><a href="#提取rootfs和flatkc文件" class="headerlink" title="提取rootfs和flatkc文件"></a>提取rootfs和flatkc文件</h1><p>使用guestfish方法提取</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br></pre></td><td class="code"><pre><span class="line">baiguqing@baiguqing:~/Desktop/iot/FGT_ARM64_KVM-v7.4.7.M-build2731-FORTINET.out.kvm$ guestfish -r -a fortios.qcow2</span><br><span class="line"></span><br><span class="line">Welcome to guestfish, the guest filesystem shell <span class="keyword">for</span></span><br><span class="line">editing virtual machine filesystems and disk images.</span><br><span class="line"></span><br><span class="line">Type: ‘<span class="built_in">help</span>’ <span class="keyword">for</span> <span class="built_in">help</span> on commands</span><br><span class="line">      ‘man’ to <span class="built_in">read</span> the manual</span><br><span class="line">      ‘quit’ to quit the shell</span><br><span class="line"></span><br><span class="line">&gt;&lt;fs&gt; run</span><br><span class="line"> 100% ⟦▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒⟧ 00:00</span><br><span class="line">&gt;&lt;fs&gt; list-filesystems</span><br><span class="line">/dev/sda1: ext3</span><br><span class="line">/dev/sda2: unknown</span><br><span class="line">/dev/sda3: vfat</span><br><span class="line">&gt;&lt;fs&gt; mount /dev/sda1 /</span><br><span class="line">&gt;&lt;fs&gt; <span class="built_in">ls</span> /</span><br><span class="line">.db</span><br><span class="line">.db.x</span><br><span class="line">boot</span><br><span class="line">datafs.tar.gz</span><br><span class="line">datafs.tar.gz.bak</span><br><span class="line">datafs.tar.gz.chk</span><br><span class="line">datafs.tar.gz.chk.bak</span><br><span class="line">devicetree.dtb</span><br><span class="line">extract.flag</span><br><span class="line">filechecksum</span><br><span class="line">flatkc</span><br><span class="line">flatkc.chk</span><br><span class="line">flatkc.sig</span><br><span class="line">hash_bin.sha256</span><br><span class="line">lost+found</span><br><span class="line">rootfs.gz</span><br><span class="line">rootfs.gz.chk</span><br><span class="line">&gt;&lt;fs&gt; download /rootfs.gz ./rootfs.gz</span><br><span class="line"> 100% ⟦▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒⟧ 00:00</span><br><span class="line">&gt;&lt;fs&gt; download /flatkc ./flatkc</span><br><span class="line">&gt;&lt;fs&gt; <span class="built_in">exit</span></span><br></pre></td></tr></table></figure>
-<h1 id="分析flatkc"><a href="#分析flatkc" class="headerlink" title="分析flatkc"></a>分析flatkc</h1><p>此前已知的解密函数，即 ，自 FortiGate 7.4.3 以来已被大幅修改：所有子函数被合并到一个新函数中（RSA 公钥解密与解析、<em>rootfs</em> 解密等），加密方案也进行了更改。此外，内核中的所有符号都被移除，使常规识别变得稍微困难一些<br>但仍可以用一些常用函数名查找引用来定位解密函数，例如rsa_parse_pub_key</p>
+<h1 id="分析flatkc"><a href="#分析flatkc" class="headerlink" title="分析flatkc"></a>分析flatkc</h1><p>自 FortiGate 7.4.3 以来已被大幅修改：所有子函数被合并到一个新函数中（RSA 公钥解密与解析、<em>rootfs</em> 解密等），加密方案也进行了更改。此外，内核中的所有符号都被移除，使常规识别变得稍微困难一些<br>但仍可以用一些常用函数名查找引用来定位解密函数，例如rsa_parse_pub_key</p>
 <p>先把flatkc转为elf文件，利用vmlinux-to-elf<br><img src="/Images/202612081224.png" alt="截图 202612081224" loading="lazy" decoding="async" width="1157" height="311"><br>查看第二个引用<br>发现并没有正确解析成函数，改一下然后建个函数<br><img src="/Images/202612081226.png" alt="截图 202612081226" loading="lazy" decoding="async" width="906" height="852"><br><img src="/Images/202612081232.png" alt="截图 202612081232" loading="lazy" decoding="async" width="534" height="249"><br>通过sub_FFFF000008992860函数可知是SHA256加密<br><img src="/Images/202612081234.png" alt="截图 202612081234" loading="lazy" decoding="async" width="720" height="167"><br>fgt_verifier_master_key就是固件种子<br><img src="/Images/202612081256.png" alt="截图 202612081256" loading="lazy" decoding="async" width="1041" height="480"><br>ChanChan20密钥派生出的密钥和IV被存储在fgt_verifier_pub_key<br>解密出来的密钥采用BER编码，必须先由内核解码，然后放入结构体中<br><img src="/Images/202612081257.png" alt="截图 202612081257" loading="lazy" decoding="async" width="808" height="227"><br><img src="/Images/202612081258.png" alt="截图 202612081258" loading="lazy" decoding="async" width="1036" height="642"><br>使用密钥，可以解密位于rootfs.gz最后256字节中的签名</p>
 <p><img src="/Images/202612081542.png" alt="截图 202612081542" loading="lazy" decoding="async" width="892" height="885"><br>这一大段实际上就是在提取解密后的256位中的有效信息<br>最后用提取后的密钥来解密加密段<br><img src="/Images/202612081543.png" alt="截图 202612081543" loading="lazy" decoding="async" width="750" height="951"></p>
 <h1 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h1><h2 id="阶段-1：解密内核里自带的-RSA-公钥（前-30-行）"><a href="#阶段-1：解密内核里自带的-RSA-公钥（前-30-行）" class="headerlink" title="阶段 1：解密内核里自带的 RSA 公钥（前 ~30 行）"></a>阶段 1：解密内核里自带的 RSA 公钥（前 ~30 行）</h2><p>内核里没有明文存放 RSA 公钥，而是放了一段被 ChaCha20 加密过的公钥 <code>fgt_verifier_pub_key</code>（270 字节），和一个 32 字节的种子 <code>fgt_verifier_master_key</code>。</p>
@@ -273,14 +273,14 @@
 <hr>
 <h2 id="阶段-3：用-RSA-公钥解开尾部-256-字节签名"><a href="#阶段-3：用-RSA-公钥解开尾部-256-字节签名" class="headerlink" title="阶段 3：用 RSA 公钥解开尾部 256 字节签名"></a>阶段 3：用 RSA 公钥解开尾部 256 字节签名</h2><p>这一段里的 <code>sub_FFFF0000083Cxxxx</code> 都是 Linux 内核自带的 <code>lib/mpi</code> 大数运算函数：</p>
 <ul>
-<li><code>sub_FFFF0000083CC2C4</code> &#x2F; <code>sub_FFFF0000083CC210</code>：检查签名大数满足 $0 \le \text{sig} &lt; n$。</li>
-<li><code>sub_FFFF0000083CD9B0</code>（<code>mpi_powm</code>）：计算 $\text{sig}^e \bmod n$，得到签名明文。</li>
+<li><code>sub_FFFF0000083CC2C4</code> &#x2F; <code>sub_FFFF0000083CC210</code>：检查签名大数满足 <span class="math-inline" data-math-block data-math-display="false" data-math-source="0%20%5Cle%20%5Ctext%7Bsig%7D%20%3C%20n"></span>。</li>
+<li><code>sub_FFFF0000083CD9B0</code>（<code>mpi_powm</code>）：计算 <span class="math-inline" data-math-block data-math-display="false" data-math-source="%5Ctext%7Bsig%7D%5Ee%20%5Cbmod%20n"></span>，得到签名明文。</li>
 <li><code>sub_FFFF0000083CBBC0</code>（<code>mpi_read_buffer</code>）：把大数写回 <code>initrd_end - 256</code>（原地覆盖原签名），并把实际字节长度写入 <code>ans1_pubkey[0]</code>。因为大数转字节会去掉最前面 1 字节的 <code>0x00</code>，所以正常长度是 <code>0xFF</code>（255 字节）。</li>
 </ul>
 <hr>
 <h2 id="阶段-4：校验填充格式，并从签名里“掏出”-AES-密钥和-Counter"><a href="#阶段-4：校验填充格式，并从签名里“掏出”-AES-密钥和-Counter" class="headerlink" title="阶段 4：校验填充格式，并从签名里“掏出” AES 密钥和 Counter"></a>阶段 4：校验填充格式，并从签名里“掏出” AES 密钥和 Counter</h2><p>这正是 RandoriSec 文章里讲的最新改动——<strong>签名块里不再只有哈希，而是塞进了 AES 密钥和初始计数器</strong>。</p>
 <p>解出来的 255 字节（起始地址 <code>initrd_end - 256</code>）内存布局如下：</p>
-<table>
+<div class="md-table-wrap"><table>
 <thead>
 <tr>
 <th align="left">相对 <code>initrd_end</code> 的偏移</th>
@@ -289,36 +289,36 @@
 </tr>
 </thead>
 <tbody><tr>
-<td align="left"><code>-256</code></td>
-<td align="left">1 字节</td>
+<td class="cell-nowrap" align="left"><code>-256</code></td>
+<td class="cell-nowrap" align="left">1 字节</td>
 <td align="left">固定为 <code>0x01</code>（同时校验总长度 <code>ans1_pubkey[0] == 0xFF</code>）</td>
 </tr>
 <tr>
-<td align="left"><code>-255</code> ~ <code>-83</code></td>
-<td align="left">173 字节</td>
+<td class="cell-nowrap" align="left"><code>-255</code> ~ <code>-83</code></td>
+<td class="cell-nowrap" align="left">173 字节</td>
 <td align="left">全部为 <code>0xFF</code>（循环 <code>~*v8</code> 按位或进 <code>v9</code>）</td>
 </tr>
 <tr>
-<td align="left"><code>-82</code></td>
-<td align="left">1 字节</td>
+<td class="cell-nowrap" align="left"><code>-82</code></td>
+<td class="cell-nowrap" align="left">1 字节</td>
 <td align="left">固定为 <code>0x00</code>（分隔符 <code>v11</code>）</td>
 </tr>
 <tr>
-<td align="left"><code>-81</code> ~ <code>-66</code></td>
-<td align="left">16 字节</td>
+<td class="cell-nowrap" align="left"><code>-81</code> ~ <code>-66</code></td>
+<td class="cell-nowrap" align="left">16 字节</td>
 <td align="left">拷贝到 <code>v39</code> → <strong>AES-CTR 的初始 16 字节 Counter &#x2F; Nonce</strong></td>
 </tr>
 <tr>
-<td align="left"><code>-65</code> ~ <code>-34</code></td>
-<td align="left">32 字节</td>
+<td class="cell-nowrap" align="left"><code>-65</code> ~ <code>-34</code></td>
+<td class="cell-nowrap" align="left">32 字节</td>
 <td align="left">拷贝到 <code>hash_1</code> → <strong>AES-256 密钥</strong></td>
 </tr>
 <tr>
-<td align="left"><code>-33</code> ~ <code>-2</code></td>
-<td align="left">32 字节</td>
+<td class="cell-nowrap" align="left"><code>-33</code> ~ <code>-2</code></td>
+<td class="cell-nowrap" align="left">32 字节</td>
 <td align="left">与阶段 2 算出的 <code>pubkey_.hash</code> 逐字节异或比对</td>
 </tr>
-</tbody></table>
+</tbody></table></div>
 <p>只要上面任意一处不匹配，<code>v18</code> 就不为 0，直接跳到 <code>LABEL_24: machine_halt()</code> 死机。</p>
 <hr>
 <h2 id="阶段-5：自定义步长的-AES-256-CTR-原地解密（最后-40-行）"><a href="#阶段-5：自定义步长的-AES-256-CTR-原地解密（最后-40-行）" class="headerlink" title="阶段 5：自定义步长的 AES-256-CTR 原地解密（最后 ~40 行）"></a>阶段 5：自定义步长的 AES-256-CTR 原地解密（最后 ~40 行）</h2><p>验签通过后，先把 <code>::initrd_end -= 256</code> 切掉尾部签名，然后用刚刚从签名里提取的密钥解密整个 <code>initrd</code>：</p>
@@ -339,7 +339,8 @@
 <li><strong>处理尾部不足 16 字节的数据</strong>：如果长度不是 16 的整数倍（<code>v21 != 0</code>），再加密一次计数器，异或剩下的 <code>v21</code> 字节。</li>
 <li>返回 <code>0</code>，解密完成。</li>
 </ol>
-<h2 id="总体流程"><a href="#总体流程" class="headerlink" title="总体流程"></a>总体流程</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">flowchart TD</span><br><span class="line">    A[&quot;检查 initrd_end - initrd_start &gt; 0x100&quot;] --&gt;|否| HALT[&quot;machine_halt()&quot;]</span><br><span class="line">    A --&gt;|是| B[&quot;对 fgt_verifier_master_key 分别循环左移 5/2 字节求 SHA-256&quot;]</span><br><span class="line">    B --&gt; C[&quot;ChaCha20 解密 270 字节 fgt_verifier_pub_key 并解析 (n, e)&quot;]</span><br><span class="line">    C --&gt;|解析/分配失败| HALT</span><br><span class="line">    C --&gt;|成功| D[&quot;对 initrd[0 .. size-256] 计算 SHA-256 -&gt; pubkey_.hash&quot;]</span><br><span class="line">    D --&gt; E[&quot;对尾部 256 字节签名执行 RSA 模幂: sig^e mod n&quot;]</span><br><span class="line">    E --&gt; F[&quot;校验 0x01 || 0xFF*173 || 0x00 格式与 SHA-256 摘要&quot;]</span><br><span class="line">    F --&gt;|校验失败| HALT</span><br><span class="line">    F --&gt;|校验通过| G[&quot;提取 16B 初始 Counter(v39) 与 32B AES Key(hash_1)&quot;]</span><br><span class="line">    G --&gt; H[&quot;initrd_end -= 256，派生步长 v26 (1..15)&quot;]</span><br><span class="line">    H --&gt; I[&quot;自定义步长 AES-256-CTR 原地解密 initrd&quot;]</span><br></pre></td></tr></table></figure>
+<h2 id="总体流程"><a href="#总体流程" class="headerlink" title="总体流程"></a>总体流程</h2><div class="mermaid-block" data-mermaid-block data-mermaid-source="flowchart%20TD%0A%20%20%20%20A%5B%22%E6%A3%80%E6%9F%A5%20initrd_end%20-%20initrd_start%20%3E%200x100%22%5D%20--%3E%7C%E5%90%A6%7C%20HALT%5B%22machine_halt()%22%5D%0A%20%20%20%20A%20--%3E%7C%E6%98%AF%7C%20B%5B%22%E5%AF%B9%20fgt_verifier_master_key%20%E5%88%86%E5%88%AB%E5%BE%AA%E7%8E%AF%E5%B7%A6%E7%A7%BB%205%2F2%20%E5%AD%97%E8%8A%82%E6%B1%82%20SHA-256%22%5D%0A%20%20%20%20B%20--%3E%20C%5B%22ChaCha20%20%E8%A7%A3%E5%AF%86%20270%20%E5%AD%97%E8%8A%82%20fgt_verifier_pub_key%20%E5%B9%B6%E8%A7%A3%E6%9E%90%20(n%2C%20e)%22%5D%0A%20%20%20%20C%20--%3E%7C%E8%A7%A3%E6%9E%90%2F%E5%88%86%E9%85%8D%E5%A4%B1%E8%B4%A5%7C%20HALT%0A%20%20%20%20C%20--%3E%7C%E6%88%90%E5%8A%9F%7C%20D%5B%22%E5%AF%B9%20initrd%5B0%20..%20size-256%5D%20%E8%AE%A1%E7%AE%97%20SHA-256%20-%3E%20pubkey_.hash%22%5D%0A%20%20%20%20D%20--%3E%20E%5B%22%E5%AF%B9%E5%B0%BE%E9%83%A8%20256%20%E5%AD%97%E8%8A%82%E7%AD%BE%E5%90%8D%E6%89%A7%E8%A1%8C%20RSA%20%E6%A8%A1%E5%B9%82%3A%20sig%5Ee%20mod%20n%22%5D%0A%20%20%20%20E%20--%3E%20F%5B%22%E6%A0%A1%E9%AA%8C%200x01%20%7C%7C%200xFF*173%20%7C%7C%200x00%20%E6%A0%BC%E5%BC%8F%E4%B8%8E%20SHA-256%20%E6%91%98%E8%A6%81%22%5D%0A%20%20%20%20F%20--%3E%7C%E6%A0%A1%E9%AA%8C%E5%A4%B1%E8%B4%A5%7C%20HALT%0A%20%20%20%20F%20--%3E%7C%E6%A0%A1%E9%AA%8C%E9%80%9A%E8%BF%87%7C%20G%5B%22%E6%8F%90%E5%8F%96%2016B%20%E5%88%9D%E5%A7%8B%20Counter(v39)%20%E4%B8%8E%2032B%20AES%20Key(hash_1)%22%5D%0A%20%20%20%20G%20--%3E%20H%5B%22initrd_end%20-%3D%20256%EF%BC%8C%E6%B4%BE%E7%94%9F%E6%AD%A5%E9%95%BF%20v26%20(1..15)%22%5D%0A%20%20%20%20H%20--%3E%20I%5B%22%E8%87%AA%E5%AE%9A%E4%B9%89%E6%AD%A5%E9%95%BF%20AES-256-CTR%20%E5%8E%9F%E5%9C%B0%E8%A7%A3%E5%AF%86%20initrd%22%5D"></div>
+
 
 
 
@@ -513,6 +514,12 @@
 
     
 <script src="/js/content-fold.js"></script>
+
+    
+<script src="/js/mermaid-render.js"></script>
+
+    
+<script src="/js/math-render.js"></script>
 
     
 <script src="/js/post-navigation.js"></script>

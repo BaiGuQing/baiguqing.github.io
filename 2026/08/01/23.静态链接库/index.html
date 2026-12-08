@@ -533,7 +533,7 @@
 <h2 id="4-编译并链接"><a href="#4-编译并链接" class="headerlink" title="4. 编译并链接"></a>4. 编译并链接</h2><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># Linux / macOS（gcc）</span></span><br><span class="line">gcc main.c -I./include -L./lib -lmylib -o main</span><br><span class="line"></span><br><span class="line"><span class="comment"># Windows（gcc 同样适用；MSVC 则用 cl main.c mylib.lib）</span></span><br><span class="line">gcc main.c -I. mylib.lib -o main.exe</span><br></pre></td></tr></table></figure>
 
 <p>参数说明：</p>
-<table>
+<div class="md-table-wrap"><table>
 <thead>
 <tr>
 <th>参数</th>
@@ -541,18 +541,18 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><code>-I路径</code></td>
+<td class="cell-nowrap"><code>-I路径</code></td>
 <td>指定头文件搜索路径（<code>mylib.h</code> 所在目录）</td>
 </tr>
 <tr>
-<td><code>-L路径</code></td>
-<td>指定库文件搜索路径</td>
+<td class="cell-nowrap"><code>-L路径</code></td>
+<td class="cell-nowrap">指定库文件搜索路径</td>
 </tr>
 <tr>
-<td><code>-lmylib</code></td>
+<td class="cell-nowrap"><code>-lmylib</code></td>
 <td>链接库，规则：去掉 <code>lib</code> 前缀和 <code>.a</code> 后缀，即 <code>-l</code> + <code>libmylib.a</code> → <code>-lmylib</code></td>
 </tr>
-</tbody></table>
+</tbody></table></div>
 <p>如果库文件就在当前目录，也可以直接写文件名 <code>gcc main.c mylib.a -o main</code>，更直观。</p>
 <h1 id="缺点"><a href="#缺点" class="headerlink" title="缺点"></a>缺点</h1><ul>
 <li>使用静态链接生成的可执行文件体积比较大</li>
@@ -730,6 +730,12 @@
 
     
 <script src="/js/content-fold.js"></script>
+
+    
+<script src="/js/mermaid-render.js"></script>
+
+    
+<script src="/js/math-render.js"></script>
 
     
 <script src="/js/post-navigation.js"></script>

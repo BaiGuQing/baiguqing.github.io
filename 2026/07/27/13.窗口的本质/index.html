@@ -523,7 +523,7 @@
 <li>DC（设备上下文，Device Contexts）</li>
 <li>图形对象</li>
 </ol>
-<table>
+<div class="md-table-wrap"><table>
 <thead>
 <tr>
 <th>图形对象</th>
@@ -531,26 +531,26 @@
 </tr>
 </thead>
 <tbody><tr>
-<td>画笔（Pen）</td>
+<td class="cell-nowrap">画笔（Pen）</td>
 <td>影响线条，包括颜色、粗细、虚实、箭头形状等</td>
 </tr>
 <tr>
-<td>画刷（Brushes）</td>
+<td class="cell-nowrap">画刷（Brushes）</td>
 <td>影响对形状、区域等操作，如使用的颜色、是否有阴影等</td>
 </tr>
 <tr>
-<td>字体（Fonts）</td>
-<td>影响文字输出的字体</td>
+<td class="cell-nowrap">字体（Fonts）</td>
+<td class="cell-nowrap">影响文字输出的字体</td>
 </tr>
 <tr>
-<td>位图（Bitmaps）</td>
+<td class="cell-nowrap">位图（Bitmaps）</td>
 <td>影响位图创建、位图操作和保存等</td>
 </tr>
 <tr>
 <td></td>
 <td></td>
 </tr>
-</tbody></table>
+</tbody></table></div>
 <figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;handleapi.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;windef.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;windows.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;wingdi.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">(<span class="type">int</span> argc, <span class="type">char</span> *argv[])</span> &#123;</span><br><span class="line">    HWND hwnd;</span><br><span class="line">    HDC hdc;</span><br><span class="line">    HPEN hpen;</span><br><span class="line">    <span class="comment">//设备对象</span></span><br><span class="line">    hwnd = (HWND)<span class="literal">NULL</span>;</span><br><span class="line">    <span class="comment">//获取设备对象上下文</span></span><br><span class="line">    hdc = GetDC(hwnd);</span><br><span class="line"></span><br><span class="line">    <span class="comment">//创建画笔,设置线条属性</span></span><br><span class="line">    hpen = CreatePen(PS_SOLID, <span class="number">5</span>, RGB(<span class="number">0xFF</span>, <span class="number">00</span>, <span class="number">00</span>));</span><br><span class="line"></span><br><span class="line">    <span class="comment">//关联</span></span><br><span class="line">    SelectObject(hdc, hpen);</span><br><span class="line"></span><br><span class="line">    <span class="comment">//开始画</span></span><br><span class="line">    LineTo(hdc,<span class="number">400</span>,<span class="number">400</span>);</span><br><span class="line">    getchar();</span><br><span class="line">    ReleaseDC(hwnd, hdc);</span><br><span class="line">    DeleteObject(hpen);</span><br><span class="line">	<span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br></pre></td></tr></table></figure>
   </div>
 
@@ -723,6 +723,12 @@
 
     
 <script src="/js/content-fold.js"></script>
+
+    
+<script src="/js/mermaid-render.js"></script>
+
+    
+<script src="/js/math-render.js"></script>
 
     
 <script src="/js/post-navigation.js"></script>

@@ -517,7 +517,7 @@
     <h1 id="什么是进程？"><a href="#什么是进程？" class="headerlink" title="什么是进程？"></a>什么是进程？</h1><ul>
 <li>进程是提供程序所需的资源，如：数据、代码等等</li>
 </ul>
-<h1 id="进程内存空间的地址划分"><a href="#进程内存空间的地址划分" class="headerlink" title="进程内存空间的地址划分"></a>进程内存空间的地址划分</h1><table>
+<h1 id="进程内存空间的地址划分"><a href="#进程内存空间的地址划分" class="headerlink" title="进程内存空间的地址划分"></a>进程内存空间的地址划分</h1><div class="md-table-wrap"><table>
 <thead>
 <tr>
 <th>分区</th>
@@ -525,22 +525,22 @@
 </tr>
 </thead>
 <tbody><tr>
-<td>空指针赋值区</td>
+<td class="cell-nowrap">空指针赋值区</td>
 <td>0x00000000-0x00000FFFF</td>
 </tr>
 <tr>
-<td>用户模式区</td>
+<td class="cell-nowrap">用户模式区</td>
 <td>0x00010000-0x7FFEFFFFF</td>
 </tr>
 <tr>
-<td>64KB禁入区</td>
+<td class="cell-nowrap">64KB禁入区</td>
 <td>0x7FFF0000-0x7FFFFFFFF</td>
 </tr>
 <tr>
-<td>内核</td>
+<td class="cell-nowrap">内核</td>
 <td>0x80000000-FFFFFFFFFFF</td>
 </tr>
-</tbody></table>
+</tbody></table></div>
 <h1 id="进程的创建过程"><a href="#进程的创建过程" class="headerlink" title="进程的创建过程"></a>进程的创建过程</h1><ul>
 <li>任何进程都是别的进程创建的：CreateProcess()</li>
 <li>过程<ul>
@@ -728,6 +728,12 @@
 
     
 <script src="/js/content-fold.js"></script>
+
+    
+<script src="/js/mermaid-render.js"></script>
+
+    
+<script src="/js/math-render.js"></script>
 
     
 <script src="/js/post-navigation.js"></script>

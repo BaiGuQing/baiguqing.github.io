@@ -499,7 +499,7 @@
 
   <div class="content">
     <h1 id="虚拟内存与物理内存的关系"><a href="#虚拟内存与物理内存的关系" class="headerlink" title="虚拟内存与物理内存的关系"></a>虚拟内存与物理内存的关系</h1><p><img src="/Images/202607292020.png" alt="截图 202607292020" loading="lazy" decoding="async" width="1034" height="419"></p>
-<h1 id="进程内存（虚拟内存）空间的地址划分"><a href="#进程内存（虚拟内存）空间的地址划分" class="headerlink" title="进程内存（虚拟内存）空间的地址划分"></a>进程内存（虚拟内存）空间的地址划分</h1><table>
+<h1 id="进程内存（虚拟内存）空间的地址划分"><a href="#进程内存（虚拟内存）空间的地址划分" class="headerlink" title="进程内存（虚拟内存）空间的地址划分"></a>进程内存（虚拟内存）空间的地址划分</h1><div class="md-table-wrap"><table>
 <thead>
 <tr>
 <th>分区</th>
@@ -507,22 +507,22 @@
 </tr>
 </thead>
 <tbody><tr>
-<td>空指针赋值区</td>
+<td class="cell-nowrap">空指针赋值区</td>
 <td>0x00000000-0x00000FFFF</td>
 </tr>
 <tr>
-<td>用户模式区</td>
+<td class="cell-nowrap">用户模式区</td>
 <td>0x00010000-0x7FFEFFFFF</td>
 </tr>
 <tr>
-<td>64KB禁入区</td>
+<td class="cell-nowrap">64KB禁入区</td>
 <td>0x7FFF0000-0x7FFFFFFFF</td>
 </tr>
 <tr>
-<td>内核</td>
+<td class="cell-nowrap">内核</td>
 <td>0x80000000-FFFFFFFFFFF</td>
 </tr>
-</tbody></table>
+</tbody></table></div>
 <h1 id="物理内存"><a href="#物理内存" class="headerlink" title="物理内存"></a>物理内存</h1><ul>
 <li>可供使用的物理内存<ul>
 <li>MmNumberOfPhysicalPages * 4 &#x3D; 物理内存</li>
@@ -698,6 +698,12 @@
 
     
 <script src="/js/content-fold.js"></script>
+
+    
+<script src="/js/mermaid-render.js"></script>
+
+    
+<script src="/js/math-render.js"></script>
 
     
 <script src="/js/post-navigation.js"></script>

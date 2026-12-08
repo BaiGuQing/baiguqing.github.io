@@ -217,7 +217,7 @@
       
       <span class="meta-item word-stats" title="正文字数与预计阅读时长">
         <i class="bi bi-clock" aria-hidden="true"></i>
-        <span>8.9k 字 · 约 25 分钟</span>
+        <span>8.8k 字 · 约 25 分钟</span>
       </span>
       
       
@@ -297,7 +297,7 @@
 <li>可重定位文件（<code>ET_REL</code> ）：这种类型的 ELF 文件是编译器生成的目标文件，通常用于将多个目标文件链接到一个可执行文件或共享库中。该类型文件后缀名为 <code>.o</code> ，静态链接库（<code>.a</code> ）也可以归为这一类。</li>
 <li>核心转储文件（<code>ET_CORE</code> ）：这种类型的 ELF 文件是操作系统在程序崩溃或发生错误时生成的核心转储文件，用于调试和分析程序崩溃的原因。<br>ELF 文件结构及相关常数被定义在 <code>/usr/include/elf.h</code> 里，因为 ELF 文件在各种平台下都通用，ELF文件有 32 位版本和 64 位版本。32 位版本与 64 位版本的 ELF 文件的格式基本是一样的（部分结构体为了优化对齐后大小调整了成员的顺序），只不过有些成员的大小不一样。<br><code>elf.h</code> 使用 typedef 定义了一套自己的变量体系：</li>
 </ul>
-<table>
+<div class="md-table-wrap"><table>
 <thead>
 <tr>
 <th>自定义类型</th>
@@ -307,64 +307,64 @@
 </tr>
 </thead>
 <tbody><tr>
-<td>Elf32_Addr</td>
-<td>32 位版本程序地址</td>
-<td>uint32_t</td>
-<td>4</td>
+<td class="cell-nowrap">Elf32_Addr</td>
+<td class="cell-nowrap">32 位版本程序地址</td>
+<td class="cell-nowrap">uint32_t</td>
+<td class="cell-nowrap">4</td>
 </tr>
 <tr>
-<td>Elf32_Half</td>
+<td class="cell-nowrap">Elf32_Half</td>
 <td>32 位版本的无符号短整型</td>
-<td>uint16_t</td>
-<td>2</td>
+<td class="cell-nowrap">uint16_t</td>
+<td class="cell-nowrap">2</td>
 </tr>
 <tr>
-<td>Elf32_Off</td>
-<td>32 位版本的偏移地址</td>
-<td>uint32_t</td>
-<td>4</td>
+<td class="cell-nowrap">Elf32_Off</td>
+<td class="cell-nowrap">32 位版本的偏移地址</td>
+<td class="cell-nowrap">uint32_t</td>
+<td class="cell-nowrap">4</td>
 </tr>
 <tr>
-<td>Elf32_Sword</td>
-<td>32 位版本有符号整型</td>
-<td>uint32_t</td>
-<td>4</td>
+<td class="cell-nowrap">Elf32_Sword</td>
+<td class="cell-nowrap">32 位版本有符号整型</td>
+<td class="cell-nowrap">uint32_t</td>
+<td class="cell-nowrap">4</td>
 </tr>
 <tr>
-<td>Elf32_Word</td>
-<td>32 位版本无符号整型</td>
-<td>int32_t</td>
-<td>4</td>
+<td class="cell-nowrap">Elf32_Word</td>
+<td class="cell-nowrap">32 位版本无符号整型</td>
+<td class="cell-nowrap">int32_t</td>
+<td class="cell-nowrap">4</td>
 </tr>
 <tr>
-<td>Elf64_Addr</td>
-<td>64 位版本程序地址</td>
-<td>uint64_t</td>
-<td>8</td>
+<td class="cell-nowrap">Elf64_Addr</td>
+<td class="cell-nowrap">64 位版本程序地址</td>
+<td class="cell-nowrap">uint64_t</td>
+<td class="cell-nowrap">8</td>
 </tr>
 <tr>
-<td>Elf64_Half</td>
+<td class="cell-nowrap">Elf64_Half</td>
 <td>64 位版本的无符号短整型</td>
-<td>uint16_t</td>
-<td>2</td>
+<td class="cell-nowrap">uint16_t</td>
+<td class="cell-nowrap">2</td>
 </tr>
 <tr>
-<td>Elf64_Off</td>
-<td>64 位版本的偏移地址</td>
-<td>uint64_t</td>
-<td>8</td>
+<td class="cell-nowrap">Elf64_Off</td>
+<td class="cell-nowrap">64 位版本的偏移地址</td>
+<td class="cell-nowrap">uint64_t</td>
+<td class="cell-nowrap">8</td>
 </tr>
 <tr>
-<td>Elf64_Sword</td>
-<td>64 位版本有符号整型</td>
-<td>uint32_t</td>
-<td>4</td>
+<td class="cell-nowrap">Elf64_Sword</td>
+<td class="cell-nowrap">64 位版本有符号整型</td>
+<td class="cell-nowrap">uint32_t</td>
+<td class="cell-nowrap">4</td>
 </tr>
 <tr>
-<td>Elf64_Word</td>
-<td>64 位版本无符号整型</td>
-<td>int32_t</td>
-<td>4</td>
+<td class="cell-nowrap">Elf64_Word</td>
+<td class="cell-nowrap">64 位版本无符号整型</td>
+<td class="cell-nowrap">int32_t</td>
+<td class="cell-nowrap">4</td>
 </tr>
 <tr>
 <td>ELF 主要管理结构为文件头，程序头表（可重定位文件没有）和节表，其他部分有一个个节组成，多个属性相同的节构成一个段。对于节的介绍这里按照静态链接相关和动态链接相关分别介绍。</td>
@@ -372,7 +372,7 @@
 <td></td>
 <td></td>
 </tr>
-</tbody></table>
+</tbody></table></div>
 <h2 id="文件头"><a href="#文件头" class="headerlink" title="文件头"></a>文件头</h2><p>我们这里以 32 位版本的文件头结构 <code>Elf32_Ehdr</code> 作为例子来描述，它的定义如下：</p>
 <figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">/* The ELF file header.  This appears at the start of every ELF file.  */</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> EI_NIDENT (16)</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">typedef</span> <span class="class"><span class="keyword">struct</span></span></span><br><span class="line"><span class="class">&#123;</span></span><br><span class="line">  <span class="type">unsigned</span> <span class="type">char</span> e_ident[EI_NIDENT]; <span class="comment">/* Magic number and other info */</span></span><br><span class="line">  Elf32_Half    e_type;         <span class="comment">/* Object file type */</span></span><br><span class="line">  Elf32_Half    e_machine;      <span class="comment">/* Architecture */</span></span><br><span class="line">  Elf32_Word    e_version;      <span class="comment">/* Object file version */</span></span><br><span class="line">  Elf32_Addr    e_entry;        <span class="comment">/* Entry point virtual address */</span></span><br><span class="line">  Elf32_Off e_phoff;        <span class="comment">/* Program header table file offset */</span></span><br><span class="line">  Elf32_Off e_shoff;        <span class="comment">/* Section header table file offset */</span></span><br><span class="line">  Elf32_Word    e_flags;        <span class="comment">/* Processor-specific flags */</span></span><br><span class="line">  Elf32_Half    e_ehsize;       <span class="comment">/* ELF header size in bytes */</span></span><br><span class="line">  Elf32_Half    e_phentsize;        <span class="comment">/* Program header table entry size */</span></span><br><span class="line">  Elf32_Half    e_phnum;        <span class="comment">/* Program header table entry count */</span></span><br><span class="line">  Elf32_Half    e_shentsize;        <span class="comment">/* Section header table entry size */</span></span><br><span class="line">  Elf32_Half    e_shnum;        <span class="comment">/* Section header table entry count */</span></span><br><span class="line">  Elf32_Half    e_shstrndx;     <span class="comment">/* Section header string table index */</span></span><br><span class="line">&#125; Elf32_Ehdr;</span><br></pre></td></tr></table></figure>
 <ul>
@@ -401,7 +401,7 @@
 <li><code>p_filesz</code> ：段在文件中的大小。</li>
 <li><code>p_memsz</code> ：段在内存中的大小。</li>
 <li><code>p_flags</code> ：段的标志，例如可读、可写、可执行等。</li>
-<li><code>p_align</code> ：段在文件和内存中的对齐方式。段的的加载地址要能被 $2^{p_align}$ 整除。</li>
+<li><code>p_align</code> ：段在文件和内存中的对齐方式。段的的加载地址要能被 <span class="math-inline" data-math-block data-math-display="false" data-math-source="2%5E%7Bp_align%7D"></span> 整除。</li>
 </ul>
 <h2 id="节表"><a href="#节表" class="headerlink" title="节表"></a>节表</h2><p>ELF文件里面定义一个固定长度的 <code>Elf*_Shdr</code> 结构体数组用来存放<strong>节</strong>相关信息，与 PE 文件的节表相似。</p>
 <p>在 ELF 文件中，<strong>段</strong>（Segment）和<strong>节</strong>（Section）是两个不同的概念，它们在文件结构中具有不同的作用和目的。</p>
@@ -436,7 +436,7 @@
 </li>
 <li><p><code>sh_info</code> ：附加信息，具体含义依赖于节的类型。</p>
 </li>
-<li><p><code>sh_addralign</code> ：表示节的地址对齐要求，指定了节在内存中的对齐方式。即 <code>sh_addr</code> 需要满足 $sh_addr$ $mod$ $2^{sh_addralign} &#x3D; 0$ 。如果 <code>sh_addralign</code> 为 0 或 1 表示该段没有对齐要求。</p>
+<li><p><code>sh_addralign</code> ：表示节的地址对齐要求，指定了节在内存中的对齐方式。即 <code>sh_addr</code> 需要满足 <span class="math-inline" data-math-block data-math-display="false" data-math-source="sh_addr"></span> <span class="math-inline" data-math-block data-math-display="false" data-math-source="mod"></span> <span class="math-inline" data-math-block data-math-display="false" data-math-source="2%5E%7Bsh_addralign%7D%20%3D%200"></span> 。如果 <code>sh_addralign</code> 为 0 或 1 表示该段没有对齐要求。</p>
 </li>
 <li><p><code>sh_entsize</code> <strong>：表示节中每个项的大小，如果该字段为 0 说明节中不包含固定大小的项。</strong><br>ELF 中常见的节如下：</p>
 </li>
@@ -720,6 +720,12 @@
 
     
 <script src="/js/content-fold.js"></script>
+
+    
+<script src="/js/mermaid-render.js"></script>
+
+    
+<script src="/js/math-render.js"></script>
 
     
 <script src="/js/post-navigation.js"></script>

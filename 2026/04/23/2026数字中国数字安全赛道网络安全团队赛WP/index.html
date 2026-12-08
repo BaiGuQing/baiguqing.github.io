@@ -578,7 +578,7 @@
 
 <p>用 IDA Pro 打开 core dump，设置基址为 <code>0x55C62414E000</code>。</p>
 <h3 id="0x01-定位主逻辑"><a href="#0x01-定位主逻辑" class="headerlink" title="0x01 定位主逻辑"></a>0x01 定位主逻辑</h3><p>Core dump 中有很多 libc 函数，真正的程序代码在 <code>0x55C62414F000</code> 附近。从 <code>survey_binary</code> 可以看到几个关键函数都在这个区域。</p>
-<h4 id="函数清单"><a href="#函数清单" class="headerlink" title="函数清单"></a>函数清单</h4><table>
+<h4 id="函数清单"><a href="#函数清单" class="headerlink" title="函数清单"></a>函数清单</h4><div class="md-table-wrap"><table>
 <thead>
 <tr>
 <th>地址</th>
@@ -587,11 +587,11 @@
 </thead>
 <tbody><tr>
 <td><code>0x55C62414F2C9</code></td>
-<td>XOR 循环</td>
+<td class="cell-nowrap">XOR 循环</td>
 </tr>
 <tr>
 <td><code>0x55C62414F31A</code></td>
-<td><strong>初始化函数</strong>（解密数据）</td>
+<td class="cell-nowrap"><strong>初始化函数</strong>（解密数据）</td>
 </tr>
 <tr>
 <td><code>0x55C62414F370</code></td>
@@ -607,13 +607,13 @@
 </tr>
 <tr>
 <td><code>0x55C62414F86C</code></td>
-<td>主验证逻辑</td>
+<td class="cell-nowrap">主验证逻辑</td>
 </tr>
 <tr>
 <td><code>0x55C62414F786</code></td>
 <td>成功回调（写 flag 到 &#x2F;tmp）</td>
 </tr>
-</tbody></table>
+</tbody></table></div>
 <h3 id="0x02-初始化函数-—-XOR-解密"><a href="#0x02-初始化函数-—-XOR-解密" class="headerlink" title="0x02 初始化函数 — XOR 解密"></a>0x02 初始化函数 — XOR 解密</h3><p>首先吸引注意的是 <code>sub_55C62414F31A</code>，它调用了三次同一个 XOR 函数：</p>
 <figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">__int64 <span class="title function_">sub_55C62414F31A</span><span class="params">()</span></span><br><span class="line">&#123;</span><br><span class="line">  sub_55C62414F2C9(byte_55C624152040, <span class="number">64</span>, <span class="number">66</span>);    <span class="comment">// 字母表 XOR 0x42</span></span><br><span class="line">  sub_55C62414F2C9(&amp;unk_55C6241520A0, <span class="number">53</span>, <span class="number">36</span>);    <span class="comment">// 期望串 XOR 0x24</span></span><br><span class="line">  <span class="keyword">return</span> sub_55C62414F2C9(&amp;qword_55C624152020, <span class="number">14</span>, <span class="number">86</span>); <span class="comment">// 密钥 XOR 0x56</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
@@ -865,6 +865,12 @@
 
     
 <script src="/js/content-fold.js"></script>
+
+    
+<script src="/js/mermaid-render.js"></script>
+
+    
+<script src="/js/math-render.js"></script>
 
     
 <script src="/js/post-navigation.js"></script>
