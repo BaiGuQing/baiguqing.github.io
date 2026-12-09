@@ -1270,6 +1270,13 @@ body[data-color-scheme=dark] .highlight .deletion {
 .post-list.archives {
   margin-top: 8px;
 }
+.post-list {
+  /* Avoid triggering hover shadows, mix-blend-mode, and 3D tilt on cards
+     gliding underneath a stationary cursor during fast scrolling. */
+}
+.post-list.is-scrolling .post-list-item {
+  pointer-events: none;
+}
 
 .post-list-item {
   --mx: 50%;
@@ -1281,8 +1288,6 @@ body[data-color-scheme=dark] .highlight .deletion {
   isolation: isolate;
   margin: 0;
   border-radius: calc(var(--radius-large) + 4px);
-  content-visibility: auto;
-  contain-intrinsic-size: auto 260px;
 }
 .post-list-item .post-card-link {
   position: relative;
@@ -1297,8 +1302,6 @@ body[data-color-scheme=dark] .highlight .deletion {
   box-shadow: var(--shadow-md);
   backdrop-filter: blur(14px) saturate(140%);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
-  transform: perspective(1200px) rotateX(var(--rx)) rotateY(var(--ry)) translate3d(0, var(--lift), 0);
-  transform-style: preserve-3d;
   transition: transform 0.55s var(--post-card-ease), border-color 0.45s ease, box-shadow 0.55s var(--post-card-ease), background 0.45s ease;
 }
 .post-list-item .post-card-glow,
@@ -1346,6 +1349,7 @@ body[data-color-scheme=dark] .highlight .deletion {
   --lift: -10px;
 }
 .post-list-item:hover .post-card-link, .post-list-item:focus-within .post-card-link {
+  transform: perspective(1200px) rotateX(var(--rx)) rotateY(var(--ry)) translate3d(0, var(--lift), 0);
   border-color: rgba(var(--color-accent-rgb), 0.42);
   box-shadow: var(--shadow-lg), 0 24px 60px rgba(0, 0, 0, 0.14), 0 0 0 1px rgba(var(--color-accent-rgb), 0.08), var(--glow-accent-strong);
 }
@@ -1608,12 +1612,12 @@ body[data-color-scheme=dark] .highlight .deletion {
 }
 .scroll-reveal {
   opacity: 0;
-  transform: perspective(1200px) translateY(72px) rotateX(6deg) scale(0.85);
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translate3d(0, 28px, 0);
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .scroll-reveal.scroll-reveal-show {
   opacity: 1;
-  transform: perspective(1200px) translateY(0) rotateX(0) scale(1);
+  transform: none;
 }
 
 @view-transition {
@@ -1630,19 +1634,17 @@ body[data-color-scheme=dark] .highlight .deletion {
 @keyframes view-transition-fade-in {
   from {
     opacity: 0;
-    transform: translateY(8px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 ::view-transition-old(root) {
-  animation: 0.16s cubic-bezier(0.4, 0, 1, 1) forwards view-transition-fade-out;
+  animation: 0.14s ease-out forwards view-transition-fade-out;
 }
 
 ::view-transition-new(root) {
-  animation: 0.26s cubic-bezier(0.16, 1, 0.3, 1) 0.03s both view-transition-fade-in;
+  animation: 0.16s ease-out both view-transition-fade-in;
 }
 
 body {
@@ -1694,7 +1696,6 @@ button {
   background: var(--color-background-secondary);
   border: 1px solid var(--color-border-secondary);
   color: var(--color-text-primary);
-  backdrop-filter: blur(12px);
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 .button:hover,
@@ -1715,8 +1716,8 @@ button:hover {
     transform: translateY(0) scale(1);
   }
 }
-.container {
-  animation: pageLoadFade 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+.container:not(.home-container) {
+  animation: pageLoadFade 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 ::-webkit-scrollbar {

@@ -456,6 +456,8 @@
     )
   }
 
+  let lastRingOffset = -1
+
   const updateScrollProgress = () => {
     progressTicking = false
     const scrollTop = window.scrollY || document.documentElement.scrollTop || 0
@@ -465,8 +467,11 @@
       progressFill.style.transform = `scaleX(${ratio.toFixed(4)})`
     }
     if (ringCircle) {
-      const offset = circumference * (1 - ratio)
-      ringCircle.style.strokeDashoffset = offset.toFixed(2)
+      const offset = Math.round(circumference * (1 - ratio))
+      if (offset !== lastRingOffset) {
+        lastRingOffset = offset
+        ringCircle.style.strokeDashoffset = String(offset)
+      }
     }
     backTopBtn.classList.toggle('is-hidden', scrollTop < 320)
   }

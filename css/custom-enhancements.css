@@ -48,7 +48,6 @@ button {
   background: var(--color-background-secondary);
   border: 1px solid var(--color-border-secondary);
   color: var(--color-text-primary);
-  backdrop-filter: blur(12px);
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 .button:hover,
@@ -69,8 +68,8 @@ button:hover {
     transform: translateY(0) scale(1);
   }
 }
-.container {
-  animation: pageLoadFade 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+.container:not(.home-container) {
+  animation: pageLoadFade 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 ::-webkit-scrollbar {

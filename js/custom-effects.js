@@ -144,7 +144,8 @@
     function resize() {
       width = window.innerWidth;
       height = window.innerHeight;
-      pixelRatio = window.devicePixelRatio || 1;
+      // Cap particle canvas DPR at 1.25 so 2K@150% scaling doesn't allocate a 4K 33MB texture.
+      pixelRatio = Math.min(window.devicePixelRatio || 1, 1.25);
       canvas.width = Math.round(width * pixelRatio);
       canvas.height = Math.round(height * pixelRatio);
       ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
@@ -227,8 +228,18 @@
 
     window.addEventListener('scroll', function () {
       isScrolling = true;
+      if (particlesAnimFrame) {
+        cancelAnimationFrame(particlesAnimFrame);
+        particlesAnimFrame = null;
+      }
       if (scrollIdleTimer) clearTimeout(scrollIdleTimer);
-      scrollIdleTimer = setTimeout(function () { isScrolling = false; }, 160);
+      scrollIdleTimer = setTimeout(function () {
+        isScrolling = false;
+        lastFrameTs = 0;
+        if (window.themeParticlesEnabled && !document.hidden && !particlesAnimFrame) {
+          particlesAnimFrame = requestAnimationFrame(animateParticles);
+        }
+      }, 220);
     }, { passive: true });
 
     function animateParticles(ts) {
@@ -435,6 +446,24 @@
     const cards = document.querySelectorAll('[data-post-card]');
     if (!cards.length) return;
 
+    // Suppress hover shadows, mix-blend-mode, and 3D tilt while scrolling past
+    // cards under a stationary cursor (scoped to .post-list only, never <body>).
+    const postLists = Array.from(document.querySelectorAll('.post-list'));
+    let listScrolling = false;
+    let listScrollTimer = null;
+    window.addEventListener('scroll', () => {
+      if (!listScrolling) {
+        listScrolling = true;
+        postLists.forEach(list => list.classList.add('is-scrolling'));
+      }
+      if (listScrollTimer) clearTimeout(listScrollTimer);
+      listScrollTimer = setTimeout(() => {
+        listScrolling = false;
+        postLists.forEach(list => list.classList.remove('is-scrolling'));
+        listScrollTimer = null;
+      }, 120);
+    }, { passive: true });
+
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const canTilt = !prefersReducedMotion && window.matchMedia('(pointer: fine)').matches;
 
@@ -479,11 +508,13 @@
       }
 
       card.addEventListener('pointerenter', () => {
+        if (listScrolling) return;
         hovering = true;
         ensureFrame();
       });
 
       card.addEventListener('pointermove', event => {
+        if (listScrolling) return;
         const rect = card.getBoundingClientRect();
         if (!rect.width || !rect.height) return;
         const px = (event.clientX - rect.left) / rect.width;
@@ -539,27 +570,15 @@
     reveal.style.pointerEvents = 'none';
     if (feed) {
       feed.classList.add('home-container--under-hero');
-      feed.style.opacity = '0';
-      feed.style.visibility = 'hidden';
-      feed.style.pointerEvents = 'none';
-      feed.style.filter = 'none';
-      feed.style.transform = 'none';
     }
 
     const MAX_TRAVEL = 112; // percent — enough overshoot to clear both panels
-    const FOLLOW_RATE = 12; // exponential response; about 95% settled in 250ms
-    const MAX_FRAME_SECONDS = 1 / 20;
     const SETTLE_EPSILON = 0.0002;
-    let raf = 0;
-    let renderedProgress = 0;
+    let pendingRaf = 0;
     let lastAppliedOpen = -1;
-    let lastFrameTime = 0;
-    let running = true;
-    let scrubbing = false;
     let lastLeft = null;
     let lastRight = null;
-    let lastFeedOpacity = null;
-    let lastFeedVisible = null;
+    let lastHeroDone = null;
     let lastFeedInteractive = null;
 
     function clamp01(v) {
@@ -567,25 +586,16 @@
     }
 
     function easeScroll(t) {
-      // Spatial easing shapes the runway; temporal damping below absorbs wheel steps.
       return t * t * (3 - 2 * t);
     }
 
-    function dampProgress(current, target, frameSeconds) {
-      const response = 1 - Math.exp(-FOLLOW_RATE * frameSeconds);
-      return current + (target - current) * response;
-    }
-
     function scrollY() {
-      // Prefer Lenis virtual scroll value when present
       if (window.lenis && typeof window.lenis.scroll === 'number') {
         return window.lenis.scroll;
       }
       return window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
     }
 
-    // Runway length is layout-dependent but stable between resizes; reading
-    // offsetHeight every frame forced a synchronous layout per frame.
     let pinDistance = 0;
 
     function measurePin() {
@@ -603,11 +613,6 @@
       if (Math.abs(open - lastAppliedOpen) < SETTLE_EPSILON) return;
       lastAppliedOpen = open;
 
-      // Inline transforms on the panels themselves: a custom property set on
-      // .hero-reveal is inherited and forces a style recalc of the whole hero
-      // subtree every frame (~6ms at 2K). A transform change only dirties the
-      // panel it belongs to, and target values are cached so identical frames
-      // never touch the CSSOM.
       const dist = open * MAX_TRAVEL;
       const l = (-dist).toFixed(2) + '%';
       const r = dist.toFixed(2) + '%';
@@ -620,140 +625,58 @@
         lastRight = r;
       }
 
-      // Promote the big layers only while the gesture is actually moving;
-      // holding them permanently starves the compositor on 2K+ screens.
-      const nowScrubbing = open > 0.001 && open < 0.999;
-      if (nowScrubbing !== scrubbing) {
-        scrubbing = nowScrubbing;
-        reveal.classList.toggle('hero-reveal--scrubbing', scrubbing);
-        if (feed) feed.classList.toggle('home-container--scrubbing', scrubbing);
+      // Release both 2K clip-path layers as soon as the doors clear the screen.
+      const heroDone = open >= 0.999;
+      if (heroDone !== lastHeroDone) {
+        lastHeroDone = heroDone;
+        hero.style.visibility = heroDone ? 'hidden' : '';
+        reveal.classList.toggle('hero-reveal--done', heroDone);
       }
 
       if (feed) {
-        // Reveal through opacity only. Filtering this large container every frame
-        // adds compositor work and makes wheel-driven motion visibly uneven.
-        // open 0    → hidden
-        // open 0.05 → faint peek in the gap
-        // open 0.45 → readable
-        // open 0.67 → solid
-        let feedOpacity = 0;
-        if (open > 0.05) {
-          const t = clamp01((open - 0.05) / 0.62);
-          feedOpacity = 1 - Math.pow(1 - t, 1.45);
-        }
-
-        // 1% opacity steps are invisible but cut the per-frame write rate to
-        // roughly the number of visible levels in the curve.
-        const quantized = Math.round(feedOpacity * 100) / 100;
-        if (quantized !== lastFeedOpacity) {
-          feed.style.opacity = quantized.toFixed(2);
-          lastFeedOpacity = quantized;
-
-          const visible = quantized >= 0.01;
-          if (visible !== lastFeedVisible) {
-            feed.style.visibility = visible ? 'visible' : 'hidden';
-            lastFeedVisible = visible;
-          }
-
-          const interactive = quantized >= 0.18;
-          if (interactive !== lastFeedInteractive) {
-            feed.style.pointerEvents = interactive ? 'auto' : 'none';
-            lastFeedInteractive = interactive;
-          }
+        const interactive = open >= 0.14;
+        if (interactive !== lastFeedInteractive) {
+          lastFeedInteractive = interactive;
+          feed.style.pointerEvents = interactive ? 'auto' : 'none';
         }
       }
+    }
 
+    function flush() {
+      pendingRaf = 0;
+      apply(readProgress());
+    }
+
+    function schedule() {
+      if (!pendingRaf) {
+        pendingRaf = requestAnimationFrame(flush);
+      }
     }
 
     function syncToScroll() {
       measurePin();
-      renderedProgress = readProgress();
       lastAppliedOpen = -1;
-      lastFrameTime = 0;
-      apply(renderedProgress);
+      apply(readProgress());
     }
 
-    let inView = true;
-
-    function frame(timestamp) {
-      if (!running || !inView) {
-        raf = 0;
-        return;
+    let lenisBound = false;
+    function bindLenis() {
+      if (!lenisBound && window.lenis && typeof window.lenis.on === 'function') {
+        lenisBound = true;
+        window.lenis.on('scroll', flush);
       }
-      const targetProgress = readProgress();
-      const frameSeconds = lastFrameTime
-        ? Math.min(Math.max((timestamp - lastFrameTime) / 1000, 0), MAX_FRAME_SECONDS)
-        : 1 / 60;
-      lastFrameTime = timestamp;
-      renderedProgress = dampProgress(renderedProgress, targetProgress, frameSeconds);
-      const settled = Math.abs(targetProgress - renderedProgress) < SETTLE_EPSILON;
-      if (settled) {
-        renderedProgress = targetProgress;
-      }
-      apply(renderedProgress);
-      if (settled) {
-        raf = 0;
-        lastFrameTime = 0;
-        return;
-      }
-      raf = requestAnimationFrame(frame);
     }
 
-    function wake() {
-      if (!inView) return;
-      if (raf) return;
-      lastFrameTime = 0;
-      running = true;
-      raf = requestAnimationFrame(frame);
-    }
-
-    function start() {
-      inView = true;
-      const targetProgress = readProgress();
-      if (Math.abs(targetProgress - renderedProgress) > 0.5) {
-        renderedProgress = targetProgress;
-        lastAppliedOpen = -1;
-        apply(renderedProgress);
-      }
-      wake();
-    }
-
-    function stop() {
-      inView = false;
-      running = false;
-      if (raf) {
-        cancelAnimationFrame(raf);
-        raf = 0;
-      }
-      lastFrameTime = 0;
-    }
-
-    window.addEventListener('scroll', wake, { passive: true });
-    window.addEventListener('wheel', wake, { passive: true });
-    window.addEventListener('touchmove', wake, { passive: true });
-
-    // Pause when hero runway is far off-screen to save CPU
-    if (typeof IntersectionObserver === 'function') {
-      const io = new IntersectionObserver(function (entries) {
-        if (entries[0] && entries[0].isIntersecting) start();
-        else {
-          // one last apply so end state is correct, then stop
-          syncToScroll();
-          stop();
-        }
-      }, { rootMargin: '20% 0px' });
-      io.observe(reveal);
-    }
-
-    window.addEventListener('resize', function () {
-      syncToScroll();
-    }, { passive: true });
+    // Drive directly from Lenis on the exact same rAF tick (zero 1-frame lag & zero
+    // double-damping), with rAF-throttled passive native scroll fallback.
+    bindLenis();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', syncToScroll, { passive: true });
 
     syncToScroll();
-    start();
     window.addEventListener('load', function () {
+      bindLenis();
       syncToScroll();
-      start();
     }, { once: true });
   }
 
