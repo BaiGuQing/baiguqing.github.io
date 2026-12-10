@@ -1,9 +1,0 @@
-.scroll-reveal {
-  opacity: 0;
-  transform: translate3d(0, 28px, 0);
-  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.scroll-reveal.scroll-reveal-show {
-  opacity: 1;
-  transform: none;
-}

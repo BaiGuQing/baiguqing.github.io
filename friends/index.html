@@ -1,84 +1,26 @@
 <!DOCTYPE html>
 <html lang="zh-cn">
-  <head prefix="og: https://ogp.me/ns#">
+  <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
   
-  <title>友情链接 - GuQing&#39;s Blog</title>
-  
-    <link rel="shortcut icon" href="/favicon.png">
-  
-  
-
+  <title>友情链接 · GuQing&#39;s Blog</title>
   <meta name="description" content="都是大肘子">
-<meta property="og:type" content="website">
-<meta property="og:title" content="友情链接">
-<meta property="og:url" content="https://baiguqing.github.io/friends/index.html">
-<meta property="og:site_name" content="GuQing&#39;s Blog">
-<meta property="og:description" content="都是大肘子">
-<meta property="og:locale" content="zh_CN">
-<meta property="article:published_time" content="2026-10-07T10:23:35.285Z">
-<meta property="article:modified_time" content="2026-10-07T10:23:35.285Z">
-<meta property="article:author" content="GuQing">
-<meta property="article:tag" content="CTF,Reverse,Note">
-<meta name="twitter:card" content="summary">
-
-  <link rel="preconnect" href="https://rsms.me/" crossorigin>
-  <link rel="stylesheet" href="https://rsms.me/inter/inter.css" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://rsms.me/inter/inter.css"></noscript>
   
-  
-  
-<link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
-
+  <link rel="shortcut icon" href="/favicon.png">
   
 
-  
-<link rel="stylesheet" href="/css/core.css">
-
-  
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/paper.css">
   
   
-<link rel="stylesheet" href="/css/toc.css">
-
+  <link rel="stylesheet" href="/css/pages.css">
   
-  
-  
-  
-  
-<link rel="stylesheet" href="/css/post.css">
-
-  
-  
-  
-  
-  
-  
-<link rel="stylesheet" href="/css/search.css">
-
-  
-  
-  
-  
-<link rel="stylesheet" href="/css/friend-links.css">
-
-  <script defer src="/js/friend-links.js"></script>
-  
-  
-  
-  
-  
-  <script defer src="/vendor/lenis-1.3.26/lenis.min.js"></script>
-  
-<link rel="stylesheet" href="/vendor/lenis-1.3.26/lenis.css">
-
-  <script defer src="/js/smooth-scroll.js"></script>
   
 
   <script type="speculationrules">
     {
-      "prerender": [
+      "prefetch": [
         {
           "where": {
             "and": [
@@ -89,170 +31,95 @@
           },
           "eagerness": "moderate"
         }
-      ],
-      "prefetch": [
-        {
-          "where": {
-            "and": [
-              { "href_matches": "/*" },
-              { "not": { "selector_matches": "[target=_blank], [download]" } }
-            ]
-          },
-          "eagerness": "conservative"
-        }
       ]
     }
   </script>
-
-  
-
-  
-<script src="/js/head.js"></script>
-
-
-  
-
-  
 <meta name="generator" content="Hexo 8.1.1"></head>
 
-  <body
-    data-color-scheme="auto"
-    data-uppercase-categories="true"
-    
-    data-config-root="/"
-    
-    data-toc="true"
-    data-toc-max-depth="6"
-    
-    
-    
-    data-scroll-reveal-disappear="false"
-    data-scroll-reveal-query=".scroll-reveal, .post-list-item, .card, .friend-grid-item, .friend-apply, .content p img, .content li img, .content figure img, .content .block-large img"
-    
-    data-particle-frame-rate="unlimited"
-    data-code-max-lines="20"
-    data-nav-blur-gradient="false"
-    data-corner-squircle="true"
-  >
-    
-<script src="/js/body-top.js"></script>
-
-    <canvas id="site-particles" class="site-particles" aria-hidden="true"></canvas>
+  <body data-color-scheme="auto" data-config-root="/" data-toc="true" data-toc-max-depth="6" data-code-max-lines="20">
+    <script>
+      (function () {
+        var s = localStorage.getItem('color-scheme') || document.body.dataset.colorScheme || 'auto';
+        document.body.dataset.colorScheme = s;
+      })();
+    </script>
     <a href="#main-content" id="skip-to-content">跳至主要内容</a>
     
+<header class="site-header" id="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="/">
+      <img class="site-brand-avatar" src="/avatar.jpg" alt width="26" height="26" loading="eager" decoding="async">
+      <span>GuQing&#39;s Blog</span>
+    </a>
 
+    <nav class="site-nav" id="site-nav" aria-label="主导航">
+      
+      
+      <a class="site-nav-link" href="/">首页</a>
+      
+      
+      <a class="site-nav-link" href="/archives">归档</a>
+      
+      
+      <a class="site-nav-link" href="/tree">关系树</a>
+      
+      
+      <a class="site-nav-link" href="/categories">分类</a>
+      
+      
+      <a class="site-nav-link" href="/tags">标签</a>
+      
+      
+      <a class="site-nav-link is-active" href="/friends" aria-current="page">友链</a>
+      
+      
+      <a class="site-nav-link" href="/About-Me">关于</a>
+      
+    </nav>
 
-<nav id="theme-nav" aria-label="主导航">
-  <div class="inner">
-    <a class="title" href="/">GuQing&#39;s Blog</a>
-    <button type="button" class="nav-arrow" id="theme-nav-toggle" aria-label="切换导航菜单" aria-expanded="false" aria-controls="theme-nav-items"></button>
-    <div class="nav-items" id="theme-nav-items">
-      <a class="nav-item nav-item-home" href="/" style="--index: 0">主页</a>
-
+    <div class="site-actions">
       
-      
-      
-      
-      <a class="nav-item" href="/About-Me" style="--index: 1">关于我</a>
-      
-      
-      
-      
-      <a class="nav-item is-active" href="/friends" style="--index: 2" aria-current="page">友链</a>
-      
-      
-      
-      
-      <a class="nav-item" href="/archives" style="--index: 3">归档</a>
-      
-      
-      
-      
-      <a class="nav-item" href="/tree" style="--index: 4">关系树</a>
-      
-      
-      
-      
-      <a class="nav-item" href="/tags" style="--index: 5">标签</a>
-      
-      
-      
-      
-      <a class="nav-item" href="/categories" style="--index: 6">分类</a>
-      
-      
-      
-      
-      <a class="nav-item is-icon nav-search-trigger" href="/search" style="--index: 7" data-search-modal-trigger title="搜索文章 (Ctrl+K)" aria-label="搜索文章 (快捷键 Ctrl+K)"><i class="bi bi-search"></i><kbd class="nav-search-kbd" aria-hidden="true">⌘K</kbd></a>
-      
+      <button type="button" class="icon-btn search-trigger" data-search-modal-trigger aria-label="搜索文章 (Ctrl+K)" title="搜索文章 (Ctrl+K)">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <kbd>⌘K</kbd>
+      </button>
       
 
-      
-      <div class="nav-controls" style="--index: 8">
-        <div class="nav-item is-control color-scheme-toggle" role="radiogroup" aria-label="颜色模式">
-          <label title="浅色模式">
-            <input type="radio" name="nav-color-scheme" value="light" aria-label="浅色模式">
-            <span><i class="bi bi-sun" aria-hidden="true"></i></span>
-          </label>
-          <label title="深色模式">
-            <input type="radio" name="nav-color-scheme" value="dark" aria-label="深色模式">
-            <span><i class="bi bi-moon-stars" aria-hidden="true"></i></span>
-          </label>
-          <label title="跟随系统">
-            <input type="radio" name="nav-color-scheme" value="auto" aria-label="跟随系统">
-            <span><i class="bi bi-circle-half" aria-hidden="true"></i></span>
-          </label>
-        </div>
-        <button type="button" class="nav-item is-control" id="theme-particle-toggle" aria-label="切换背景粒子效果" aria-pressed="true" title="切换背景粒子效果">
-          <i class="bi bi-stars" aria-hidden="true"></i>
-        </button>
-      </div>
-      
+      <button type="button" class="icon-btn" id="theme-scheme-btn" aria-label="切换明暗主题" title="切换浅色 / 深色 / 跟随系统">
+        <i class="bi bi-circle-half" id="theme-scheme-icon" aria-hidden="true"></i>
+      </button>
+
+      <button type="button" class="icon-btn nav-menu-btn" id="nav-menu-btn" aria-label="展开导航菜单" aria-expanded="false" aria-controls="site-nav">
+        <i class="bi bi-list" aria-hidden="true"></i>
+      </button>
     </div>
   </div>
-</nav>
+</header>
+
 
     <main id="main-content" tabindex="-1">
       
 
-<div>
-  <div class="meta friend-meta">
-    <div class="date">FRIENDS</div>
-    <h1 class="title">友情链接</h1>
-  </div>
-</div>
+<header class="page-header">
+  <p class="page-kicker">FRIENDS</p>
+  <h1 class="page-title">友情链接</h1>
+  <p class="page-lead">都是大肘子</p>
+</header>
 
-<div class="container friend-links">
-  <p class="friend-lead">都是大肘子</p>
-
+<div class="friends-page">
   
   <ul class="friend-grid" role="list">
     
-    <li class="friend-grid-item">
+    <li>
       
-      <a
-        class="friend-card"
-        href="https://baiguqing.github.io"
-        target="_blank"
-        rel="noopener noreferrer"
-        title="GuQing&#39;s Blog · baiguqing.github.io"
-      >
+      <a class="friend-card" href="https://baiguqing.github.io" target="_blank" rel="noopener noreferrer">
       
         <span class="friend-avatar" aria-hidden="true">
-          <span class="friend-avatar-fallback">G</span>
+          <span>G</span>
           
-          <img
-            class="friend-avatar-img is-site-icon"
-            src="https://baiguqing.github.io/favicon.png"
-            data-fallbacks="https://baiguqing.github.io/favicon.ico|https://baiguqing.github.io/apple-touch-icon.png"
-            alt=""
-            loading="lazy"
-            decoding="async"
-            referrerpolicy="no-referrer"
-          >
+          <img class="friend-avatar-img" src="/avatar.jpg" data-fallbacks="https://baiguqing.github.io/favicon.png|https://baiguqing.github.io/favicon.ico|https://baiguqing.github.io/apple-touch-icon.png" alt loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="400">
           
         </span>
-
         <span class="friend-body">
           <span class="friend-name">GuQing&#39;s Blog</span>
           
@@ -262,40 +129,19 @@
           <span class="friend-host">baiguqing.github.io</span>
           
         </span>
-
-        
-        <i class="bi bi-box-arrow-up-right friend-jump" aria-hidden="true"></i>
-        
-      
       </a>
-      
     </li>
     
-    <li class="friend-grid-item">
+    <li>
       
-      <a
-        class="friend-card"
-        href="https://blog.g3ng4r.top/"
-        target="_blank"
-        rel="noopener noreferrer"
-        title="G3ng4r · blog.g3ng4r.top"
-      >
+      <a class="friend-card" href="https://blog.g3ng4r.top/" target="_blank" rel="noopener noreferrer">
       
         <span class="friend-avatar" aria-hidden="true">
-          <span class="friend-avatar-fallback">G</span>
+          <span>G</span>
           
-          <img
-            class="friend-avatar-img is-site-icon"
-            src="https://blog.g3ng4r.top/img/logo.png"
-            data-fallbacks="https://blog.g3ng4r.top/favicon.ico|https://blog.g3ng4r.top/apple-touch-icon.png|https://blog.g3ng4r.top/favicon.png"
-            alt=""
-            loading="lazy"
-            decoding="async"
-            referrerpolicy="no-referrer"
-          >
+          <img class="friend-avatar-img is-site-icon" src="https://blog.g3ng4r.top/img/logo.png" data-fallbacks="https://blog.g3ng4r.top/favicon.ico|https://blog.g3ng4r.top/apple-touch-icon.png|https://blog.g3ng4r.top/favicon.png" alt loading="lazy" decoding="async" referrerpolicy="no-referrer">
           
         </span>
-
         <span class="friend-body">
           <span class="friend-name">G3ng4r</span>
           
@@ -305,40 +151,19 @@
           <span class="friend-host">blog.g3ng4r.top</span>
           
         </span>
-
-        
-        <i class="bi bi-box-arrow-up-right friend-jump" aria-hidden="true"></i>
-        
-      
       </a>
-      
     </li>
     
-    <li class="friend-grid-item">
+    <li>
       
-      <a
-        class="friend-card"
-        href="https://gcgeekzone.xyz/"
-        target="_blank"
-        rel="noopener noreferrer"
-        title="B14ckL0tus · gcgeekzone.xyz"
-      >
+      <a class="friend-card" href="https://gcgeekzone.xyz/" target="_blank" rel="noopener noreferrer">
       
         <span class="friend-avatar" aria-hidden="true">
-          <span class="friend-avatar-fallback">B</span>
+          <span>B</span>
           
-          <img
-            class="friend-avatar-img is-site-icon"
-            src="https://gcgeekzone.xyz/favicon.ico"
-            data-fallbacks="https://gcgeekzone.xyz/apple-touch-icon.png|https://gcgeekzone.xyz/favicon.png"
-            alt=""
-            loading="lazy"
-            decoding="async"
-            referrerpolicy="no-referrer"
-          >
+          <img class="friend-avatar-img is-site-icon" src="https://gcgeekzone.xyz/favicon.ico" data-fallbacks="https://gcgeekzone.xyz/apple-touch-icon.png|https://gcgeekzone.xyz/favicon.png" alt loading="lazy" decoding="async" referrerpolicy="no-referrer">
           
         </span>
-
         <span class="friend-body">
           <span class="friend-name">B14ckL0tus</span>
           
@@ -348,40 +173,19 @@
           <span class="friend-host">gcgeekzone.xyz</span>
           
         </span>
-
-        
-        <i class="bi bi-box-arrow-up-right friend-jump" aria-hidden="true"></i>
-        
-      
       </a>
-      
     </li>
     
-    <li class="friend-grid-item">
+    <li>
       
-      <a
-        class="friend-card"
-        href="https://ddanggui.top/"
-        target="_blank"
-        rel="noopener noreferrer"
-        title="Ddanggui · ddanggui.top"
-      >
+      <a class="friend-card" href="https://ddanggui.top/" target="_blank" rel="noopener noreferrer">
       
         <span class="friend-avatar" aria-hidden="true">
-          <span class="friend-avatar-fallback">D</span>
+          <span>D</span>
           
-          <img
-            class="friend-avatar-img is-site-icon"
-            src="https://ddanggui.top/img/avatar.png"
-            data-fallbacks="https://ddanggui.top/favicon.ico|https://ddanggui.top/apple-touch-icon.png|https://ddanggui.top/favicon.png"
-            alt=""
-            loading="lazy"
-            decoding="async"
-            referrerpolicy="no-referrer"
-          >
+          <img class="friend-avatar-img is-site-icon" src="https://ddanggui.top/img/avatar.png" data-fallbacks="https://ddanggui.top/favicon.ico|https://ddanggui.top/apple-touch-icon.png|https://ddanggui.top/favicon.png" alt loading="lazy" decoding="async" referrerpolicy="no-referrer">
           
         </span>
-
         <span class="friend-body">
           <span class="friend-name">Ddanggui</span>
           
@@ -391,40 +195,19 @@
           <span class="friend-host">ddanggui.top</span>
           
         </span>
-
-        
-        <i class="bi bi-box-arrow-up-right friend-jump" aria-hidden="true"></i>
-        
-      
       </a>
-      
     </li>
     
-    <li class="friend-grid-item">
+    <li>
       
-      <a
-        class="friend-card"
-        href="https://blog.nowcoder.net/eddy0324"
-        target="_blank"
-        rel="noopener noreferrer"
-        title="Eddy_R · blog.nowcoder.net"
-      >
+      <a class="friend-card" href="https://blog.nowcoder.net/eddy0324" target="_blank" rel="noopener noreferrer">
       
         <span class="friend-avatar" aria-hidden="true">
-          <span class="friend-avatar-fallback">E</span>
+          <span>E</span>
           
-          <img
-            class="friend-avatar-img is-site-icon"
-            src="https://blog.nowcoder.net/favicon.ico"
-            data-fallbacks="https://blog.nowcoder.net/apple-touch-icon.png|https://blog.nowcoder.net/favicon.png"
-            alt=""
-            loading="lazy"
-            decoding="async"
-            referrerpolicy="no-referrer"
-          >
+          <img class="friend-avatar-img is-site-icon" src="https://blog.nowcoder.net/favicon.ico" data-fallbacks="https://blog.nowcoder.net/apple-touch-icon.png|https://blog.nowcoder.net/favicon.png" alt loading="lazy" decoding="async" referrerpolicy="no-referrer">
           
         </span>
-
         <span class="friend-body">
           <span class="friend-name">Eddy_R</span>
           
@@ -434,40 +217,19 @@
           <span class="friend-host">blog.nowcoder.net</span>
           
         </span>
-
-        
-        <i class="bi bi-box-arrow-up-right friend-jump" aria-hidden="true"></i>
-        
-      
       </a>
-      
     </li>
     
-    <li class="friend-grid-item">
+    <li>
       
-      <a
-        class="friend-card"
-        href="https://blog.csdn.net/2501_93871563?spm=1000.2115.3001.5343"
-        target="_blank"
-        rel="noopener noreferrer"
-        title="粲 · blog.csdn.net"
-      >
+      <a class="friend-card" href="https://blog.csdn.net/2501_93871563?spm=1000.2115.3001.5343" target="_blank" rel="noopener noreferrer">
       
         <span class="friend-avatar" aria-hidden="true">
-          <span class="friend-avatar-fallback">粲</span>
+          <span>粲</span>
           
-          <img
-            class="friend-avatar-img is-site-icon"
-            src="https://g.csdnimg.cn/static/logo/favicon32.ico"
-            data-fallbacks="https://blog.csdn.net/favicon.ico|https://blog.csdn.net/apple-touch-icon.png|https://blog.csdn.net/favicon.png"
-            alt=""
-            loading="lazy"
-            decoding="async"
-            referrerpolicy="no-referrer"
-          >
+          <img class="friend-avatar-img is-site-icon" src="https://g.csdnimg.cn/static/logo/favicon32.ico" data-fallbacks="https://blog.csdn.net/favicon.ico|https://blog.csdn.net/apple-touch-icon.png|https://blog.csdn.net/favicon.png" alt loading="lazy" decoding="async" referrerpolicy="no-referrer">
           
         </span>
-
         <span class="friend-body">
           <span class="friend-name">粲</span>
           
@@ -477,40 +239,19 @@
           <span class="friend-host">blog.csdn.net</span>
           
         </span>
-
-        
-        <i class="bi bi-box-arrow-up-right friend-jump" aria-hidden="true"></i>
-        
-      
       </a>
-      
     </li>
     
-    <li class="friend-grid-item">
+    <li>
       
-      <a
-        class="friend-card"
-        href="https://ksenrii.github.io/"
-        target="_blank"
-        rel="noopener noreferrer"
-        title="ksenr · ksenrii.github.io"
-      >
+      <a class="friend-card" href="https://ksenrii.github.io/" target="_blank" rel="noopener noreferrer">
       
         <span class="friend-avatar" aria-hidden="true">
-          <span class="friend-avatar-fallback">k</span>
+          <span>k</span>
           
-          <img
-            class="friend-avatar-img is-site-icon"
-            src="https://ksenrii.github.io/images/to.png"
-            data-fallbacks="https://ksenrii.github.io/favicon.ico|https://ksenrii.github.io/apple-touch-icon.png|https://ksenrii.github.io/favicon.png"
-            alt=""
-            loading="lazy"
-            decoding="async"
-            referrerpolicy="no-referrer"
-          >
+          <img class="friend-avatar-img is-site-icon" src="https://ksenrii.github.io/images/to.png" data-fallbacks="https://ksenrii.github.io/favicon.ico|https://ksenrii.github.io/apple-touch-icon.png|https://ksenrii.github.io/favicon.png" alt loading="lazy" decoding="async" referrerpolicy="no-referrer">
           
         </span>
-
         <span class="friend-body">
           <span class="friend-name">ksenr</span>
           
@@ -520,23 +261,14 @@
           <span class="friend-host">ksenrii.github.io</span>
           
         </span>
-
-        
-        <i class="bi bi-box-arrow-up-right friend-jump" aria-hidden="true"></i>
-        
-      
       </a>
-      
     </li>
     
   </ul>
   
 
   <section class="friend-apply">
-    <p class="friend-apply-title">
-      <i class="bi bi-link-45deg" aria-hidden="true"></i>
-      <span>加个友链呗~</span>
-    </p>
+    <p class="friend-apply-title"><i class="bi bi-link-45deg" aria-hidden="true"></i><span>加个友链呗~</span></p>
     <p class="friend-apply-desc">欢迎志同道合的朋友交换友链 ^-^</p>
     
     <ul class="friend-apply-list">
@@ -549,62 +281,36 @@
 </div>
 
     </main>
+
     <footer class="site-footer" data-pagefind-ignore>
   <div class="site-footer-inner">
-    <div class="site-footer-brand">
-      <span class="site-footer-copy">&copy; 2026 GuQing</span>
+    <div class="site-footer-meta">
+      <span>&copy; 2026 GuQing</span>
+      <span aria-hidden="true">·</span>
       
-      <span class="site-footer-dot" aria-hidden="true">·</span>
-      <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer" class="site-footer-link">CC BY-NC 4.0</a>
+      <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>
       
     </div>
 
-    <div class="site-footer-nav" role="navigation" aria-label="页脚链接">
-      <a href="/archives" class="site-footer-link">归档</a>
-      <a href="/friends" class="site-footer-link">友链</a>
-      <a href="/About-Me" class="site-footer-link">关于</a>
-      <a href="https://hexo.io/" target="_blank" rel="noopener noreferrer" class="site-footer-link">Hexo</a>
+    <div class="site-footer-links" role="navigation" aria-label="页脚链接">
+      <a href="/archives">归档</a>
+      <a href="/tree">关系树</a>
+      <a href="/friends">友链</a>
+      <a href="/About-Me">关于</a>
     </div>
   </div>
 </footer>
 
 
-    
-<script src="/js/main.js"></script>
-
-
-    
-
-    
-
-    
-
+    <script src="/js/paper.js"></script>
     
     
-<script src="/js/scroll-reveal.js"></script>
-
     
-
-    
-
-    
-
-    
-
-    
-<script src="/js/custom-effects.js"></script>
-
-
-    
-
-    
-
+    <script src="/js/friend-links.js"></script>
     
     
-<script src="/js/search-modal.js"></script>
-
     
-
+    <script src="/js/search-modal.js"></script>
     
   </body>
 </html>

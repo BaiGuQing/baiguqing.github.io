@@ -1,81 +1,26 @@
 <!DOCTYPE html>
 <html lang="zh-cn">
-  <head prefix="og: https://ogp.me/ns#">
+  <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
   
-  <title>分类: Notes - GuQing&#39;s Blog</title>
-  
-    <link rel="shortcut icon" href="/favicon.png">
-  
-  
-
+  <title>分类: Notes · GuQing&#39;s Blog</title>
   <meta name="description" content="欢迎来到我的Blog，嘿嘿😄">
-<meta property="og:type" content="website">
-<meta property="og:title" content="GuQing&#39;s Blog">
-<meta property="og:url" content="https://baiguqing.github.io/categories/Notes/sort/date-asc/page/4/index.html">
-<meta property="og:site_name" content="GuQing&#39;s Blog">
-<meta property="og:description" content="欢迎来到我的Blog，嘿嘿😄">
-<meta property="og:locale" content="zh_CN">
-<meta property="article:author" content="GuQing">
-<meta property="article:tag" content="CTF,Reverse,Note">
-<meta name="twitter:card" content="summary">
-
-  <link rel="preconnect" href="https://rsms.me/" crossorigin>
-  <link rel="stylesheet" href="https://rsms.me/inter/inter.css" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://rsms.me/inter/inter.css"></noscript>
   
-  
-  
-<link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
-
+  <link rel="shortcut icon" href="/favicon.png">
   
 
-  
-<link rel="stylesheet" href="/css/core.css">
-
-  
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/paper.css">
   
   
-<link rel="stylesheet" href="/css/toc.css">
-
+  <link rel="stylesheet" href="/css/pages.css">
   
-  
-  
-  
-  
-<link rel="stylesheet" href="/css/post.css">
-
-  
-  
-  
-  
-<link rel="stylesheet" href="/css/archive.css">
-
-  
-  
-  
-  
-<link rel="stylesheet" href="/css/search.css">
-
-  
-  
-  
-  
-  
-  
-  
-  <script defer src="/vendor/lenis-1.3.26/lenis.min.js"></script>
-  
-<link rel="stylesheet" href="/vendor/lenis-1.3.26/lenis.css">
-
-  <script defer src="/js/smooth-scroll.js"></script>
   
 
   <script type="speculationrules">
     {
-      "prerender": [
+      "prefetch": [
         {
           "where": {
             "and": [
@@ -86,134 +31,146 @@
           },
           "eagerness": "moderate"
         }
-      ],
-      "prefetch": [
-        {
-          "where": {
-            "and": [
-              { "href_matches": "/*" },
-              { "not": { "selector_matches": "[target=_blank], [download]" } }
-            ]
-          },
-          "eagerness": "conservative"
-        }
       ]
     }
   </script>
-
-  
-
-  
-<script src="/js/head.js"></script>
-
-
-  
-
-  
 <meta name="generator" content="Hexo 8.1.1"></head>
 
-  <body data-color-scheme="auto" data-uppercase-categories="true" data-config-root="/" data-toc="true" data-toc-max-depth="6" data-scroll-reveal-disappear="false" data-scroll-reveal-query=".scroll-reveal, .post-list-item, .card, .friend-grid-item, .friend-apply, .content p img, .content li img, .content figure img, .content .block-large img" data-particle-frame-rate="unlimited" data-code-max-lines="20" data-nav-blur-gradient="false" data-corner-squircle="true">
+  <body
+    data-color-scheme="auto"
+    data-config-root="/"
     
-<script src="/js/body-top.js"></script>
-
-    <canvas id="site-particles" class="site-particles" aria-hidden="true"></canvas>
+    data-toc="true"
+    data-toc-max-depth="6"
+    
+    data-code-max-lines="20"
+  >
+    <script>
+      (function () {
+        var s = localStorage.getItem('color-scheme') || document.body.dataset.colorScheme || 'auto';
+        document.body.dataset.colorScheme = s;
+      })();
+    </script>
     <a href="#main-content" id="skip-to-content">跳至主要内容</a>
     
+<header class="site-header" id="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="/">
+      <img class="site-brand-avatar" src="/avatar.jpg" alt="" width="26" height="26" loading="eager" decoding="async">
+      <span>GuQing&#39;s Blog</span>
+    </a>
 
+    <nav class="site-nav" id="site-nav" aria-label="主导航">
+      
+      
+      <a
+        class="site-nav-link"
+        href="/"
+        
+      >首页</a>
+      
+      
+      <a
+        class="site-nav-link"
+        href="/archives"
+        
+      >归档</a>
+      
+      
+      <a
+        class="site-nav-link"
+        href="/tree"
+        
+      >关系树</a>
+      
+      
+      <a
+        class="site-nav-link is-active"
+        href="/categories"
+        aria-current="page"
+      >分类</a>
+      
+      
+      <a
+        class="site-nav-link"
+        href="/tags"
+        
+      >标签</a>
+      
+      
+      <a
+        class="site-nav-link"
+        href="/friends"
+        
+      >友链</a>
+      
+      
+      <a
+        class="site-nav-link"
+        href="/About-Me"
+        
+      >关于</a>
+      
+    </nav>
 
-<nav id="theme-nav" aria-label="主导航">
-  <div class="inner">
-    <a class="title" href="/">GuQing&#39;s Blog</a>
-    <button type="button" class="nav-arrow" id="theme-nav-toggle" aria-label="切换导航菜单" aria-expanded="false" aria-controls="theme-nav-items"></button>
-    <div class="nav-items" id="theme-nav-items">
-      <a class="nav-item nav-item-home" href="/" style="--index: 0">主页</a>
-
+    <div class="site-actions">
       
-      
-      
-      
-      <a class="nav-item" href="/About-Me" style="--index: 1">关于我</a>
-      
-      
-      
-      
-      <a class="nav-item" href="/friends" style="--index: 2">友链</a>
-      
-      
-      
-      
-      <a class="nav-item" href="/archives" style="--index: 3">归档</a>
-      
-      
-      
-      
-      <a class="nav-item" href="/tree" style="--index: 4">关系树</a>
-      
-      
-      
-      
-      <a class="nav-item" href="/tags" style="--index: 5">标签</a>
-      
-      
-      
-      
-      <a class="nav-item is-active" href="/categories" style="--index: 6" aria-current="page">分类</a>
-      
-      
-      
-      
-      <a class="nav-item is-icon nav-search-trigger" href="/search" style="--index: 7" data-search-modal-trigger title="搜索文章 (Ctrl+K)" aria-label="搜索文章 (快捷键 Ctrl+K)"><i class="bi bi-search"></i><kbd class="nav-search-kbd" aria-hidden="true">⌘K</kbd></a>
-      
+      <button
+        type="button"
+        class="icon-btn search-trigger"
+        data-search-modal-trigger
+        aria-label="搜索文章 (Ctrl+K)"
+        title="搜索文章 (Ctrl+K)"
+      >
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <kbd>⌘K</kbd>
+      </button>
       
 
-      
-      <div class="nav-controls" style="--index: 8">
-        <div class="nav-item is-control color-scheme-toggle" role="radiogroup" aria-label="颜色模式">
-          <label title="浅色模式">
-            <input type="radio" name="nav-color-scheme" value="light" aria-label="浅色模式">
-            <span><i class="bi bi-sun" aria-hidden="true"></i></span>
-          </label>
-          <label title="深色模式">
-            <input type="radio" name="nav-color-scheme" value="dark" aria-label="深色模式">
-            <span><i class="bi bi-moon-stars" aria-hidden="true"></i></span>
-          </label>
-          <label title="跟随系统">
-            <input type="radio" name="nav-color-scheme" value="auto" aria-label="跟随系统">
-            <span><i class="bi bi-circle-half" aria-hidden="true"></i></span>
-          </label>
-        </div>
-        <button type="button" class="nav-item is-control" id="theme-particle-toggle" aria-label="切换背景粒子效果" aria-pressed="true" title="切换背景粒子效果">
-          <i class="bi bi-stars" aria-hidden="true"></i>
-        </button>
-      </div>
-      
+      <button
+        type="button"
+        class="icon-btn"
+        id="theme-scheme-btn"
+        aria-label="切换明暗主题"
+        title="切换浅色 / 深色 / 跟随系统"
+      >
+        <i class="bi bi-circle-half" id="theme-scheme-icon" aria-hidden="true"></i>
+      </button>
+
+      <button
+        type="button"
+        class="icon-btn nav-menu-btn"
+        id="nav-menu-btn"
+        aria-label="展开导航菜单"
+        aria-expanded="false"
+        aria-controls="site-nav"
+      >
+        <i class="bi bi-list" aria-hidden="true"></i>
+      </button>
     </div>
   </div>
-</nav>
+</header>
+
 
     <main id="main-content" tabindex="-1">
       
 
-<div>
-  <div class="meta archive-meta">
-    <div class="date">
-      分类
-      
-      
-    </div>
-
-    <h1 class="title">
-      Notes
-      
-      
-    </h1>
-  </div>
-</div>
+<header class="page-header">
+  <p class="page-kicker">
+    CATEGORY
+  </p>
+  <h1 class="page-title">
+    Notes
+    
+    
+  </h1>
+</header>
 
 
+<div class="archive-wrap">
   
-  <section class="container taxonomy-detail-sort" aria-labelledby="taxonomy-detail-sort-title">
-    <div class="taxonomy-detail-sort-copy">
+  <section class="taxonomy-detail-sort" aria-labelledby="taxonomy-detail-sort-title">
+    <div>
       <p class="taxonomy-detail-sort-kicker" id="taxonomy-detail-sort-title">
         <i class="bi bi-signpost-split" aria-hidden="true"></i>
         线路排序
@@ -221,955 +178,559 @@
       <p class="taxonomy-detail-sort-description">排序作用于当前分类或标签的全部文章，翻页后仍会延续同一顺序。</p>
     </div>
 
-    <div class="taxonomy-detail-sort-options" role="list" aria-label="排序">
+    <div class="taxonomy-detail-sort-options" role="list">
       
       
-      <a class="taxonomy-detail-sort-option" href="/categories/Notes/" role="listitem">
+      <a
+        class="taxonomy-detail-sort-option"
+        href="/categories/Notes/"
+        role="listitem"
+        
+      >
         <i class="bi bi-sort-down-alt" aria-hidden="true"></i>
         <span>最新优先</span>
-        
       </a>
       
       
-      <a class="taxonomy-detail-sort-option is-active" href="/categories/Notes/sort/date-asc/" role="listitem" aria-current="page">
+      <a
+        class="taxonomy-detail-sort-option is-active"
+        href="/categories/Notes/sort/date-asc/"
+        role="listitem"
+        aria-current="page"
+      >
         <i class="bi bi-sort-up" aria-hidden="true"></i>
         <span>最早优先</span>
-        
-        <i class="bi bi-check2 taxonomy-detail-sort-check" aria-hidden="true"></i>
-        <span class="sr-only">当前排序</span>
-        
       </a>
       
       
-      <a class="taxonomy-detail-sort-option" href="/categories/Notes/sort/title-asc/" role="listitem">
+      <a
+        class="taxonomy-detail-sort-option"
+        href="/categories/Notes/sort/title-asc/"
+        role="listitem"
+        
+      >
         <i class="bi bi-sort-alpha-down" aria-hidden="true"></i>
         <span>标题 A→Z</span>
-        
       </a>
       
       
-      <a class="taxonomy-detail-sort-option" href="/categories/Notes/sort/title-desc/" role="listitem">
+      <a
+        class="taxonomy-detail-sort-option"
+        href="/categories/Notes/sort/title-desc/"
+        role="listitem"
+        
+      >
         <i class="bi bi-sort-alpha-up-alt" aria-hidden="true"></i>
         <span>标题 Z→A</span>
-        
       </a>
       
     </div>
   </section>
   
 
-  <div class="container">
-    
-<div class="post-list archives">
+  
+<div class="post-list">
   
   
-  <article class="post-list-item scroll-reveal no-cover" data-post-card>
-    <a class="post-card-link" href="/2026/08/12/15.%E5%A0%86%E6%A0%88%E7%9B%B8%E5%85%B3%E6%8C%87%E4%BB%A4/?line=c%3ANotes&amp;sort=date-asc">
-      <span class="post-card-glow" aria-hidden="true"></span>
-      <span class="post-card-sheen" aria-hidden="true"></span>
+  <article class="post-entry">
+    <a class="post-entry-link" href="/2026/08/12/15.%E5%A0%86%E6%A0%88%E7%9B%B8%E5%85%B3%E6%8C%87%E4%BB%A4/?line=c%3ANotes&amp;sort=date-asc">
+      <div class="post-entry-head">
+        <h3 class="post-entry-title">15.堆栈相关指令</h3>
+        
+        <time class="post-entry-date" datetime="2026-08-12T00:00:00+08:00">
+          2026-08-12
+        </time>
+        
+      </div>
 
       
+      <p class="post-entry-excerpt">什么是堆栈 就是一块内存，操作系统在程序启动的时候已经分配好的，供程序执行时使用 和数据结构的堆栈无关 PUSH指令 POP指令</p>
+      
 
-      <div class="content">
-        <div class="content-top">
-          
-          <div class="categories text-uppercase">
-          
-            <span>Notes</span>
-          
-          </div>
-          
-
-          <div class="title">
-            15.堆栈相关指令
-          </div>
-
-          
-          <div class="excerpt">
-            什么是堆栈 就是一块内存，操作系统在程序启动的时候已经分配好的，供程序执行时使用 和数据结构的堆栈无关 PUSH指令 POP指令
-          </div>
-          
-        </div>
-
-        <div class="content-bottom">
-          <div class="meta-info">
-            
-            <time class="time" datetime="2026-08-12T00:00:00+08:00">
-              <i class="bi bi-calendar3" aria-hidden="true"></i>
-              2026-8-12
-            </time>
-            
-            <div class="stats">
-              <span class="stat-item">
-                <i class="bi bi-file-text icon" aria-hidden="true"></i>
-                <span class="sr-only">字数</span>
-                <span>60</span>
-              </span>
-            </div>
-          </div>
-
-          <span class="read-more">
-            <span>阅读全文</span>
-            <i class="bi bi-arrow-right" aria-hidden="true"></i>
-          </span>
-        </div>
+      <div class="post-entry-meta">
+        
+        <span class="post-pill post-pill--cat">Notes</span>
+        
+        
+        <span class="post-pill">#滴水基础_汇编</span>
+        
+        
+        <span class="post-entry-words">60 字</span>
+        
       </div>
     </a>
   </article>
   
   
-  <article class="post-list-item scroll-reveal no-cover" data-post-card>
-    <a class="post-card-link" href="/2026/08/12/16.%E4%BF%AE%E6%94%B9EIP%E7%9A%84%E6%8C%87%E4%BB%A4/?line=c%3ANotes&amp;sort=date-asc">
-      <span class="post-card-glow" aria-hidden="true"></span>
-      <span class="post-card-sheen" aria-hidden="true"></span>
+  <article class="post-entry">
+    <a class="post-entry-link" href="/2026/08/12/16.%E4%BF%AE%E6%94%B9EIP%E7%9A%84%E6%8C%87%E4%BB%A4/?line=c%3ANotes&amp;sort=date-asc">
+      <div class="post-entry-head">
+        <h3 class="post-entry-title">16.修改EIP的指令</h3>
+        
+        <time class="post-entry-date" datetime="2026-08-12T00:00:00+08:00">
+          2026-08-12
+        </time>
+        
+      </div>
 
       
+      <p class="post-entry-excerpt">JMP指令 本质 CALL指令 本质 修改EIP的同时，对堆栈有影响，会把CALL下面指令的地址压入栈中（也就是esp-4，把值压到栈顶） RET指令 本质 和CALL相反，把栈顶的值放到EIP，ESP加4</p>
+      
 
-      <div class="content">
-        <div class="content-top">
-          
-          <div class="categories text-uppercase">
-          
-            <span>Notes</span>
-          
-          </div>
-          
-
-          <div class="title">
-            16.修改EIP的指令
-          </div>
-
-          
-          <div class="excerpt">
-            JMP指令 本质 CALL指令 本质 修改EIP的同时，对堆栈有影响，会把CALL下面指令的地址压入栈中（也就是esp-4，把值压到栈顶） RET指令 本质 和CALL相反，把栈顶的值放到EIP，ESP加4
-          </div>
-          
-        </div>
-
-        <div class="content-bottom">
-          <div class="meta-info">
-            
-            <time class="time" datetime="2026-08-12T00:00:00+08:00">
-              <i class="bi bi-calendar3" aria-hidden="true"></i>
-              2026-8-12
-            </time>
-            
-            <div class="stats">
-              <span class="stat-item">
-                <i class="bi bi-file-text icon" aria-hidden="true"></i>
-                <span class="sr-only">字数</span>
-                <span>96</span>
-              </span>
-            </div>
-          </div>
-
-          <span class="read-more">
-            <span>阅读全文</span>
-            <i class="bi bi-arrow-right" aria-hidden="true"></i>
-          </span>
-        </div>
+      <div class="post-entry-meta">
+        
+        <span class="post-pill post-pill--cat">Notes</span>
+        
+        
+        <span class="post-pill">#滴水基础_汇编</span>
+        
+        
+        <span class="post-entry-words">96 字</span>
+        
       </div>
     </a>
   </article>
   
   
-  <article class="post-list-item scroll-reveal no-cover" data-post-card>
-    <a class="post-card-link" href="/2026/08/12/17.%E5%8F%8D%E8%B0%83%E8%AF%95%E4%B9%8BFake_F8/?line=c%3ANotes&amp;sort=date-asc">
-      <span class="post-card-glow" aria-hidden="true"></span>
-      <span class="post-card-sheen" aria-hidden="true"></span>
+  <article class="post-entry">
+    <a class="post-entry-link" href="/2026/08/12/17.%E5%8F%8D%E8%B0%83%E8%AF%95%E4%B9%8BFake_F8/?line=c%3ANotes&amp;sort=date-asc">
+      <div class="post-entry-head">
+        <h3 class="post-entry-title">17.反调试之Fake_F8</h3>
+        
+        <time class="post-entry-date" datetime="2026-08-12T00:00:00+08:00">
+          2026-08-12
+        </time>
+        
+      </div>
 
       
+      <p class="post-entry-excerpt">修改栈顶地址 f8就飞了</p>
+      
 
-      <div class="content">
-        <div class="content-top">
-          
-          <div class="categories text-uppercase">
-          
-            <span>Notes</span>
-          
-          </div>
-          
-
-          <div class="title">
-            17.反调试之Fake_F8
-          </div>
-
-          
-          <div class="excerpt">
-            修改栈顶地址 f8就飞了
-          </div>
-          
-        </div>
-
-        <div class="content-bottom">
-          <div class="meta-info">
-            
-            <time class="time" datetime="2026-08-12T00:00:00+08:00">
-              <i class="bi bi-calendar3" aria-hidden="true"></i>
-              2026-8-12
-            </time>
-            
-            <div class="stats">
-              <span class="stat-item">
-                <i class="bi bi-file-text icon" aria-hidden="true"></i>
-                <span class="sr-only">字数</span>
-                <span>11</span>
-              </span>
-            </div>
-          </div>
-
-          <span class="read-more">
-            <span>阅读全文</span>
-            <i class="bi bi-arrow-right" aria-hidden="true"></i>
-          </span>
-        </div>
+      <div class="post-entry-meta">
+        
+        <span class="post-pill post-pill--cat">Notes</span>
+        
+        
+        <span class="post-pill">#滴水基础_汇编</span>
+        
+        
+        <span class="post-entry-words">11 字</span>
+        
       </div>
     </a>
   </article>
   
   
-  <article class="post-list-item scroll-reveal no-cover" data-post-card>
-    <a class="post-card-link" href="/2026/08/12/18.%E6%B1%87%E7%BC%96%E7%9C%BC%E4%B8%AD%E7%9A%84%E5%87%BD%E6%95%B0/?line=c%3ANotes&amp;sort=date-asc">
-      <span class="post-card-glow" aria-hidden="true"></span>
-      <span class="post-card-sheen" aria-hidden="true"></span>
+  <article class="post-entry">
+    <a class="post-entry-link" href="/2026/08/12/18.%E6%B1%87%E7%BC%96%E7%9C%BC%E4%B8%AD%E7%9A%84%E5%87%BD%E6%95%B0/?line=c%3ANotes&amp;sort=date-asc">
+      <div class="post-entry-head">
+        <h3 class="post-entry-title">18.汇编眼中的函数</h3>
+        
+        <time class="post-entry-date" datetime="2026-08-12T00:00:00+08:00">
+          2026-08-12
+        </time>
+        
+      </div>
 
       
+      <p class="post-entry-excerpt">什么是函数 函数就是一系列指令的集合，为了完成某个会重复使用的特定功能 例子：向寄存器中赋值 如何执行一个函数 JMP CALL</p>
+      
 
-      <div class="content">
-        <div class="content-top">
-          
-          <div class="categories text-uppercase">
-          
-            <span>Notes</span>
-          
-          </div>
-          
-
-          <div class="title">
-            18.汇编眼中的函数
-          </div>
-
-          
-          <div class="excerpt">
-            什么是函数 函数就是一系列指令的集合，为了完成某个会重复使用的特定功能 例子：向寄存器中赋值 如何执行一个函数 JMP CALL
-          </div>
-          
-        </div>
-
-        <div class="content-bottom">
-          <div class="meta-info">
-            
-            <time class="time" datetime="2026-08-12T00:00:00+08:00">
-              <i class="bi bi-calendar3" aria-hidden="true"></i>
-              2026-8-12
-            </time>
-            
-            <div class="stats">
-              <span class="stat-item">
-                <i class="bi bi-file-text icon" aria-hidden="true"></i>
-                <span class="sr-only">字数</span>
-                <span>59</span>
-              </span>
-            </div>
-          </div>
-
-          <span class="read-more">
-            <span>阅读全文</span>
-            <i class="bi bi-arrow-right" aria-hidden="true"></i>
-          </span>
-        </div>
+      <div class="post-entry-meta">
+        
+        <span class="post-pill post-pill--cat">Notes</span>
+        
+        
+        <span class="post-pill">#滴水基础_汇编</span>
+        
+        
+        <span class="post-entry-words">59 字</span>
+        
       </div>
     </a>
   </article>
   
   
-  <article class="post-list-item scroll-reveal no-cover" data-post-card>
-    <a class="post-card-link" href="/2026/08/20/19.%E5%A0%86%E6%A0%88%E4%BC%A0%E5%8F%82_%E5%A0%86%E6%A0%88%E5%B9%B3%E8%A1%A1/?line=c%3ANotes&amp;sort=date-asc">
-      <span class="post-card-glow" aria-hidden="true"></span>
-      <span class="post-card-sheen" aria-hidden="true"></span>
+  <article class="post-entry">
+    <a class="post-entry-link" href="/2026/08/20/19.%E5%A0%86%E6%A0%88%E4%BC%A0%E5%8F%82_%E5%A0%86%E6%A0%88%E5%B9%B3%E8%A1%A1/?line=c%3ANotes&amp;sort=date-asc">
+      <div class="post-entry-head">
+        <h3 class="post-entry-title">19.堆栈传参_堆栈平衡</h3>
+        
+        <time class="post-entry-date" datetime="2026-08-20T00:00:00+08:00">
+          2026-08-20
+        </time>
+        
+      </div>
 
       
+      <p class="post-entry-excerpt">堆栈平衡 如果要返回父程序，则当我们在堆栈中进行堆栈的操作的时候，一定要保证在RET这条指令之前，ESP指向的是我们压入栈中的地址 如果通过堆栈传递参数了，那么在函数执行完毕后，要平衡参数导致的堆栈变化</p>
+      
 
-      <div class="content">
-        <div class="content-top">
-          
-          <div class="categories text-uppercase">
-          
-            <span>Notes</span>
-          
-          </div>
-          
-
-          <div class="title">
-            19.堆栈传参_堆栈平衡
-          </div>
-
-          
-          <div class="excerpt">
-            堆栈平衡 如果要返回父程序，则当我们在堆栈中进行堆栈的操作的时候，一定要保证在RET这条指令之前，ESP指向的是我们压入栈中的地址 如果通过堆栈传递参数了，那么在函数执行完毕后，要平衡参数导致的堆栈变化
-          </div>
-          
-        </div>
-
-        <div class="content-bottom">
-          <div class="meta-info">
-            
-            <time class="time" datetime="2026-08-20T00:00:00+08:00">
-              <i class="bi bi-calendar3" aria-hidden="true"></i>
-              2026-8-20
-            </time>
-            
-            <div class="stats">
-              <span class="stat-item">
-                <i class="bi bi-file-text icon" aria-hidden="true"></i>
-                <span class="sr-only">字数</span>
-                <span>99</span>
-              </span>
-            </div>
-          </div>
-
-          <span class="read-more">
-            <span>阅读全文</span>
-            <i class="bi bi-arrow-right" aria-hidden="true"></i>
-          </span>
-        </div>
+      <div class="post-entry-meta">
+        
+        <span class="post-pill post-pill--cat">Notes</span>
+        
+        
+        <span class="post-pill">#滴水基础_汇编</span>
+        
+        
+        <span class="post-entry-words">99 字</span>
+        
       </div>
     </a>
   </article>
   
   
-  <article class="post-list-item scroll-reveal no-cover" data-post-card>
-    <a class="post-card-link" href="/2026/08/20/20.%E4%BB%80%E4%B9%88%E6%98%AF%E5%A4%96%E6%8C%82/?line=c%3ANotes&amp;sort=date-asc">
-      <span class="post-card-glow" aria-hidden="true"></span>
-      <span class="post-card-sheen" aria-hidden="true"></span>
+  <article class="post-entry">
+    <a class="post-entry-link" href="/2026/08/20/20.%E4%BB%80%E4%B9%88%E6%98%AF%E5%A4%96%E6%8C%82/?line=c%3ANotes&amp;sort=date-asc">
+      <div class="post-entry-head">
+        <h3 class="post-entry-title">20.什么是外挂</h3>
+        
+        <time class="post-entry-date" datetime="2026-08-20T00:00:00+08:00">
+          2026-08-20
+        </time>
+        
+      </div>
 
       
+      <p class="post-entry-excerpt">修改内存</p>
+      
 
-      <div class="content">
-        <div class="content-top">
-          
-          <div class="categories text-uppercase">
-          
-            <span>Notes</span>
-          
-          </div>
-          
-
-          <div class="title">
-            20.什么是外挂
-          </div>
-
-          
-          <div class="excerpt">
-            修改内存
-          </div>
-          
-        </div>
-
-        <div class="content-bottom">
-          <div class="meta-info">
-            
-            <time class="time" datetime="2026-08-20T00:00:00+08:00">
-              <i class="bi bi-calendar3" aria-hidden="true"></i>
-              2026-8-20
-            </time>
-            
-            <div class="stats">
-              <span class="stat-item">
-                <i class="bi bi-file-text icon" aria-hidden="true"></i>
-                <span class="sr-only">字数</span>
-                <span>4</span>
-              </span>
-            </div>
-          </div>
-
-          <span class="read-more">
-            <span>阅读全文</span>
-            <i class="bi bi-arrow-right" aria-hidden="true"></i>
-          </span>
-        </div>
+      <div class="post-entry-meta">
+        
+        <span class="post-pill post-pill--cat">Notes</span>
+        
+        
+        <span class="post-pill">#滴水基础_汇编</span>
+        
+        
+        <span class="post-entry-words">4 字</span>
+        
       </div>
     </a>
   </article>
   
   
-  <article class="post-list-item scroll-reveal no-cover" data-post-card>
-    <a class="post-card-link" href="/2026/08/20/21.ESP%E5%AF%BB%E5%9D%80/?line=c%3ANotes&amp;sort=date-asc">
-      <span class="post-card-glow" aria-hidden="true"></span>
-      <span class="post-card-sheen" aria-hidden="true"></span>
+  <article class="post-entry">
+    <a class="post-entry-link" href="/2026/08/20/21.ESP%E5%AF%BB%E5%9D%80/?line=c%3ANotes&amp;sort=date-asc">
+      <div class="post-entry-head">
+        <h3 class="post-entry-title">21.ESP寻址</h3>
+        
+        <time class="post-entry-date" datetime="2026-08-20T00:00:00+08:00">
+          2026-08-20
+        </time>
+        
+      </div>
 
       
+      <p class="post-entry-excerpt">缺点：要平衡栈</p>
+      
 
-      <div class="content">
-        <div class="content-top">
-          
-          <div class="categories text-uppercase">
-          
-            <span>Notes</span>
-          
-          </div>
-          
-
-          <div class="title">
-            21.ESP寻址
-          </div>
-
-          
-          <div class="excerpt">
-            缺点：要平衡栈
-          </div>
-          
-        </div>
-
-        <div class="content-bottom">
-          <div class="meta-info">
-            
-            <time class="time" datetime="2026-08-20T00:00:00+08:00">
-              <i class="bi bi-calendar3" aria-hidden="true"></i>
-              2026-8-20
-            </time>
-            
-            <div class="stats">
-              <span class="stat-item">
-                <i class="bi bi-file-text icon" aria-hidden="true"></i>
-                <span class="sr-only">字数</span>
-                <span>7</span>
-              </span>
-            </div>
-          </div>
-
-          <span class="read-more">
-            <span>阅读全文</span>
-            <i class="bi bi-arrow-right" aria-hidden="true"></i>
-          </span>
-        </div>
+      <div class="post-entry-meta">
+        
+        <span class="post-pill post-pill--cat">Notes</span>
+        
+        
+        <span class="post-pill">#滴水基础_汇编</span>
+        
+        
+        <span class="post-entry-words">7 字</span>
+        
       </div>
     </a>
   </article>
   
   
-  <article class="post-list-item scroll-reveal no-cover" data-post-card>
-    <a class="post-card-link" href="/2026/08/20/22.EBP%E5%AF%BB%E5%9D%80/?line=c%3ANotes&amp;sort=date-asc">
-      <span class="post-card-glow" aria-hidden="true"></span>
-      <span class="post-card-sheen" aria-hidden="true"></span>
+  <article class="post-entry">
+    <a class="post-entry-link" href="/2026/08/20/22.EBP%E5%AF%BB%E5%9D%80/?line=c%3ANotes&amp;sort=date-asc">
+      <div class="post-entry-head">
+        <h3 class="post-entry-title">22.EBP寻址</h3>
+        
+        <time class="post-entry-date" datetime="2026-08-20T00:00:00+08:00">
+          2026-08-20
+        </time>
+        
+      </div>
 
       
 
-      <div class="content">
-        <div class="content-top">
-          
-          <div class="categories text-uppercase">
-          
-            <span>Notes</span>
-          
-          </div>
-          
-
-          <div class="title">
-            22.EBP寻址
-          </div>
-
-          
-        </div>
-
-        <div class="content-bottom">
-          <div class="meta-info">
-            
-            <time class="time" datetime="2026-08-20T00:00:00+08:00">
-              <i class="bi bi-calendar3" aria-hidden="true"></i>
-              2026-8-20
-            </time>
-            
-            <div class="stats">
-              <span class="stat-item">
-                <i class="bi bi-file-text icon" aria-hidden="true"></i>
-                <span class="sr-only">字数</span>
-                <span>0</span>
-              </span>
-            </div>
-          </div>
-
-          <span class="read-more">
-            <span>阅读全文</span>
-            <i class="bi bi-arrow-right" aria-hidden="true"></i>
-          </span>
-        </div>
+      <div class="post-entry-meta">
+        
+        <span class="post-pill post-pill--cat">Notes</span>
+        
+        
+        <span class="post-pill">#滴水基础_汇编</span>
+        
+        
       </div>
     </a>
   </article>
   
   
-  <article class="post-list-item scroll-reveal no-cover" data-post-card>
-    <a class="post-card-link" href="/2026/08/20/23.JCC/?line=c%3ANotes&amp;sort=date-asc">
-      <span class="post-card-glow" aria-hidden="true"></span>
-      <span class="post-card-sheen" aria-hidden="true"></span>
+  <article class="post-entry">
+    <a class="post-entry-link" href="/2026/08/20/23.JCC/?line=c%3ANotes&amp;sort=date-asc">
+      <div class="post-entry-head">
+        <h3 class="post-entry-title">23.JCC</h3>
+        
+        <time class="post-entry-date" datetime="2026-08-20T00:00:00+08:00">
+          2026-08-20
+        </time>
+        
+      </div>
 
       
+      <p class="post-entry-excerpt">标志寄存器：EFLAGS CF[0] 若算数操作产生的结果在最高有效位发成进位或者错位则将其置1，反之清零 这个标志通常用来只是无符号整形运算的溢出状态 PF[2] 如果结果的最低有效字节包含偶数个1位则该位置1，否则清零 常用于数据核对 AF[4] 如果算数…</p>
+      
 
-      <div class="content">
-        <div class="content-top">
-          
-          <div class="categories text-uppercase">
-          
-            <span>Notes</span>
-          
-          </div>
-          
-
-          <div class="title">
-            23.JCC
-          </div>
-
-          
-          <div class="excerpt">
-            标志寄存器：EFLAGS CF[0] 若算数操作产生的结果在最高有效位发成进位或者错位则将其置1，反之清零 这个标志通常用来只是无符号整形运算的溢出状态 PF[2] 如果结果的最低有效字节包含偶数个1位则该位置1，否则清零 常用于数据核对 AF[4] 如果算数操作在结果的第3位发生进位或借位则将该位置1，否则清零 常用…
-          </div>
-          
-        </div>
-
-        <div class="content-bottom">
-          <div class="meta-info">
-            
-            <time class="time" datetime="2026-08-20T00:00:00+08:00">
-              <i class="bi bi-calendar3" aria-hidden="true"></i>
-              2026-8-20
-            </time>
-            
-            <div class="stats">
-              <span class="stat-item">
-                <i class="bi bi-file-text icon" aria-hidden="true"></i>
-                <span class="sr-only">字数</span>
-                <span>332</span>
-              </span>
-            </div>
-          </div>
-
-          <span class="read-more">
-            <span>阅读全文</span>
-            <i class="bi bi-arrow-right" aria-hidden="true"></i>
-          </span>
-        </div>
+      <div class="post-entry-meta">
+        
+        <span class="post-pill post-pill--cat">Notes</span>
+        
+        
+        <span class="post-pill">#滴水基础_汇编</span>
+        
+        
+        <span class="post-entry-words">332 字</span>
+        
       </div>
     </a>
   </article>
   
   
-  <article class="post-list-item scroll-reveal no-cover" data-post-card>
-    <a class="post-card-link" href="/2026/09/15/%E8%84%B1%E5%A3%B3/?line=c%3ANotes&amp;sort=date-asc">
-      <span class="post-card-glow" aria-hidden="true"></span>
-      <span class="post-card-sheen" aria-hidden="true"></span>
+  <article class="post-entry">
+    <a class="post-entry-link" href="/2026/09/15/%E8%84%B1%E5%A3%B3/?line=c%3ANotes&amp;sort=date-asc">
+      <div class="post-entry-head">
+        <h3 class="post-entry-title">脱壳</h3>
+        
+        <time class="post-entry-date" datetime="2026-09-15T00:00:00+08:00">
+          2026-09-15
+        </time>
+        
+      </div>
 
       
+      <p class="post-entry-excerpt">什么是程序的入口 程序的入口 由结构_IMAGE_OPTIONAL_HEADER中的成AddressOfEntryPoint指定，表示该模块被加载器加载后，该模块执行的第一条指令。该模块获得控制权的第一个位置。AddressOfEntryPoint是一个偏移值…</p>
+      
 
-      <div class="content">
-        <div class="content-top">
-          
-          <div class="categories text-uppercase">
-          
-            <span>Notes</span>
-          
-          </div>
-          
-
-          <div class="title">
-            脱壳
-          </div>
-
-          
-          <div class="excerpt">
-            什么是程序的入口 程序的入口 由结构_IMAGE_OPTIONAL_HEADER中的成AddressOfEntryPoint指定，表示该模块被加载器加载后，该模块执行的第一条指令。该模块获得控制权的第一个位置。AddressOfEntryPoint是一个偏移值 真实入口地址 = 该偏移值+模块地址 程序的入口：Entr…
-          </div>
-          
-        </div>
-
-        <div class="content-bottom">
-          <div class="meta-info">
-            
-            <time class="time" datetime="2026-09-15T00:00:00+08:00">
-              <i class="bi bi-calendar3" aria-hidden="true"></i>
-              2026-9-15
-            </time>
-            
-            <div class="stats">
-              <span class="stat-item">
-                <i class="bi bi-file-text icon" aria-hidden="true"></i>
-                <span class="sr-only">字数</span>
-                <span>2.0k</span>
-              </span>
-            </div>
-          </div>
-
-          <span class="read-more">
-            <span>阅读全文</span>
-            <i class="bi bi-arrow-right" aria-hidden="true"></i>
-          </span>
-        </div>
+      <div class="post-entry-meta">
+        
+        <span class="post-pill post-pill--cat">Notes</span>
+        
+        
+        <span class="post-pill">#VMP分析与还原</span>
+        
+        
+        <span class="post-entry-words">2.0k 字</span>
+        
       </div>
     </a>
   </article>
   
   
-  <article class="post-list-item scroll-reveal no-cover" data-post-card>
-    <a class="post-card-link" href="/2026/09/30/%E5%91%BD%E4%BB%A4%E8%A1%8C%E7%8E%AF%E5%A2%83/?line=c%3ANotes&amp;sort=date-asc">
-      <span class="post-card-glow" aria-hidden="true"></span>
-      <span class="post-card-sheen" aria-hidden="true"></span>
+  <article class="post-entry">
+    <a class="post-entry-link" href="/2026/09/30/%E5%91%BD%E4%BB%A4%E8%A1%8C%E7%8E%AF%E5%A2%83/?line=c%3ANotes&amp;sort=date-asc">
+      <div class="post-entry-head">
+        <h3 class="post-entry-title">命令行环境</h3>
+        
+        <time class="post-entry-date" datetime="2026-09-30T00:00:00+08:00">
+          2026-09-30
+        </time>
+        
+      </div>
 
       
+      <p class="post-entry-excerpt">命令行界面 在大多数编程语言中，写个函数大概长这样 而shell脚本第一眼看上去可能完全是另一回事 要准确理解这类脚本中发生了什么，首先需要引入几个在程序间通信或与 Shell 环境交互时高频出现的概念： 参数（Arguments） 流（Streams） 环境…</p>
+      
 
-      <div class="content">
-        <div class="content-top">
-          
-          <div class="categories text-uppercase">
-          
-            <span>Notes</span>
-          
-          </div>
-          
-
-          <div class="title">
-            命令行环境
-          </div>
-
-          
-          <div class="excerpt">
-            命令行界面 在大多数编程语言中，写个函数大概长这样 而shell脚本第一眼看上去可能完全是另一回事 要准确理解这类脚本中发生了什么，首先需要引入几个在程序间通信或与 Shell 环境交互时高频出现的概念： 参数（Arguments） 流（Streams） 环境变量（Environment variables） 返回码（…
-          </div>
-          
-        </div>
-
-        <div class="content-bottom">
-          <div class="meta-info">
-            
-            <time class="time" datetime="2026-09-30T00:00:00+08:00">
-              <i class="bi bi-calendar3" aria-hidden="true"></i>
-              2026-9-30
-            </time>
-            
-            <div class="stats">
-              <span class="stat-item">
-                <i class="bi bi-file-text icon" aria-hidden="true"></i>
-                <span class="sr-only">字数</span>
-                <span>1.5k</span>
-              </span>
-            </div>
-          </div>
-
-          <span class="read-more">
-            <span>阅读全文</span>
-            <i class="bi bi-arrow-right" aria-hidden="true"></i>
-          </span>
-        </div>
+      <div class="post-entry-meta">
+        
+        <span class="post-pill post-pill--cat">Notes</span>
+        
+        
+        <span class="post-pill">#MIT-Missing-Semester2026</span>
+        
+        
+        <span class="post-entry-words">1.5k 字</span>
+        
       </div>
     </a>
   </article>
   
   
-  <article class="post-list-item scroll-reveal no-cover" data-post-card>
-    <a class="post-card-link" href="/2026/09/30/Shell%E5%85%A5%E9%97%A8/?line=c%3ANotes&amp;sort=date-asc">
-      <span class="post-card-glow" aria-hidden="true"></span>
-      <span class="post-card-sheen" aria-hidden="true"></span>
+  <article class="post-entry">
+    <a class="post-entry-link" href="/2026/09/30/Shell%E5%85%A5%E9%97%A8/?line=c%3ANotes&amp;sort=date-asc">
+      <div class="post-entry-head">
+        <h3 class="post-entry-title">Shell入门</h3>
+        
+        <time class="post-entry-date" datetime="2026-09-30T00:00:00+08:00">
+          2026-09-30
+        </time>
+        
+      </div>
 
       
+      <p class="post-entry-excerpt">Shell是什么 几乎所有能接触到的平台都提供了某种形式的Shell，其中很多还提供了很多个可选的Shell。虽然每个Shell细节不同，但核心都大同小异：允许你运行程序、向程序传入输入，并以半结构化的方式查看输出 在Linux和macOS上，这通常会打开Bo…</p>
+      
 
-      <div class="content">
-        <div class="content-top">
-          
-          <div class="categories text-uppercase">
-          
-            <span>Notes</span>
-          
-          </div>
-          
-
-          <div class="title">
-            Shell入门
-          </div>
-
-          
-          <div class="excerpt">
-            Shell是什么 几乎所有能接触到的平台都提供了某种形式的Shell，其中很多还提供了很多个可选的Shell。虽然每个Shell细节不同，但核心都大同小异：允许你运行程序、向程序传入输入，并以半结构化的方式查看输出 在Linux和macOS上，这通常会打开Bourne Again Shell，简称bash。它是最广泛使…
-          </div>
-          
-        </div>
-
-        <div class="content-bottom">
-          <div class="meta-info">
-            
-            <time class="time" datetime="2026-09-30T00:00:00+08:00">
-              <i class="bi bi-calendar3" aria-hidden="true"></i>
-              2026-9-30
-            </time>
-            
-            <div class="stats">
-              <span class="stat-item">
-                <i class="bi bi-file-text icon" aria-hidden="true"></i>
-                <span class="sr-only">字数</span>
-                <span>2.6k</span>
-              </span>
-            </div>
-          </div>
-
-          <span class="read-more">
-            <span>阅读全文</span>
-            <i class="bi bi-arrow-right" aria-hidden="true"></i>
-          </span>
-        </div>
+      <div class="post-entry-meta">
+        
+        <span class="post-pill post-pill--cat">Notes</span>
+        
+        
+        <span class="post-pill">#MIT-Missing-Semester2026</span>
+        
+        
+        <span class="post-entry-words">2.6k 字</span>
+        
       </div>
     </a>
   </article>
   
   
-  <article class="post-list-item scroll-reveal has-cover" data-post-card>
-    <a class="post-card-link" href="/2026/10/19/%E9%A2%84%E5%A4%87%E7%9F%A5%E8%AF%86/?line=c%3ANotes&amp;sort=date-asc">
-      <span class="post-card-glow" aria-hidden="true"></span>
-      <span class="post-card-sheen" aria-hidden="true"></span>
-
-      
-      <div class="cover-img">
-        <img src="/Images/202610191933-1.png" alt="预备知识" loading="lazy" decoding="async" width="852" height="423">
-        <span class="cover-veil" aria-hidden="true"></span>
-        <span class="cover-frame" aria-hidden="true"></span>
+  <article class="post-entry">
+    <a class="post-entry-link" href="/2026/10/19/%E9%A2%84%E5%A4%87%E7%9F%A5%E8%AF%86/?line=c%3ANotes&amp;sort=date-asc">
+      <div class="post-entry-head">
+        <h3 class="post-entry-title">预备知识</h3>
+        
+        <time class="post-entry-date" datetime="2026-10-19T00:00:00+08:00">
+          2026-10-19
+        </time>
+        
       </div>
+
+      
+      <p class="post-entry-excerpt">虚拟壳相关的基本知识 VMP保护后的程序信息 PE 标志寄存器 汇编指令 标志位相关指令 虚拟函数的理解 虚拟机的理解 虚拟栈和虚拟寄存器</p>
       
 
-      <div class="content">
-        <div class="content-top">
-          
-          <div class="categories text-uppercase">
-          
-            <span>Notes</span>
-          
-          </div>
-          
-
-          <div class="title">
-            预备知识
-          </div>
-
-          
-          <div class="excerpt">
-            虚拟壳相关的基本知识 VMP保护后的程序信息 PE 标志寄存器 汇编指令 标志位相关指令 虚拟函数的理解 虚拟机的理解 虚拟栈和虚拟寄存器
-          </div>
-          
-        </div>
-
-        <div class="content-bottom">
-          <div class="meta-info">
-            
-            <time class="time" datetime="2026-10-19T00:00:00+08:00">
-              <i class="bi bi-calendar3" aria-hidden="true"></i>
-              2026-10-19
-            </time>
-            
-            <div class="stats">
-              <span class="stat-item">
-                <i class="bi bi-file-text icon" aria-hidden="true"></i>
-                <span class="sr-only">字数</span>
-                <span>61</span>
-              </span>
-            </div>
-          </div>
-
-          <span class="read-more">
-            <span>阅读全文</span>
-            <i class="bi bi-arrow-right" aria-hidden="true"></i>
-          </span>
-        </div>
+      <div class="post-entry-meta">
+        
+        <span class="post-pill post-pill--cat">Notes</span>
+        
+        
+        <span class="post-pill">#VMP分析与还原</span>
+        
+        
+        <span class="post-entry-words">61 字</span>
+        
       </div>
     </a>
   </article>
   
   
-  <article class="post-list-item scroll-reveal has-cover" data-post-card>
-    <a class="post-card-link" href="/2026/10/25/%E7%BC%96%E8%AF%91%E4%BC%98%E5%8C%96/?line=c%3ANotes&amp;sort=date-asc">
-      <span class="post-card-glow" aria-hidden="true"></span>
-      <span class="post-card-sheen" aria-hidden="true"></span>
-
-      
-      <div class="cover-img">
-        <img src="/Images/202610251015.png" alt="编译优化" loading="lazy" decoding="async" width="875" height="1018">
-        <span class="cover-veil" aria-hidden="true"></span>
-        <span class="cover-frame" aria-hidden="true"></span>
+  <article class="post-entry">
+    <a class="post-entry-link" href="/2026/10/25/%E7%BC%96%E8%AF%91%E4%BC%98%E5%8C%96/?line=c%3ANotes&amp;sort=date-asc">
+      <div class="post-entry-head">
+        <h3 class="post-entry-title">编译优化</h3>
+        
+        <time class="post-entry-date" datetime="2026-10-25T00:00:00+08:00">
+          2026-10-25
+        </time>
+        
       </div>
+
+      
+      <p class="post-entry-excerpt">编译器使用的优化技巧 就优化目的而言，代码优化一般有如下4个方向。 执行速度优化。 内存存储空间优化。 磁盘存储空间优化。 编译时间优化（别诧异，大型软件编译一次需要好几个小时是常事）。 流水线优化规则 正常流程 流水线 注意事项 分支优化规则 高速缓存优化规…</p>
       
 
-      <div class="content">
-        <div class="content-top">
-          
-          <div class="categories text-uppercase">
-          
-            <span>Notes</span>
-          
-          </div>
-          
-
-          <div class="title">
-            编译优化
-          </div>
-
-          
-          <div class="excerpt">
-            编译器使用的优化技巧 就优化目的而言，代码优化一般有如下4个方向。 执行速度优化。 内存存储空间优化。 磁盘存储空间优化。 编译时间优化（别诧异，大型软件编译一次需要好几个小时是常事）。 流水线优化规则 正常流程 流水线 注意事项 分支优化规则 高速缓存优化规则 我们都知道，计算机内存的访问效率大大低于处理器，而且在程…
-          </div>
-          
-        </div>
-
-        <div class="content-bottom">
-          <div class="meta-info">
-            
-            <time class="time" datetime="2026-10-25T00:00:00+08:00">
-              <i class="bi bi-calendar3" aria-hidden="true"></i>
-              2026-10-25
-            </time>
-            
-            <div class="stats">
-              <span class="stat-item">
-                <i class="bi bi-file-text icon" aria-hidden="true"></i>
-                <span class="sr-only">字数</span>
-                <span>964</span>
-              </span>
-            </div>
-          </div>
-
-          <span class="read-more">
-            <span>阅读全文</span>
-            <i class="bi bi-arrow-right" aria-hidden="true"></i>
-          </span>
-        </div>
+      <div class="post-entry-meta">
+        
+        <span class="post-pill post-pill--cat">Notes</span>
+        
+        
+        <span class="post-pill">#Cpp反编译与逆向分析技术解密</span>
+        
+        
+        <span class="post-entry-words">964 字</span>
+        
       </div>
     </a>
   </article>
   
   
-  <article class="post-list-item scroll-reveal has-cover" data-post-card>
-    <a class="post-card-link" href="/2026/10/25/%E5%87%BD%E6%95%B0%E7%9A%84%E5%B7%A5%E4%BD%9C%E5%8E%9F%E7%90%86/?line=c%3ANotes&amp;sort=date-asc">
-      <span class="post-card-glow" aria-hidden="true"></span>
-      <span class="post-card-sheen" aria-hidden="true"></span>
-
-      
-      <div class="cover-img">
-        <img src="/Images/202610251539.png" alt="函数的工作原理" loading="lazy" decoding="async" width="609" height="324">
-        <span class="cover-veil" aria-hidden="true"></span>
-        <span class="cover-frame" aria-hidden="true"></span>
+  <article class="post-entry">
+    <a class="post-entry-link" href="/2026/10/25/%E5%87%BD%E6%95%B0%E7%9A%84%E5%B7%A5%E4%BD%9C%E5%8E%9F%E7%90%86/?line=c%3ANotes&amp;sort=date-asc">
+      <div class="post-entry-head">
+        <h3 class="post-entry-title">函数的工作原理</h3>
+        
+        <time class="post-entry-date" datetime="2026-10-25T00:00:00+08:00">
+          2026-10-25
+        </time>
+        
       </div>
+
+      
+      <p class="post-entry-excerpt">栈帧的形成和关闭 栈在内存中是一块特殊的存储空间，它的存储原则是“先进后出”，即最先被存储的数据最后被释放。汇编过程通常使用PUSH指令与POP指令对栈空间执行数据压入和数据弹出的操作。栈的结构示意图如图6-1所示。 图6-1 栈的结构示意图 图6-1为栈结构…</p>
       
 
-      <div class="content">
-        <div class="content-top">
-          
-          <div class="categories text-uppercase">
-          
-            <span>Notes</span>
-          
-          </div>
-          
-
-          <div class="title">
-            函数的工作原理
-          </div>
-
-          
-          <div class="excerpt">
-            栈帧的形成和关闭 栈在内存中是一块特殊的存储空间，它的存储原则是“先进后出”，即最先被存储的数据最后被释放。汇编过程通常使用PUSH指令与POP指令对栈空间执行数据压入和数据弹出的操作。栈的结构示意图如图6-1所示。 图6-1 栈的结构示意图 图6-1为栈结构在内存中的表现形式。栈结构在内存中占用一段连续的存储空间，通…
-          </div>
-          
-        </div>
-
-        <div class="content-bottom">
-          <div class="meta-info">
-            
-            <time class="time" datetime="2026-10-25T00:00:00+08:00">
-              <i class="bi bi-calendar3" aria-hidden="true"></i>
-              2026-10-25
-            </time>
-            
-            <div class="stats">
-              <span class="stat-item">
-                <i class="bi bi-file-text icon" aria-hidden="true"></i>
-                <span class="sr-only">字数</span>
-                <span>3.1k</span>
-              </span>
-            </div>
-          </div>
-
-          <span class="read-more">
-            <span>阅读全文</span>
-            <i class="bi bi-arrow-right" aria-hidden="true"></i>
-          </span>
-        </div>
+      <div class="post-entry-meta">
+        
+        <span class="post-pill post-pill--cat">Notes</span>
+        
+        
+        <span class="post-pill">#Cpp反编译与逆向分析技术解密</span>
+        
+        
+        <span class="post-entry-words">3.1k 字</span>
+        
       </div>
     </a>
   </article>
   
 </div>
 
-  </div>
+  
+<nav class="paginator" aria-label="分页导航">
+  
+  <a class="paginator-btn" href="/categories/Notes/sort/date-asc/page/3/">
+    <i class="bi bi-arrow-left" aria-hidden="true"></i>
+    <span>上一页</span>
+  </a>
+  
+
+  <span class="paginator-info">第 4 / 5 页</span>
 
   
-<div class="paginator">
-  <a class="extend prev" rel="prev" href="/categories/Notes/sort/date-asc/page/3/">上一页</a><a class="page-number" href="/categories/Notes/sort/date-asc/">1</a><a class="page-number" href="/categories/Notes/sort/date-asc/page/2/">2</a><a class="page-number" href="/categories/Notes/sort/date-asc/page/3/">3</a><span class="page-number current">4</span><a class="page-number" href="/categories/Notes/sort/date-asc/page/5/">5</a><a class="extend next" rel="next" href="/categories/Notes/sort/date-asc/page/5/">下一页</a>
+  <a class="paginator-btn" href="/categories/Notes/sort/date-asc/page/5/">
+    <span>下一页</span>
+    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+  </a>
+  
+</nav>
+
+
 </div>
-
-
 
 
     </main>
+
     <footer class="site-footer" data-pagefind-ignore>
   <div class="site-footer-inner">
-    <div class="site-footer-brand">
-      <span class="site-footer-copy">&copy; 2026 GuQing</span>
+    <div class="site-footer-meta">
+      <span>&copy; 2026 GuQing</span>
+      <span aria-hidden="true">·</span>
       
-      <span class="site-footer-dot" aria-hidden="true">·</span>
-      <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer" class="site-footer-link">CC BY-NC 4.0</a>
+      <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>
       
     </div>
 
-    <div class="site-footer-nav" role="navigation" aria-label="页脚链接">
-      <a href="/archives" class="site-footer-link">归档</a>
-      <a href="/friends" class="site-footer-link">友链</a>
-      <a href="/About-Me" class="site-footer-link">关于</a>
-      <a href="https://hexo.io/" target="_blank" rel="noopener noreferrer" class="site-footer-link">Hexo</a>
+    <div class="site-footer-links" role="navigation" aria-label="页脚链接">
+      <a href="/archives">归档</a>
+      <a href="/tree">关系树</a>
+      <a href="/friends">友链</a>
+      <a href="/About-Me">关于</a>
     </div>
   </div>
 </footer>
 
 
-    
-<script src="/js/main.js"></script>
-
-
-    
-
-    
-
-    
-
+    <script src="/js/paper.js"></script>
     
     
-<script src="/js/scroll-reveal.js"></script>
-
-    
-
-    
-
-    
-
-    
-
-    
-<script src="/js/custom-effects.js"></script>
-
-
-    
-
-    
-
     
     
-<script src="/js/search-modal.js"></script>
-
     
-
+    <script src="/js/search-modal.js"></script>
     
   </body>
 </html>
