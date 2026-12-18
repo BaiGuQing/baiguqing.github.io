@@ -439,6 +439,36 @@
   
   
   <article class="post-entry">
+    <a class="post-entry-link" href="/2026/08/12/16.%E4%BF%AE%E6%94%B9EIP%E7%9A%84%E6%8C%87%E4%BB%A4/?line=c%3ANotes&amp;sort=date-desc">
+      <div class="post-entry-head">
+        <h3 class="post-entry-title">16.修改EIP的指令</h3>
+        
+        <time class="post-entry-date" datetime="2026-08-12T00:00:00+08:00">
+          2026-08-12
+        </time>
+        
+      </div>
+
+      
+      <p class="post-entry-excerpt">JMP指令 本质 CALL指令 本质 修改EIP的同时，对堆栈有影响，会把CALL下面指令的地址压入栈中（也就是esp-4，把值压到栈顶） RET指令 本质 和CALL相反，把栈顶的值放到EIP，ESP加4</p>
+      
+
+      <div class="post-entry-meta">
+        
+        <span class="post-pill post-pill--cat">Notes</span>
+        
+        
+        <span class="post-pill">#滴水基础_汇编</span>
+        
+        
+        <span class="post-entry-words">96 字</span>
+        
+      </div>
+    </a>
+  </article>
+  
+  
+  <article class="post-entry">
     <a class="post-entry-link" href="/2026/08/12/17.%E5%8F%8D%E8%B0%83%E8%AF%95%E4%B9%8BFake_F8/?line=c%3ANotes&amp;sort=date-desc">
       <div class="post-entry-head">
         <h3 class="post-entry-title">17.反调试之Fake_F8</h3>
@@ -499,18 +529,18 @@
   
   
   <article class="post-entry">
-    <a class="post-entry-link" href="/2026/08/12/16.%E4%BF%AE%E6%94%B9EIP%E7%9A%84%E6%8C%87%E4%BB%A4/?line=c%3ANotes&amp;sort=date-desc">
+    <a class="post-entry-link" href="/2026/08/11/11.%E5%86%85%E5%AD%98/?line=c%3ANotes&amp;sort=date-desc">
       <div class="post-entry-head">
-        <h3 class="post-entry-title">16.修改EIP的指令</h3>
+        <h3 class="post-entry-title">11.内存</h3>
         
-        <time class="post-entry-date" datetime="2026-08-12T00:00:00+08:00">
-          2026-08-12
+        <time class="post-entry-date" datetime="2026-08-11T00:00:00+08:00">
+          2026-08-11
         </time>
         
       </div>
 
       
-      <p class="post-entry-excerpt">JMP指令 本质 CALL指令 本质 修改EIP的同时，对堆栈有影响，会把CALL下面指令的地址压入栈中（也就是esp-4，把值压到栈顶） RET指令 本质 和CALL相反，把栈顶的值放到EIP，ESP加4</p>
+      <p class="post-entry-excerpt">内存地址 内存太大没法起名字，所以只能用编号。当我们想向内存中存储数据，或者从内存中读取数据时，必须用到这个编号，就像写信必须要写收信人地址一样。 这个编号又称为内存地址</p>
       
 
       <div class="post-entry-meta">
@@ -521,7 +551,7 @@
         <span class="post-pill">#滴水基础_汇编</span>
         
         
-        <span class="post-entry-words">96 字</span>
+        <span class="post-entry-words">83 字</span>
         
       </div>
     </a>
@@ -559,9 +589,9 @@
   
   
   <article class="post-entry">
-    <a class="post-entry-link" href="/2026/08/11/11.%E5%86%85%E5%AD%98/?line=c%3ANotes&amp;sort=date-desc">
+    <a class="post-entry-link" href="/2026/08/11/14.%E5%B8%B8%E8%A7%81%E6%B1%87%E7%BC%96%E6%8C%87%E4%BB%A4/?line=c%3ANotes&amp;sort=date-desc">
       <div class="post-entry-head">
-        <h3 class="post-entry-title">11.内存</h3>
+        <h3 class="post-entry-title">14.常见汇编指令</h3>
         
         <time class="post-entry-date" datetime="2026-08-11T00:00:00+08:00">
           2026-08-11
@@ -570,7 +600,7 @@
       </div>
 
       
-      <p class="post-entry-excerpt">内存地址 内存太大没法起名字，所以只能用编号。当我们想向内存中存储数据，或者从内存中读取数据时，必须用到这个编号，就像写信必须要写收信人地址一样。 这个编号又称为内存地址</p>
+      <p class="post-entry-excerpt">MOV指令 r8 ：8 位寄存器，例如 AL r16 ：16 位寄存器，例如 AX r32 ：32 位寄存器，例如 EAX r64 ：64 位寄存器，例如 RAX r/m8 ：8 位寄存器或内存 imm8 ：8 位立即数 ADD指令 SUB指令 AND指令 O…</p>
       
 
       <div class="post-entry-meta">
@@ -581,7 +611,7 @@
         <span class="post-pill">#滴水基础_汇编</span>
         
         
-        <span class="post-entry-words">83 字</span>
+        <span class="post-entry-words">172 字</span>
         
       </div>
     </a>
@@ -612,36 +642,6 @@
         
         
         <span class="post-entry-words">44 字</span>
-        
-      </div>
-    </a>
-  </article>
-  
-  
-  <article class="post-entry">
-    <a class="post-entry-link" href="/2026/08/11/14.%E5%B8%B8%E8%A7%81%E6%B1%87%E7%BC%96%E6%8C%87%E4%BB%A4/?line=c%3ANotes&amp;sort=date-desc">
-      <div class="post-entry-head">
-        <h3 class="post-entry-title">14.常见汇编指令</h3>
-        
-        <time class="post-entry-date" datetime="2026-08-11T00:00:00+08:00">
-          2026-08-11
-        </time>
-        
-      </div>
-
-      
-      <p class="post-entry-excerpt">MOV指令 r8 ：8 位寄存器，例如 AL r16 ：16 位寄存器，例如 AX r32 ：32 位寄存器，例如 EAX r64 ：64 位寄存器，例如 RAX r/m8 ：8 位寄存器或内存 imm8 ：8 位立即数 ADD指令 SUB指令 AND指令 O…</p>
-      
-
-      <div class="post-entry-meta">
-        
-        <span class="post-pill post-pill--cat">Notes</span>
-        
-        
-        <span class="post-pill">#滴水基础_汇编</span>
-        
-        
-        <span class="post-entry-words">172 字</span>
         
       </div>
     </a>
