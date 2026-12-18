@@ -177,6 +177,13 @@
       
 
       
+      <span class="post-meta-item post-views" id="vercount_container_page_pv" title="文章阅读量">
+        <i class="bi bi-eye" aria-hidden="true"></i>
+        <span><span id="vercount_value_page_pv">–</span> 次阅读</span>
+      </span>
+      
+
+      
       <span class="post-meta-item">
         <i class="bi bi-folder2-open" aria-hidden="true"></i>
         
@@ -569,6 +576,12 @@
       
       <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>
       
+      
+      <span class="site-footer-views" id="vercount_container_site_pv">
+        <span aria-hidden="true">·</span>
+        <span><span id="vercount_value_site_pv">–</span> 次浏览 · <span id="vercount_value_site_uv">–</span> 位访客</span>
+      </span>
+      
     </div>
 
     <div class="site-footer-links" role="navigation" aria-label="页脚链接">
@@ -595,6 +608,9 @@
     
     
     <script src="/js/search-modal.js"></script>
+    
+    
+    <script defer src="https://events.vercount.one/js" onerror="document.querySelectorAll('#vercount_container_page_pv,#vercount_container_site_pv').forEach(function(e){e.style.display='none'})"></script>
     
   </body>
 </html>
