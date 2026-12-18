@@ -293,6 +293,36 @@
   
   
   <article class="post-entry">
+    <a class="post-entry-link" href="/2026/12/18/ret2text/?line=c%3ANotes&amp;sort=title-desc">
+      <div class="post-entry-head">
+        <h3 class="post-entry-title">ret2text</h3>
+        
+        <time class="post-entry-date" datetime="2026-12-18T00:00:00+08:00">
+          2026-12-18
+        </time>
+        
+      </div>
+
+      
+      <p class="post-entry-excerpt">源码如上 exp复现如上 根据IDA截图我们可以写个栈图 这里有个疑问，那就是为什么IDA为什么把BUF解析成了264个字节？ 因为这个ELF是64位，要按照16字节补齐 Canary就是8字节，在它上面填充了8字节用于对齐 实际上的栈图是这样的 那脚本中的…</p>
+      
+
+      <div class="post-entry-meta">
+        
+        <span class="post-pill post-pill--cat">Notes</span>
+        
+        
+        <span class="post-pill">#Linux_pwn_探索篇</span>
+        
+        
+        <span class="post-entry-words">210 字</span>
+        
+      </div>
+    </a>
+  </article>
+  
+  
+  <article class="post-entry">
     <a class="post-entry-link" href="/2026/11/19/ELF%E6%96%87%E4%BB%B6/?line=c%3ANotes&amp;sort=title-desc">
       <div class="post-entry-head">
         <h3 class="post-entry-title">ELF文件</h3>
@@ -316,6 +346,36 @@
         
         
         <span class="post-entry-words">8.8k 字</span>
+        
+      </div>
+    </a>
+  </article>
+  
+  
+  <article class="post-entry">
+    <a class="post-entry-link" href="/2026/12/17/%E6%A0%88%E4%B8%8A%E9%80%BB%E8%BE%91%E6%BC%8F%E6%B4%9E/?line=c%3ANotes&amp;sort=title-desc">
+      <div class="post-entry-head">
+        <h3 class="post-entry-title">栈上逻辑漏洞</h3>
+        
+        <time class="post-entry-date" datetime="2026-12-17T00:00:00+08:00">
+          2026-12-17
+        </time>
+        
+      </div>
+
+      
+      <p class="post-entry-excerpt">题目源码 使用ubuntu20.04docker的clang编译，patchelf改2.31依赖 脚本如上 个人感觉课程讲的不够细节 这个bug的容量就是0x80 自己画了个图，下面再贴个pwngdb的图进行比对 进行计算我们就可以知道buf全填充了字母a，然…</p>
+      
+
+      <div class="post-entry-meta">
+        
+        <span class="post-pill post-pill--cat">Notes</span>
+        
+        
+        <span class="post-pill">#Linux_pwn_探索篇</span>
+        
+        
+        <span class="post-entry-words">229 字</span>
         
       </div>
     </a>
@@ -533,6 +593,36 @@
   
   
   <article class="post-entry">
+    <a class="post-entry-link" href="/2026/12/13/%E6%A0%BC%E5%BC%8F%E5%8C%96%E5%AD%97%E7%AC%A6%E4%B8%B2/?line=c%3ANotes&amp;sort=title-desc">
+      <div class="post-entry-head">
+        <h3 class="post-entry-title">格式化字符串</h3>
+        
+        <time class="post-entry-date" datetime="2026-12-13T00:00:00+08:00">
+          2026-12-13
+        </time>
+        
+      </div>
+
+      
+      <p class="post-entry-excerpt">格式化字符串泄露内存 获取栈中被视为第 n+1 个参数的值： %n$x （ %n$p ） 注意： %x 其实只是 %d 的 16 进制输出，对应的是 32 位也就是 4 字节；在 64 位操作系统下，只会截取后 32 位； %p 和系统位数关联没有问题，因此建…</p>
+      
+
+      <div class="post-entry-meta">
+        
+        <span class="post-pill post-pill--cat">Notes</span>
+        
+        
+        <span class="post-pill">#Linux_pwn_探索篇</span>
+        
+        
+        <span class="post-entry-words">2.1k 字</span>
+        
+      </div>
+    </a>
+  </article>
+  
+  
+  <article class="post-entry">
     <a class="post-entry-link" href="/2026/11/19/%E7%A8%8B%E5%BA%8F%E7%9A%84%E7%BC%96%E8%AF%91%E3%80%81%E9%93%BE%E6%8E%A5%E3%80%81%E8%A3%85%E8%BD%BD/?line=c%3ANotes&amp;sort=title-desc">
       <div class="post-entry-head">
         <h3 class="post-entry-title">程序的编译、链接、装载</h3>
@@ -586,96 +676,6 @@
         
         
         <span class="post-entry-words">2.2k 字</span>
-        
-      </div>
-    </a>
-  </article>
-  
-  
-  <article class="post-entry">
-    <a class="post-entry-link" href="/2026/10/25/%E7%BC%96%E8%AF%91%E4%BC%98%E5%8C%96/?line=c%3ANotes&amp;sort=title-desc">
-      <div class="post-entry-head">
-        <h3 class="post-entry-title">编译优化</h3>
-        
-        <time class="post-entry-date" datetime="2026-10-25T00:00:00+08:00">
-          2026-10-25
-        </time>
-        
-      </div>
-
-      
-      <p class="post-entry-excerpt">编译器使用的优化技巧 就优化目的而言，代码优化一般有如下4个方向。 执行速度优化。 内存存储空间优化。 磁盘存储空间优化。 编译时间优化（别诧异，大型软件编译一次需要好几个小时是常事）。 流水线优化规则 正常流程 流水线 注意事项 分支优化规则 高速缓存优化规…</p>
-      
-
-      <div class="post-entry-meta">
-        
-        <span class="post-pill post-pill--cat">Notes</span>
-        
-        
-        <span class="post-pill">#Cpp反编译与逆向分析技术解密</span>
-        
-        
-        <span class="post-entry-words">964 字</span>
-        
-      </div>
-    </a>
-  </article>
-  
-  
-  <article class="post-entry">
-    <a class="post-entry-link" href="/2026/08/04/30.%E6%B3%A8%E5%85%A5%E4%BB%A3%E7%A0%81/?line=c%3ANotes&amp;sort=title-desc">
-      <div class="post-entry-head">
-        <h3 class="post-entry-title">30.注入代码</h3>
-        
-        <time class="post-entry-date" datetime="2026-08-04T00:00:00+08:00">
-          2026-08-04
-        </time>
-        
-      </div>
-
-      
-      <p class="post-entry-excerpt">什么是机器码，机器码与汇编的关系？ 什么是机器码 机器码也叫机器语言，是 CPU 能够直接识别并且执行的指令，全部由 0 和 1 组成，是程序在硬件上真实存在的形式。 平时为了方便查看，机器码经常写成十六进制。机器码人很难阅读和手写，不同 CPU 架构，比如…</p>
-      
-
-      <div class="post-entry-meta">
-        
-        <span class="post-pill post-pill--cat">Notes</span>
-        
-        
-        <span class="post-pill">#滴水基础_Win32</span>
-        
-        
-        <span class="post-entry-words">484 字</span>
-        
-      </div>
-    </a>
-  </article>
-  
-  
-  <article class="post-entry">
-    <a class="post-entry-link" href="/2026/08/03/29.%E6%A8%A1%E5%9D%97%E9%9A%90%E8%97%8F/?line=c%3ANotes&amp;sort=title-desc">
-      <div class="post-entry-head">
-        <h3 class="post-entry-title">29.模块隐藏</h3>
-        
-        <time class="post-entry-date" datetime="2026-08-03T00:00:00+08:00">
-          2026-08-03
-        </time>
-        
-      </div>
-
-      
-      <p class="post-entry-excerpt">模块隐藏之断链 TEB(Thread Environment Block),它记录的相关线程的信息，每一个线程都有自己的TEB，FS:[0]即是当前现成的TEB PEB(Process Environment Block),存放进程信息，每个进程都有自己的PE…</p>
-      
-
-      <div class="post-entry-meta">
-        
-        <span class="post-pill post-pill--cat">Notes</span>
-        
-        
-        <span class="post-pill">#滴水基础_Win32</span>
-        
-        
-        <span class="post-entry-words">187 字</span>
         
       </div>
     </a>

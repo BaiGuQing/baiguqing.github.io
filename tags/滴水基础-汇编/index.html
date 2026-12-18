@@ -263,6 +263,36 @@
   
   
   <article class="post-entry">
+    <a class="post-entry-link" href="/2026/08/20/21.ESP%E5%AF%BB%E5%9D%80/?line=t%3A%E6%BB%B4%E6%B0%B4%E5%9F%BA%E7%A1%80_%E6%B1%87%E7%BC%96&amp;sort=date-desc">
+      <div class="post-entry-head">
+        <h3 class="post-entry-title">21.ESP寻址</h3>
+        
+        <time class="post-entry-date" datetime="2026-08-20T00:00:00+08:00">
+          2026-08-20
+        </time>
+        
+      </div>
+
+      
+      <p class="post-entry-excerpt">缺点：要平衡栈</p>
+      
+
+      <div class="post-entry-meta">
+        
+        <span class="post-pill post-pill--cat">Notes</span>
+        
+        
+        <span class="post-pill">#滴水基础_汇编</span>
+        
+        
+        <span class="post-entry-words">7 字</span>
+        
+      </div>
+    </a>
+  </article>
+  
+  
+  <article class="post-entry">
     <a class="post-entry-link" href="/2026/08/20/20.%E4%BB%80%E4%B9%88%E6%98%AF%E5%A4%96%E6%8C%82/?line=t%3A%E6%BB%B4%E6%B0%B4%E5%9F%BA%E7%A1%80_%E6%B1%87%E7%BC%96&amp;sort=date-desc">
       <div class="post-entry-head">
         <h3 class="post-entry-title">20.什么是外挂</h3>
@@ -286,36 +316,6 @@
         
         
         <span class="post-entry-words">4 字</span>
-        
-      </div>
-    </a>
-  </article>
-  
-  
-  <article class="post-entry">
-    <a class="post-entry-link" href="/2026/08/20/23.JCC/?line=t%3A%E6%BB%B4%E6%B0%B4%E5%9F%BA%E7%A1%80_%E6%B1%87%E7%BC%96&amp;sort=date-desc">
-      <div class="post-entry-head">
-        <h3 class="post-entry-title">23.JCC</h3>
-        
-        <time class="post-entry-date" datetime="2026-08-20T00:00:00+08:00">
-          2026-08-20
-        </time>
-        
-      </div>
-
-      
-      <p class="post-entry-excerpt">标志寄存器：EFLAGS CF[0] 若算数操作产生的结果在最高有效位发成进位或者错位则将其置1，反之清零 这个标志通常用来只是无符号整形运算的溢出状态 PF[2] 如果结果的最低有效字节包含偶数个1位则该位置1，否则清零 常用于数据核对 AF[4] 如果算数…</p>
-      
-
-      <div class="post-entry-meta">
-        
-        <span class="post-pill post-pill--cat">Notes</span>
-        
-        
-        <span class="post-pill">#滴水基础_汇编</span>
-        
-        
-        <span class="post-entry-words">332 字</span>
         
       </div>
     </a>
@@ -349,9 +349,9 @@
   
   
   <article class="post-entry">
-    <a class="post-entry-link" href="/2026/08/20/21.ESP%E5%AF%BB%E5%9D%80/?line=t%3A%E6%BB%B4%E6%B0%B4%E5%9F%BA%E7%A1%80_%E6%B1%87%E7%BC%96&amp;sort=date-desc">
+    <a class="post-entry-link" href="/2026/08/20/23.JCC/?line=t%3A%E6%BB%B4%E6%B0%B4%E5%9F%BA%E7%A1%80_%E6%B1%87%E7%BC%96&amp;sort=date-desc">
       <div class="post-entry-head">
-        <h3 class="post-entry-title">21.ESP寻址</h3>
+        <h3 class="post-entry-title">23.JCC</h3>
         
         <time class="post-entry-date" datetime="2026-08-20T00:00:00+08:00">
           2026-08-20
@@ -360,7 +360,7 @@
       </div>
 
       
-      <p class="post-entry-excerpt">缺点：要平衡栈</p>
+      <p class="post-entry-excerpt">标志寄存器：EFLAGS CF[0] 若算数操作产生的结果在最高有效位发成进位或者错位则将其置1，反之清零 这个标志通常用来只是无符号整形运算的溢出状态 PF[2] 如果结果的最低有效字节包含偶数个1位则该位置1，否则清零 常用于数据核对 AF[4] 如果算数…</p>
       
 
       <div class="post-entry-meta">
@@ -371,37 +371,7 @@
         <span class="post-pill">#滴水基础_汇编</span>
         
         
-        <span class="post-entry-words">7 字</span>
-        
-      </div>
-    </a>
-  </article>
-  
-  
-  <article class="post-entry">
-    <a class="post-entry-link" href="/2026/08/12/16.%E4%BF%AE%E6%94%B9EIP%E7%9A%84%E6%8C%87%E4%BB%A4/?line=t%3A%E6%BB%B4%E6%B0%B4%E5%9F%BA%E7%A1%80_%E6%B1%87%E7%BC%96&amp;sort=date-desc">
-      <div class="post-entry-head">
-        <h3 class="post-entry-title">16.修改EIP的指令</h3>
-        
-        <time class="post-entry-date" datetime="2026-08-12T00:00:00+08:00">
-          2026-08-12
-        </time>
-        
-      </div>
-
-      
-      <p class="post-entry-excerpt">JMP指令 本质 CALL指令 本质 修改EIP的同时，对堆栈有影响，会把CALL下面指令的地址压入栈中（也就是esp-4，把值压到栈顶） RET指令 本质 和CALL相反，把栈顶的值放到EIP，ESP加4</p>
-      
-
-      <div class="post-entry-meta">
-        
-        <span class="post-pill post-pill--cat">Notes</span>
-        
-        
-        <span class="post-pill">#滴水基础_汇编</span>
-        
-        
-        <span class="post-entry-words">96 字</span>
+        <span class="post-entry-words">332 字</span>
         
       </div>
     </a>
@@ -469,6 +439,36 @@
   
   
   <article class="post-entry">
+    <a class="post-entry-link" href="/2026/08/12/16.%E4%BF%AE%E6%94%B9EIP%E7%9A%84%E6%8C%87%E4%BB%A4/?line=t%3A%E6%BB%B4%E6%B0%B4%E5%9F%BA%E7%A1%80_%E6%B1%87%E7%BC%96&amp;sort=date-desc">
+      <div class="post-entry-head">
+        <h3 class="post-entry-title">16.修改EIP的指令</h3>
+        
+        <time class="post-entry-date" datetime="2026-08-12T00:00:00+08:00">
+          2026-08-12
+        </time>
+        
+      </div>
+
+      
+      <p class="post-entry-excerpt">JMP指令 本质 CALL指令 本质 修改EIP的同时，对堆栈有影响，会把CALL下面指令的地址压入栈中（也就是esp-4，把值压到栈顶） RET指令 本质 和CALL相反，把栈顶的值放到EIP，ESP加4</p>
+      
+
+      <div class="post-entry-meta">
+        
+        <span class="post-pill post-pill--cat">Notes</span>
+        
+        
+        <span class="post-pill">#滴水基础_汇编</span>
+        
+        
+        <span class="post-entry-words">96 字</span>
+        
+      </div>
+    </a>
+  </article>
+  
+  
+  <article class="post-entry">
     <a class="post-entry-link" href="/2026/08/12/18.%E6%B1%87%E7%BC%96%E7%9C%BC%E4%B8%AD%E7%9A%84%E5%87%BD%E6%95%B0/?line=t%3A%E6%BB%B4%E6%B0%B4%E5%9F%BA%E7%A1%80_%E6%B1%87%E7%BC%96&amp;sort=date-desc">
       <div class="post-entry-head">
         <h3 class="post-entry-title">18.汇编眼中的函数</h3>
@@ -492,36 +492,6 @@
         
         
         <span class="post-entry-words">59 字</span>
-        
-      </div>
-    </a>
-  </article>
-  
-  
-  <article class="post-entry">
-    <a class="post-entry-link" href="/2026/08/11/11.%E5%86%85%E5%AD%98/?line=t%3A%E6%BB%B4%E6%B0%B4%E5%9F%BA%E7%A1%80_%E6%B1%87%E7%BC%96&amp;sort=date-desc">
-      <div class="post-entry-head">
-        <h3 class="post-entry-title">11.内存</h3>
-        
-        <time class="post-entry-date" datetime="2026-08-11T00:00:00+08:00">
-          2026-08-11
-        </time>
-        
-      </div>
-
-      
-      <p class="post-entry-excerpt">内存地址 内存太大没法起名字，所以只能用编号。当我们想向内存中存储数据，或者从内存中读取数据时，必须用到这个编号，就像写信必须要写收信人地址一样。 这个编号又称为内存地址</p>
-      
-
-      <div class="post-entry-meta">
-        
-        <span class="post-pill post-pill--cat">Notes</span>
-        
-        
-        <span class="post-pill">#滴水基础_汇编</span>
-        
-        
-        <span class="post-entry-words">83 字</span>
         
       </div>
     </a>
@@ -559,36 +529,6 @@
   
   
   <article class="post-entry">
-    <a class="post-entry-link" href="/2026/08/11/14.%E5%B8%B8%E8%A7%81%E6%B1%87%E7%BC%96%E6%8C%87%E4%BB%A4/?line=t%3A%E6%BB%B4%E6%B0%B4%E5%9F%BA%E7%A1%80_%E6%B1%87%E7%BC%96&amp;sort=date-desc">
-      <div class="post-entry-head">
-        <h3 class="post-entry-title">14.常见汇编指令</h3>
-        
-        <time class="post-entry-date" datetime="2026-08-11T00:00:00+08:00">
-          2026-08-11
-        </time>
-        
-      </div>
-
-      
-      <p class="post-entry-excerpt">MOV指令 r8 ：8 位寄存器，例如 AL r16 ：16 位寄存器，例如 AX r32 ：32 位寄存器，例如 EAX r64 ：64 位寄存器，例如 RAX r/m8 ：8 位寄存器或内存 imm8 ：8 位立即数 ADD指令 SUB指令 AND指令 O…</p>
-      
-
-      <div class="post-entry-meta">
-        
-        <span class="post-pill post-pill--cat">Notes</span>
-        
-        
-        <span class="post-pill">#滴水基础_汇编</span>
-        
-        
-        <span class="post-entry-words">172 字</span>
-        
-      </div>
-    </a>
-  </article>
-  
-  
-  <article class="post-entry">
     <a class="post-entry-link" href="/2026/08/11/13.%E5%B0%8F%E7%AB%AF%E5%AD%98%E5%82%A8%E6%A8%A1%E5%BC%8F/?line=t%3A%E6%BB%B4%E6%B0%B4%E5%9F%BA%E7%A1%80_%E6%B1%87%E7%BC%96&amp;sort=date-desc">
       <div class="post-entry-head">
         <h3 class="post-entry-title">13.小端存储模式</h3>
@@ -612,6 +552,66 @@
         
         
         <span class="post-entry-words">44 字</span>
+        
+      </div>
+    </a>
+  </article>
+  
+  
+  <article class="post-entry">
+    <a class="post-entry-link" href="/2026/08/11/11.%E5%86%85%E5%AD%98/?line=t%3A%E6%BB%B4%E6%B0%B4%E5%9F%BA%E7%A1%80_%E6%B1%87%E7%BC%96&amp;sort=date-desc">
+      <div class="post-entry-head">
+        <h3 class="post-entry-title">11.内存</h3>
+        
+        <time class="post-entry-date" datetime="2026-08-11T00:00:00+08:00">
+          2026-08-11
+        </time>
+        
+      </div>
+
+      
+      <p class="post-entry-excerpt">内存地址 内存太大没法起名字，所以只能用编号。当我们想向内存中存储数据，或者从内存中读取数据时，必须用到这个编号，就像写信必须要写收信人地址一样。 这个编号又称为内存地址</p>
+      
+
+      <div class="post-entry-meta">
+        
+        <span class="post-pill post-pill--cat">Notes</span>
+        
+        
+        <span class="post-pill">#滴水基础_汇编</span>
+        
+        
+        <span class="post-entry-words">83 字</span>
+        
+      </div>
+    </a>
+  </article>
+  
+  
+  <article class="post-entry">
+    <a class="post-entry-link" href="/2026/08/11/14.%E5%B8%B8%E8%A7%81%E6%B1%87%E7%BC%96%E6%8C%87%E4%BB%A4/?line=t%3A%E6%BB%B4%E6%B0%B4%E5%9F%BA%E7%A1%80_%E6%B1%87%E7%BC%96&amp;sort=date-desc">
+      <div class="post-entry-head">
+        <h3 class="post-entry-title">14.常见汇编指令</h3>
+        
+        <time class="post-entry-date" datetime="2026-08-11T00:00:00+08:00">
+          2026-08-11
+        </time>
+        
+      </div>
+
+      
+      <p class="post-entry-excerpt">MOV指令 r8 ：8 位寄存器，例如 AL r16 ：16 位寄存器，例如 AX r32 ：32 位寄存器，例如 EAX r64 ：64 位寄存器，例如 RAX r/m8 ：8 位寄存器或内存 imm8 ：8 位立即数 ADD指令 SUB指令 AND指令 O…</p>
+      
+
+      <div class="post-entry-meta">
+        
+        <span class="post-pill post-pill--cat">Notes</span>
+        
+        
+        <span class="post-pill">#滴水基础_汇编</span>
+        
+        
+        <span class="post-entry-words">172 字</span>
         
       </div>
     </a>
@@ -649,9 +649,9 @@
   
   
   <article class="post-entry">
-    <a class="post-entry-link" href="/2026/08/10/7.%E8%AE%A1%E7%AE%97%E6%9C%BA%E4%B8%8D%E4%BC%9A%E5%81%9A%E5%8A%A0%E6%B3%95/?line=t%3A%E6%BB%B4%E6%B0%B4%E5%9F%BA%E7%A1%80_%E6%B1%87%E7%BC%96&amp;sort=date-desc">
+    <a class="post-entry-link" href="/2026/08/10/6.%E5%8E%9F%E7%A0%81%E5%8F%8D%E7%A0%81%E8%A1%A5%E7%A0%81/?line=t%3A%E6%BB%B4%E6%B0%B4%E5%9F%BA%E7%A1%80_%E6%B1%87%E7%BC%96&amp;sort=date-desc">
       <div class="post-entry-head">
-        <h3 class="post-entry-title">7.计算机不会做加法</h3>
+        <h3 class="post-entry-title">6.原码反码补码</h3>
         
         <time class="post-entry-date" datetime="2026-08-10T00:00:00+08:00">
           2026-08-10
@@ -660,7 +660,7 @@
       </div>
 
       
-      <p class="post-entry-excerpt">为什么要学习位运算 有些功能必须通过位运算才能实现：比如写调试器，判断CPU的各种状态位 大公司面试题：比如2x8效率最高的实现方式 位运算 与运算（and &amp;） 两个位都为1，结果才为1 或运算（or |） 两个只要有一个为1就是1 异或运算（xor ^）…</p>
+      <p class="post-entry-excerpt">编码规则 不同文件有不同的编码规则 有符号数的编码规则 原码：最高位为符号位，其余各位为数值本身的绝对值 反码： 正数：反码与原码相同 负数：符号位为1，其余位为原码取反 补码 正数：补码与原码相同 负数：符号位为1，其余位对原码取反加1 总结： 正数：原码存…</p>
       
 
       <div class="post-entry-meta">
@@ -671,7 +671,7 @@
         <span class="post-pill">#滴水基础_汇编</span>
         
         
-        <span class="post-entry-words">235 字</span>
+        <span class="post-entry-words">127 字</span>
         
       </div>
     </a>

@@ -441,6 +441,96 @@
     </a>
   </article>
   
+  
+  <article class="post-entry">
+    <a class="post-entry-link" href="/2026/12/13/%E6%A0%BC%E5%BC%8F%E5%8C%96%E5%AD%97%E7%AC%A6%E4%B8%B2/?line=c%3ANotes&amp;sort=date-asc">
+      <div class="post-entry-head">
+        <h3 class="post-entry-title">格式化字符串</h3>
+        
+        <time class="post-entry-date" datetime="2026-12-13T00:00:00+08:00">
+          2026-12-13
+        </time>
+        
+      </div>
+
+      
+      <p class="post-entry-excerpt">格式化字符串泄露内存 获取栈中被视为第 n+1 个参数的值： %n$x （ %n$p ） 注意： %x 其实只是 %d 的 16 进制输出，对应的是 32 位也就是 4 字节；在 64 位操作系统下，只会截取后 32 位； %p 和系统位数关联没有问题，因此建…</p>
+      
+
+      <div class="post-entry-meta">
+        
+        <span class="post-pill post-pill--cat">Notes</span>
+        
+        
+        <span class="post-pill">#Linux_pwn_探索篇</span>
+        
+        
+        <span class="post-entry-words">2.1k 字</span>
+        
+      </div>
+    </a>
+  </article>
+  
+  
+  <article class="post-entry">
+    <a class="post-entry-link" href="/2026/12/17/%E6%A0%88%E4%B8%8A%E9%80%BB%E8%BE%91%E6%BC%8F%E6%B4%9E/?line=c%3ANotes&amp;sort=date-asc">
+      <div class="post-entry-head">
+        <h3 class="post-entry-title">栈上逻辑漏洞</h3>
+        
+        <time class="post-entry-date" datetime="2026-12-17T00:00:00+08:00">
+          2026-12-17
+        </time>
+        
+      </div>
+
+      
+      <p class="post-entry-excerpt">题目源码 使用ubuntu20.04docker的clang编译，patchelf改2.31依赖 脚本如上 个人感觉课程讲的不够细节 这个bug的容量就是0x80 自己画了个图，下面再贴个pwngdb的图进行比对 进行计算我们就可以知道buf全填充了字母a，然…</p>
+      
+
+      <div class="post-entry-meta">
+        
+        <span class="post-pill post-pill--cat">Notes</span>
+        
+        
+        <span class="post-pill">#Linux_pwn_探索篇</span>
+        
+        
+        <span class="post-entry-words">229 字</span>
+        
+      </div>
+    </a>
+  </article>
+  
+  
+  <article class="post-entry">
+    <a class="post-entry-link" href="/2026/12/18/ret2text/?line=c%3ANotes&amp;sort=date-asc">
+      <div class="post-entry-head">
+        <h3 class="post-entry-title">ret2text</h3>
+        
+        <time class="post-entry-date" datetime="2026-12-18T00:00:00+08:00">
+          2026-12-18
+        </time>
+        
+      </div>
+
+      
+      <p class="post-entry-excerpt">源码如上 exp复现如上 根据IDA截图我们可以写个栈图 这里有个疑问，那就是为什么IDA为什么把BUF解析成了264个字节？ 因为这个ELF是64位，要按照16字节补齐 Canary就是8字节，在它上面填充了8字节用于对齐 实际上的栈图是这样的 那脚本中的…</p>
+      
+
+      <div class="post-entry-meta">
+        
+        <span class="post-pill post-pill--cat">Notes</span>
+        
+        
+        <span class="post-pill">#Linux_pwn_探索篇</span>
+        
+        
+        <span class="post-entry-words">210 字</span>
+        
+      </div>
+    </a>
+  </article>
+  
 </div>
 
   

@@ -177,11 +177,101 @@
     <section id="latest-posts">
       <div class="section-head">
         <h2 class="section-label">最新文章</h2>
-        <span class="section-more">15 / 86</span>
+        <span class="section-more">15 / 89</span>
       </div>
 
       
 <div class="post-list">
+  
+  
+  <article class="post-entry">
+    <a class="post-entry-link" href="/2026/12/18/ret2text/">
+      <div class="post-entry-head">
+        <h3 class="post-entry-title">ret2text</h3>
+        
+        <time class="post-entry-date" datetime="2026-12-18T00:00:00+08:00">
+          2026-12-18
+        </time>
+        
+      </div>
+
+      
+      <p class="post-entry-excerpt">源码如上 exp复现如上 根据IDA截图我们可以写个栈图 这里有个疑问，那就是为什么IDA为什么把BUF解析成了264个字节？ 因为这个ELF是64位，要按照16字节补齐 Canary就是8字节，在它上面填充了8字节用于对齐 实际上的栈图是这样的 那脚本中的…</p>
+      
+
+      <div class="post-entry-meta">
+        
+        <span class="post-pill post-pill--cat">Notes</span>
+        
+        
+        <span class="post-pill">#Linux_pwn_探索篇</span>
+        
+        
+        <span class="post-entry-words">210 字</span>
+        
+      </div>
+    </a>
+  </article>
+  
+  
+  <article class="post-entry">
+    <a class="post-entry-link" href="/2026/12/17/%E6%A0%88%E4%B8%8A%E9%80%BB%E8%BE%91%E6%BC%8F%E6%B4%9E/">
+      <div class="post-entry-head">
+        <h3 class="post-entry-title">栈上逻辑漏洞</h3>
+        
+        <time class="post-entry-date" datetime="2026-12-17T00:00:00+08:00">
+          2026-12-17
+        </time>
+        
+      </div>
+
+      
+      <p class="post-entry-excerpt">题目源码 使用ubuntu20.04docker的clang编译，patchelf改2.31依赖 脚本如上 个人感觉课程讲的不够细节 这个bug的容量就是0x80 自己画了个图，下面再贴个pwngdb的图进行比对 进行计算我们就可以知道buf全填充了字母a，然…</p>
+      
+
+      <div class="post-entry-meta">
+        
+        <span class="post-pill post-pill--cat">Notes</span>
+        
+        
+        <span class="post-pill">#Linux_pwn_探索篇</span>
+        
+        
+        <span class="post-entry-words">229 字</span>
+        
+      </div>
+    </a>
+  </article>
+  
+  
+  <article class="post-entry">
+    <a class="post-entry-link" href="/2026/12/13/%E6%A0%BC%E5%BC%8F%E5%8C%96%E5%AD%97%E7%AC%A6%E4%B8%B2/">
+      <div class="post-entry-head">
+        <h3 class="post-entry-title">格式化字符串</h3>
+        
+        <time class="post-entry-date" datetime="2026-12-13T00:00:00+08:00">
+          2026-12-13
+        </time>
+        
+      </div>
+
+      
+      <p class="post-entry-excerpt">格式化字符串泄露内存 获取栈中被视为第 n+1 个参数的值： %n$x （ %n$p ） 注意： %x 其实只是 %d 的 16 进制输出，对应的是 32 位也就是 4 字节；在 64 位操作系统下，只会截取后 32 位； %p 和系统位数关联没有问题，因此建…</p>
+      
+
+      <div class="post-entry-meta">
+        
+        <span class="post-pill post-pill--cat">Notes</span>
+        
+        
+        <span class="post-pill">#Linux_pwn_探索篇</span>
+        
+        
+        <span class="post-entry-words">2.1k 字</span>
+        
+      </div>
+    </a>
+  </article>
   
   
   <article class="post-entry">
@@ -543,96 +633,6 @@
     </a>
   </article>
   
-  
-  <article class="post-entry">
-    <a class="post-entry-link" href="/2026/10/01/2026PKWCTF/">
-      <div class="post-entry-head">
-        <h3 class="post-entry-title">2026PKWCTF</h3>
-        
-        <time class="post-entry-date" datetime="2026-10-01T00:00:00+08:00">
-          2026-10-01
-        </time>
-        
-      </div>
-
-      
-      <p class="post-entry-excerpt">Re gogogo！出发咯 定位到main函数 然后就是一个简单的异或 这个flag很奇葩，我以为我错了，交了发现就是这个flag 糖衣炮弹 题目提醒了套壳 就是简单的UPX壳 脱一下 flag就给你了 糖衣炮弹2 第一次给的附件没有套UPX魔改的壳 可以直接…</p>
-      
-
-      <div class="post-entry-meta">
-        
-        <span class="post-pill post-pill--cat">CTF_WP</span>
-        
-        
-        <span class="post-pill">#Reverse_Writeup</span>
-        
-        
-        <span class="post-entry-words">1.2k 字</span>
-        
-      </div>
-    </a>
-  </article>
-  
-  
-  <article class="post-entry">
-    <a class="post-entry-link" href="/2026/09/30/Shell%E5%85%A5%E9%97%A8/">
-      <div class="post-entry-head">
-        <h3 class="post-entry-title">Shell入门</h3>
-        
-        <time class="post-entry-date" datetime="2026-09-30T00:00:00+08:00">
-          2026-09-30
-        </time>
-        
-      </div>
-
-      
-      <p class="post-entry-excerpt">Shell是什么 几乎所有能接触到的平台都提供了某种形式的Shell，其中很多还提供了很多个可选的Shell。虽然每个Shell细节不同，但核心都大同小异：允许你运行程序、向程序传入输入，并以半结构化的方式查看输出 在Linux和macOS上，这通常会打开Bo…</p>
-      
-
-      <div class="post-entry-meta">
-        
-        <span class="post-pill post-pill--cat">Notes</span>
-        
-        
-        <span class="post-pill">#MIT-Missing-Semester2026</span>
-        
-        
-        <span class="post-entry-words">2.6k 字</span>
-        
-      </div>
-    </a>
-  </article>
-  
-  
-  <article class="post-entry">
-    <a class="post-entry-link" href="/2026/09/30/%E5%91%BD%E4%BB%A4%E8%A1%8C%E7%8E%AF%E5%A2%83/">
-      <div class="post-entry-head">
-        <h3 class="post-entry-title">命令行环境</h3>
-        
-        <time class="post-entry-date" datetime="2026-09-30T00:00:00+08:00">
-          2026-09-30
-        </time>
-        
-      </div>
-
-      
-      <p class="post-entry-excerpt">命令行界面 在大多数编程语言中，写个函数大概长这样 而shell脚本第一眼看上去可能完全是另一回事 要准确理解这类脚本中发生了什么，首先需要引入几个在程序间通信或与 Shell 环境交互时高频出现的概念： 参数（Arguments） 流（Streams） 环境…</p>
-      
-
-      <div class="post-entry-meta">
-        
-        <span class="post-pill post-pill--cat">Notes</span>
-        
-        
-        <span class="post-pill">#MIT-Missing-Semester2026</span>
-        
-        
-        <span class="post-entry-words">1.5k 字</span>
-        
-      </div>
-    </a>
-  </article>
-  
 </div>
 
       
@@ -674,7 +674,7 @@
 
       <dl class="side-stats">
         <a href="/archives">
-          <dd>86</dd>
+          <dd>89</dd>
           <dt>文章</dt>
         </a>
         <a href="/categories">
@@ -712,7 +712,7 @@
         <li>
           <a href="/categories/Notes/">
             <span class="side-cat-name">Notes</span>
-            <span class="side-cat-count">67</span>
+            <span class="side-cat-count">70</span>
           </a>
         </li>
         
@@ -765,14 +765,14 @@
           <small>10</small>
         </a>
         
+        <a class="side-tag-pill" href="/tags/Linux-pwn-%E6%8E%A2%E7%B4%A2%E7%AF%87/">
+          <span>Linux · pwn · 探索篇</span>
+          <small>7</small>
+        </a>
+        
         <a class="side-tag-pill" href="/tags/Cpp%E5%8F%8D%E7%BC%96%E8%AF%91%E4%B8%8E%E9%80%86%E5%90%91%E5%88%86%E6%9E%90%E6%8A%80%E6%9C%AF%E8%A7%A3%E5%AF%86/">
           <span>Cpp反编译与逆向分析技术解密</span>
           <small>5</small>
-        </a>
-        
-        <a class="side-tag-pill" href="/tags/Linux-pwn-%E6%8E%A2%E7%B4%A2%E7%AF%87/">
-          <span>Linux · pwn · 探索篇</span>
-          <small>4</small>
         </a>
         
         <a class="side-tag-pill" href="/tags/Note-For-Reverse/">
