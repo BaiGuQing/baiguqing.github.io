@@ -124,6 +124,10 @@
 .heat-cell[data-level="2"] { background: rgba(var(--accent-rgb), 0.48); }
 .heat-cell[data-level="3"] { background: rgba(var(--accent-rgb), 0.72); }
 .heat-cell[data-level="4"] { background: var(--accent); }
+.heat-cell.is-today {
+  outline: 1.5px solid var(--accent);
+  outline-offset: 1px;
+}
 
 .archive-year {
   margin-bottom: 28px;
